@@ -239,7 +239,7 @@ export const SERVICES: Service[] = [
     icon: 'play',
     short: 'Lühike videoreklaam ilma võttepäevata.',
     pain: 'Videoreklaam oleks hea, aga võttepäev maksab rohkem kui reklaam ise.',
-    metaTitle: 'AI videoreklaamid | drealm',
+    metaTitle: 'Videoreklaam ettevõttele: AI videoreklaamid | drealm',
     metaDescription: 'Lühikesed videoreklaamid sinu toodetest ja teenustest ilma võttepäevata. AI abil valmis päevadega, Reelsi, Storiesi ja TikToki formaatides.',
     h1: 'Videoreklaam ilma võttepäevata.',
     lead: 'Teeme lühikesed videoreklaamid sinu toodetest või teenusest AI abil. Ei mingit võttegruppi ega rendistuudiot: stsenaarium, visuaalid, tekstid ja muusika on valmis päevadega.',
