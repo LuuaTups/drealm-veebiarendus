@@ -16,12 +16,12 @@ const psiKey = import.meta.env.PUBLIC_PSI_KEY || '';
 
 const C = {
   et: {
-    title: 'Tasuta kodulehe audit ja kiirustest | drealm',
-    description: 'Kontrolli oma kodulehe kiirust, SEO-d ja mobiilivaadet kohe tasuta. Soovi korral saad meilt 5-minutilise video, mis töötab, mis mitte ja mida parandada esimesena.',
+    title: 'Tasuta kodulehe audit: 5-minutiline videoülevaade | drealm',
+    description: 'Tasuta kodulehe audit: saada aadress ja saad ühe tööpäeva jooksul 5-minutilise video kiirusest, SEO-st, mobiilivaatest ja sellest, mida parandada esimesena.',
     crumb: 'Tasuta audit',
     chip: 'Tasuta kodulehe audit',
     h1: 'Kui hea su koduleht tegelikult on?',
-    lead: 'Kaks võimalust, mõlemad tasuta. Automaatne test näitab minutiga kiiruse, SEO ja ligipääsetavuse skoori. Inimese tehtud ülevaade ütleb, mida nende numbritega peale hakata.',
+    lead: 'Saada aadress ja vaatame su kodulehe üle: kiirus, leitavus Google’is, mobiilivaade ja see, kas külastaja jõuab päringuni. Saad 5-minutilise video ühe tööpäeva jooksul, tasuta.',
     testH: 'Kiirustest ja SEO kontroll',
     testP: 'Sisesta aadress. Test kasutab Google’i PageSpeed Insightsi ja mõõdab lehte nii, nagu seda näeb telefon keskmise mobiilse ühendusega. Test võtab umbes 20–40 sekundit.',
     urlLabel: 'Kodulehe aadress',
@@ -34,7 +34,7 @@ const C = {
     oppH: 'Mida parandada esimesena',
     noOpp: 'Suuri kiirusprobleeme ei leitud.',
     scoreNote: '90–100 hea · 50–89 vajab parandamist · alla 50 halb',
-    humanH: 'Tahad teada, mida sellega peale hakata?',
+    humanH: 'Saada aadress',
     humanP: 'Saada aadress ja saad ühe tööpäeva jooksul 5-minutilise video: mis lehel töötab, mis mitte ja mida parandada esimesena. Tasuta ja ilma kohustuseta.',
     checksH: 'Mida ülevaates vaatame',
     checks: [
@@ -46,19 +46,18 @@ const C = {
       ['Esimesed sammud', 'Kolm asja, mis annaksid kõige rohkem kasu kõige väiksema tööga.'],
     ],
     faq: [
-      ['Kas audit on tõesti tasuta?', 'Jah. Automaatne test ja 5-minutiline videoülevaade on tasuta ja ei kohusta millekski. Kui tahad parandused meiega teha, saadame eraldi fikseeritud hinnaga pakkumise.'],
-      ['Mida PageSpeedi skoor tähendab?', 'See on Google’i Lighthouse’i hinnang 0–100. Kiiruse skoor mõõdab, kui kiiresti leht telefonis kasutatavaks muutub. Skoor kõigub mõõtmisest mõõtmisse paar punkti, nii et vaata pigem suurt pilti.'],
+      ['Kas audit on tõesti tasuta?', 'Jah. 5-minutiline videoülevaade on tasuta ja ei kohusta millekski. Kui tahad parandused meiega teha, saadame eraldi fikseeritud hinnaga pakkumise.'],
       ['Kas madal kiirus mõjutab Google’i kohta?', 'Kiirus ja lehe kasutuskogemus on üks Google’i järjestamise signaal. Veel olulisem on see, et aeglaselt laadivalt lehelt lahkub osa külastajaid enne, kui midagi näevad.'],
       ['Kui kiiresti video tuleb?', 'Ühe tööpäeva jooksul pärast aadressi saatmist.'],
     ],
   },
   en: {
-    title: 'Free Website Audit and Speed Test | drealm',
-    description: 'Check your website’s speed, SEO and mobile experience instantly and for free. If you like, get a 5-minute video from us on what works, what doesn’t and what to fix first.',
+    title: 'Free Website Audit: a 5-Minute Video Review | drealm',
+    description: 'Free website audit: send the address and within one working day get a 5-minute video on speed, SEO, mobile experience and what to fix first.',
     crumb: 'Free audit',
     chip: 'Free website audit',
     h1: 'How good is your website really?',
-    lead: 'Two options, both free. The automatic test shows speed, SEO and accessibility scores in a minute. The human review tells you what to do about those numbers.',
+    lead: 'Send the address and we review your website: speed, findability on Google, mobile experience and whether visitors find their way to an enquiry. You get a 5-minute video within one working day, free.',
     testH: 'Speed and SEO test',
     testP: 'Enter an address. The test uses Google PageSpeed Insights and measures the page the way a phone on an average mobile connection sees it. It takes about 20–40 seconds.',
     urlLabel: 'Website address',
@@ -71,7 +70,7 @@ const C = {
     oppH: 'What to fix first',
     noOpp: 'No major speed issues found.',
     scoreNote: '90–100 good · 50–89 needs work · under 50 poor',
-    humanH: 'Want to know what to do about it?',
+    humanH: 'Send the address',
     humanP: 'Send the address and within one working day you get a 5-minute video: what works, what doesn’t and what to fix first. Free, no strings attached.',
     checksH: 'What the review covers',
     checks: [
@@ -83,8 +82,7 @@ const C = {
       ['First steps', 'Three changes with the most impact for the least work.'],
     ],
     faq: [
-      ['Is the audit really free?', 'Yes. The automatic test and the 5-minute video review are free with no obligation. If you want us to make the fixes, we send a separate fixed-price quote.'],
-      ['What does the PageSpeed score mean?', 'It is Google Lighthouse’s 0–100 rating. The speed score measures how quickly the page becomes usable on a phone. It varies by a few points between runs, so look at the big picture.'],
+      ['Is the audit really free?', 'Yes. The 5-minute video review is free with no obligation. If you want us to make the fixes, we send a separate fixed-price quote.'],
       ['Does slow speed affect Google rankings?', 'Speed and page experience are one of Google’s ranking signals. Even more important, some visitors leave a slow page before they see anything.'],
       ['How quickly does the video arrive?', 'Within one working day of sending the address.'],
     ],
@@ -135,8 +133,8 @@ const cfg = { key: psiKey, lang, cats: C.cats, running: C.running, fail: C.fail,
   </section>
 
   <section class="sv-sec">
-    <div class="wrap au">
-      <div class="au-test" data-psi>
+    <div class:list={['wrap', 'au', { 'au-solo': !psiKey }]}>
+      {psiKey && <div class="au-test" data-psi>
         <h2 class="h-md">{C.testH}</h2>
         <p class="au-p">{C.testP}</p>
         <form class="au-form" data-psi-form>
@@ -155,7 +153,7 @@ const cfg = { key: psiKey, lang, cats: C.cats, running: C.running, fail: C.fail,
           <h3>{C.oppH}</h3>
           <ul class="au-opps" data-psi-opps></ul>
         </div>
-      </div>
+      </div>}
       <div class="au-human">
         <h2 class="h-md">{C.humanH}</h2>
         <p class="au-p">{C.humanP}</p>
@@ -263,6 +261,7 @@ const cfg = { key: psiKey, lang, cats: C.cats, running: C.running, fail: C.fail,
 
 <style>
   .au { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .au-solo { grid-template-columns: minmax(0, 720px); }
   .au-p { color: var(--ink-2); line-height: 1.6; }
   .au-form { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-top: 18px; }
   .au-form .f { flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; }

@@ -32,7 +32,7 @@ export const GET: APIRoute = async () => {
     '',
     '## Free tools',
     `- [Kodulehe hinna kalkulaator](${u('/kodulehe-hinna-kalkulaator')}): website price calculator — websites from 900 €, platforms from 2 500 €, automation from 800 €.`,
-    `- [Tasuta kodulehe audit ja kiirustest](${u('/tasuta-kodulehe-audit')}): free PageSpeed test plus a 5-minute video review within one working day.`,
+    `- [Tasuta kodulehe audit](${u('/tasuta-kodulehe-audit')}): free 5-minute video review of your website within one working day.`,
     '',
     '## About',
     `- [Meist](${u('/meist')})`,
