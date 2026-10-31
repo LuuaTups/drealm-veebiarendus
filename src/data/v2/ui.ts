@@ -39,6 +39,8 @@ export const ROUTES = {
   about: { et: '/meist', en: '/en/about' },
   blog: { et: '/blogi', en: '/en/blog' },
   privacy: { et: '/privaatsus', en: '/en/privacy' },
+  calc: { et: '/kodulehe-hinna-kalkulaator', en: '/en/website-cost-calculator' },
+  audit: { et: '/tasuta-kodulehe-audit', en: '/en/free-website-audit' },
 } as const;
 export type RouteKey = keyof typeof ROUTES;
 export const r = (key: RouteKey, lang: Lang) => ROUTES[key][lang];

@@ -1,0 +1,293 @@
+---
+// Free website audit landing page with an instant speed test (Google PageSpeed Insights API)
+// and the human 5-minute video review form. /tasuta-kodulehe-audit, /en/free-website-audit.
+import V2 from '../../layouts/V2.astro';
+import Icon from '../../components/mock/Icon.astro';
+import AuditForm from '../../components/AuditForm.astro';
+import type { Lang } from '../../data/v2/services';
+import { ROUTES, SITE_URL, UI, r } from '../../data/v2/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const psiKey = import.meta.env.PUBLIC_PSI_KEY || '';
+
+const C = {
+  et: {
+    title: 'Tasuta kodulehe audit ja kiirustest | drealm',
+    description: 'Kontrolli oma kodulehe kiirust, SEO-d ja mobiilivaadet kohe tasuta. Soovi korral saad meilt 5-minutilise video, mis töötab, mis mitte ja mida parandada esimesena.',
+    crumb: 'Tasuta audit',
+    chip: 'Tasuta kodulehe audit',
+    h1: 'Kui hea su koduleht tegelikult on?',
+    lead: 'Kaks võimalust, mõlemad tasuta. Automaatne test näitab minutiga kiiruse, SEO ja ligipääsetavuse skoori. Inimese tehtud ülevaade ütleb, mida nende numbritega peale hakata.',
+    testH: 'Kiirustest ja SEO kontroll',
+    testP: 'Sisesta aadress. Test kasutab Google’i PageSpeed Insightsi ja mõõdab lehte nii, nagu seda näeb telefon keskmise mobiilse ühendusega. Test võtab umbes 20–40 sekundit.',
+    urlLabel: 'Kodulehe aadress',
+    urlPh: 'sinuettevote.ee',
+    run: 'Testi lehte',
+    running: 'Testin… see võtab kuni minuti.',
+    fail: 'Automaatne test ei õnnestunud. Google’i test võib olla ajutiselt ülekoormatud või ei pääse ta lehele ligi. Saada aadress allolevas vormis ja vaatame lehe käsitsi üle.',
+    cats: { performance: 'Kiirus', seo: 'SEO', accessibility: 'Ligipääsetavus', 'best-practices': 'Head tavad' },
+    metricsH: 'Peamised mõõdikud (mobiil)',
+    oppH: 'Mida parandada esimesena',
+    noOpp: 'Suuri kiirusprobleeme ei leitud.',
+    scoreNote: '90–100 hea · 50–89 vajab parandamist · alla 50 halb',
+    humanH: 'Tahad teada, mida sellega peale hakata?',
+    humanP: 'Saada aadress ja saad ühe tööpäeva jooksul 5-minutilise video: mis lehel töötab, mis mitte ja mida parandada esimesena. Tasuta ja ilma kohustuseta.',
+    checksH: 'Mida ülevaates vaatame',
+    checks: [
+      ['Kiirus ja mobiilivaade', 'Kas leht laeb telefonis kiiresti ja on mugav kasutada.'],
+      ['Leitavus Google’is', 'Pealkirjad, metaandmed, struktuur, indekseerimine ja sisulüngad.'],
+      ['Päringuteni jõudmine', 'Kas külastaja saab aru, mida pakud, ja leiab kiiresti tee päringuni.'],
+      ['Usaldus', 'Kontaktid, varasemad tööd, arvustused ja see, kas leht näeb välja ajakohane.'],
+      ['Mõõtmine', 'Kas analüütika ja päringute mõõtmine on paigas.'],
+      ['Esimesed sammud', 'Kolm asja, mis annaksid kõige rohkem kasu kõige väiksema tööga.'],
+    ],
+    faq: [
+      ['Kas audit on tõesti tasuta?', 'Jah. Automaatne test ja 5-minutiline videoülevaade on tasuta ja ei kohusta millekski. Kui tahad parandused meiega teha, saadame eraldi fikseeritud hinnaga pakkumise.'],
+      ['Mida PageSpeedi skoor tähendab?', 'See on Google’i Lighthouse’i hinnang 0–100. Kiiruse skoor mõõdab, kui kiiresti leht telefonis kasutatavaks muutub. Skoor kõigub mõõtmisest mõõtmisse paar punkti, nii et vaata pigem suurt pilti.'],
+      ['Kas madal kiirus mõjutab Google’i kohta?', 'Kiirus ja lehe kasutuskogemus on üks Google’i järjestamise signaal. Veel olulisem on see, et aeglaselt laadivalt lehelt lahkub osa külastajaid enne, kui midagi näevad.'],
+      ['Kui kiiresti video tuleb?', 'Ühe tööpäeva jooksul pärast aadressi saatmist.'],
+    ],
+  },
+  en: {
+    title: 'Free Website Audit and Speed Test | drealm',
+    description: 'Check your website’s speed, SEO and mobile experience instantly and for free. If you like, get a 5-minute video from us on what works, what doesn’t and what to fix first.',
+    crumb: 'Free audit',
+    chip: 'Free website audit',
+    h1: 'How good is your website really?',
+    lead: 'Two options, both free. The automatic test shows speed, SEO and accessibility scores in a minute. The human review tells you what to do about those numbers.',
+    testH: 'Speed and SEO test',
+    testP: 'Enter an address. The test uses Google PageSpeed Insights and measures the page the way a phone on an average mobile connection sees it. It takes about 20–40 seconds.',
+    urlLabel: 'Website address',
+    urlPh: 'yourcompany.com',
+    run: 'Test the site',
+    running: 'Testing… this can take up to a minute.',
+    fail: 'The automatic test didn’t work. Google’s test may be temporarily overloaded or unable to reach the page. Send the address in the form below and we’ll review it by hand.',
+    cats: { performance: 'Speed', seo: 'SEO', accessibility: 'Accessibility', 'best-practices': 'Best practices' },
+    metricsH: 'Key metrics (mobile)',
+    oppH: 'What to fix first',
+    noOpp: 'No major speed issues found.',
+    scoreNote: '90–100 good · 50–89 needs work · under 50 poor',
+    humanH: 'Want to know what to do about it?',
+    humanP: 'Send the address and within one working day you get a 5-minute video: what works, what doesn’t and what to fix first. Free, no strings attached.',
+    checksH: 'What the review covers',
+    checks: [
+      ['Speed and mobile', 'Whether the site loads fast on a phone and is easy to use.'],
+      ['Findability on Google', 'Titles, metadata, structure, indexing and content gaps.'],
+      ['Path to an enquiry', 'Whether visitors understand what you offer and quickly find the way to contact you.'],
+      ['Trust', 'Contact details, past work, reviews and whether the site looks up to date.'],
+      ['Measurement', 'Whether analytics and enquiry tracking are set up.'],
+      ['First steps', 'Three changes with the most impact for the least work.'],
+    ],
+    faq: [
+      ['Is the audit really free?', 'Yes. The automatic test and the 5-minute video review are free with no obligation. If you want us to make the fixes, we send a separate fixed-price quote.'],
+      ['What does the PageSpeed score mean?', 'It is Google Lighthouse’s 0–100 rating. The speed score measures how quickly the page becomes usable on a phone. It varies by a few points between runs, so look at the big picture.'],
+      ['Does slow speed affect Google rankings?', 'Speed and page experience are one of Google’s ranking signals. Even more important, some visitors leave a slow page before they see anything.'],
+      ['How quickly does the video arrive?', 'Within one working day of sending the address.'],
+    ],
+  },
+}[lang];
+
+const path = lang === 'et' ? '/tasuta-kodulehe-audit' : '/en/free-website-audit';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: C.chip,
+    url: new URL(path, SITE_URL).href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    inLanguage: lang,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: C.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: new URL(r('home', lang), SITE_URL).href },
+      { '@type': 'ListItem', position: 2, name: C.crumb, item: new URL(path, SITE_URL).href },
+    ],
+  },
+];
+const cfg = { key: psiKey, lang, cats: C.cats, running: C.running, fail: C.fail, noOpp: C.noOpp };
+---
+
+<V2 lang={lang} title={C.title} description={C.description} alternates={{ et: ROUTES.audit.et, en: ROUTES.audit.en }} jsonLd={jsonLd}>
+  <section class="stage">
+    <div class="stage-card page-card">
+      <canvas class="stage-gl sv-gl" data-gl aria-hidden="true"></canvas>
+      <div class="sv-shade" aria-hidden="true"></div>
+      <div class="page-hero">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href={r('home', lang)}>{t.home}</a><span>/</span><span aria-current="page">{C.crumb}</span></nav>
+        <p class="chip on-dark">{C.chip}</p>
+        <h1 class="sv-h1">{C.h1}</h1>
+        <p class="sv-lead">{C.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-sec">
+    <div class="wrap au">
+      <div class="au-test" data-psi>
+        <h2 class="h-md">{C.testH}</h2>
+        <p class="au-p">{C.testP}</p>
+        <form class="au-form" data-psi-form>
+          <label class="f">
+            <span>{C.urlLabel}</span>
+            <input name="url" type="text" inputmode="url" placeholder={C.urlPh} required maxlength="300" />
+          </label>
+          <button class="btn btn-dark" type="submit"><span>{C.run}</span><Icon name="search" size={18} /></button>
+        </form>
+        <p class="au-status" role="status" aria-live="polite" data-psi-status></p>
+        <div class="au-out" data-psi-out hidden>
+          <div class="au-scores" data-psi-scores></div>
+          <p class="au-note">{C.scoreNote}</p>
+          <h3>{C.metricsH}</h3>
+          <dl class="au-metrics" data-psi-metrics></dl>
+          <h3>{C.oppH}</h3>
+          <ul class="au-opps" data-psi-opps></ul>
+        </div>
+      </div>
+      <div class="au-human">
+        <h2 class="h-md">{C.humanH}</h2>
+        <p class="au-p">{C.humanP}</p>
+        <AuditForm lang={lang} page={`${path}#audit`} />
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-sec">
+    <div class="wrap">
+      <h2 class="h-md">{C.checksH}</h2>
+      <ul class="au-checks">
+        {C.checks.map(([h, p]) => <li><Icon name="check" size={18} /><div><strong>{h}</strong><p>{p}</p></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sv-sec sv-last">
+    <div class="wrap">
+      <div class="faq faq-wide">
+        {C.faq.map(([q, a]) => (
+          <details>
+            <summary>{q}<span class="faq-ic"><Icon name="plus" size={16} /></span></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="psi-cfg" set:html={JSON.stringify(cfg)} />
+  <script>
+    const box = document.querySelector<HTMLElement>('[data-psi]');
+    const cfgEl = document.getElementById('psi-cfg');
+    if (box && cfgEl) {
+      const cfg = JSON.parse(cfgEl.textContent || '{}');
+      const form = box.querySelector<HTMLFormElement>('[data-psi-form]')!;
+      const status = box.querySelector<HTMLElement>('[data-psi-status]')!;
+      const out = box.querySelector<HTMLElement>('[data-psi-out]')!;
+      const el = (tag: string, cls: string, text: string) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        n.textContent = text;
+        return n;
+      };
+      const clean = (s: string) => (s || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, '');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let url = (new FormData(form).get('url') as string || '').trim();
+        if (!url) return;
+        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+        const btn = form.querySelector('button')!;
+        btn.disabled = true;
+        out.hidden = true;
+        status.textContent = cfg.running;
+        const q = new URLSearchParams({ url, strategy: 'mobile', locale: cfg.lang });
+        ['performance', 'seo', 'accessibility', 'best-practices'].forEach((c) => q.append('category', c));
+        if (cfg.key) q.set('key', cfg.key);
+        try {
+          const res = await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${q}`);
+          const d = await res.json();
+          if (!res.ok || !d.lighthouseResult) throw new Error('psi');
+          const L = d.lighthouseResult;
+          const scores = box.querySelector<HTMLElement>('[data-psi-scores]')!;
+          scores.innerHTML = '';
+          Object.entries(cfg.cats).forEach(([id, label]) => {
+            const s = Math.round((L.categories[id]?.score ?? 0) * 100);
+            const card = el('div', `au-score ${s >= 90 ? 'good' : s >= 50 ? 'mid' : 'bad'}`, '');
+            card.append(el('span', 'au-num', String(s)), el('span', 'au-lab', label as string));
+            scores.append(card);
+          });
+          const metrics = box.querySelector<HTMLElement>('[data-psi-metrics]')!;
+          metrics.innerHTML = '';
+          ['first-contentful-paint', 'largest-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift', 'speed-index'].forEach((k) => {
+            const a = L.audits[k];
+            if (!a) return;
+            const row = el('div', '', '');
+            row.append(el('dt', '', a.title), el('dd', '', a.displayValue || ''));
+            metrics.append(row);
+          });
+          const opps = box.querySelector<HTMLElement>('[data-psi-opps]')!;
+          opps.innerHTML = '';
+          const list = Object.values<any>(L.audits)
+            .filter((a) => a.details?.type === 'opportunity' && a.score !== null && a.score < 0.9)
+            .sort((a, b) => (b.details?.overallSavingsMs || 0) - (a.details?.overallSavingsMs || 0))
+            .slice(0, 5);
+          (list.length ? list : [{ title: cfg.noOpp }]).forEach((a) => {
+            const li = el('li', '', '');
+            li.append(el('strong', '', clean(a.title)));
+            if (a.displayValue) li.append(el('span', '', ` · ${clean(a.displayValue)}`));
+            opps.append(li);
+          });
+          status.textContent = '';
+          out.hidden = false;
+          (window as any).gtag?.('event', 'speed_test', { page_location: location.href });
+        } catch {
+          status.textContent = cfg.fail;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+  </script>
+</V2>
+
+<style>
+  .au { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .au-p { color: var(--ink-2); line-height: 1.6; }
+  .au-form { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-top: 18px; }
+  .au-form .f { flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; }
+  .au-form .f span { font-size: 0.88rem; color: var(--ink-2); }
+  .au-form input { padding: 13px 14px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); font: inherit; color: var(--ink); }
+  .au-status { min-height: 1.4em; color: var(--ink-2); margin-top: 12px; }
+  .au-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
+  .au-score { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 8px; border-radius: var(--r-m); background: var(--card); border: 1px solid var(--line); }
+  .au-num { font-family: var(--serif); font-size: 2rem; line-height: 1; }
+  .au-lab { font-size: 0.82rem; color: var(--ink-2); text-align: center; }
+  .au-score.good .au-num { color: #1f7a3d; }
+  .au-score.mid .au-num { color: #b35c00; }
+  .au-score.bad .au-num { color: var(--r-500); }
+  .au-note { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+  .au-out h3 { font-family: var(--serif); font-weight: 500; margin: 22px 0 10px; }
+  .au-metrics { display: grid; gap: 6px; margin: 0; }
+  .au-metrics div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .au-metrics dd { margin: 0; font-weight: 600; }
+  .au-opps { padding-left: 18px; line-height: 1.6; color: var(--ink-2); }
+  .au-human { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-xl); padding: clamp(20px, 3vw, 32px); }
+  .au-checks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .au-checks li { display: flex; gap: 12px; align-items: flex-start; }
+  .au-checks p { margin: 4px 0 0; color: var(--ink-2); }
+  @media (max-width: 900px) {
+    .au { grid-template-columns: 1fr; }
+    .au-scores { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

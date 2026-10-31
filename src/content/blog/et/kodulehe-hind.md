@@ -64,6 +64,8 @@ Odav pakkumine ei ole automaatselt halb ja kallis pole automaatselt hea. Mõned 
 
 Kõige kiiremini jõuab realistliku hinnani, kui pakkuja teab vastuseid paarile küsimusele: mis on lehe peamine eesmärk, mitu keelt on vaja, kas sisu on olemas, millised funktsioonid on hädavajalikud ja millised oleks lihtsalt toredad. Mida selgem on lähteülesanne, seda täpsem on pakkumine ja seda väiksem on oht, et hind poole projekti pealt kasvama hakkab.
 
+Kiire esmase hinnangu saad meie [kodulehe hinna kalkulaatorist](/kodulehe-hinna-kalkulaator): vasta viiele küsimusele ja näed, mis tüüpi lahendust vajad ja mis sinu puhul hinda mõjutab.
+
 Kui mõtled uue kodulehe peale ja tahad teada, mis sinu olukorras mõistlik oleks, [kirjuta meile](/kontakt?t=veebilehed) paar lauset oma ettevõttest ja eesmärgist. Hinnad ja sisu leiad ka lehtedelt [kodulehe tegemine](/teenused/veebilehed/kodulehe-tegemine) ja [e-poe tegemine](/teenused/veebilehed/e-poe-tegemine). Anname ausa hinnangu, ka siis, kui selgub, et alustuseks piisab ise tehtud lehest.
 
 ## Allikad

@@ -1,0 +1,362 @@
+---
+// Website price calculator (/kodulehe-hinna-kalkulaator, /en/website-cost-calculator).
+// Only uses prices published elsewhere on the site: websites from 900 € (up to 6 pages),
+// platforms from 2 500 €, automation from 800 €. Everything else is described, not priced.
+import V2 from '../../layouts/V2.astro';
+import Icon from '../../components/mock/Icon.astro';
+import type { Lang } from '../../data/v2/services';
+import { ROUTES, SITE_URL, UI, r } from '../../data/v2/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+
+const C = {
+  et: {
+    title: 'Kodulehe hinna kalkulaator: kui palju koduleht maksab? | drealm',
+    description: 'Vasta viiele küsimusele ja näed, mis tüüpi lahendust vajad, millest meie hind algab ja mis sinu puhul hinda tõstab. Kodulehed alates 900 €, platvormid alates 2 500 €.',
+    crumb: 'Hinna kalkulaator',
+    chip: 'Kodulehe hinna kalkulaator',
+    h1: 'Kui palju sinu koduleht maksaks?',
+    lead: 'Vasta viiele küsimusele. Näed kohe, millist lahendust vajad, millest hind algab ja mis sinu puhul hinda mõjutab. Täpse fikseeritud hinna saad meilt ühe tööpäeva jooksul.',
+    q: [
+      { id: 'type', h: 'Mida vajad?', multi: false, opts: [
+        ['site', 'Ettevõtte koduleht', 'Teenused, tööd, kontakt'],
+        ['landing', 'Maandumisleht', 'Üks leht ühe pakkumise jaoks'],
+        ['shop', 'E-pood', 'Tooted, ostukorv, maksed'],
+        ['platform', 'Veebiplatvorm', 'Portaal, rendi- või tellimiskeskkond'],
+      ] },
+      { id: 'pages', h: 'Mitu lehte?', multi: false, opts: [
+        ['s', 'Kuni 6', 'Avaleht, teenused, meist, kontakt'],
+        ['m', '7–15', 'Iga teenus eraldi lehel'],
+        ['l', 'Üle 15', 'Palju teenuseid, piirkondi või projekte'],
+      ] },
+      { id: 'langs', h: 'Mitu keelt?', multi: false, opts: [
+        ['1', 'Üks', 'Näiteks ainult eesti'],
+        ['2', 'Kaks', 'Näiteks eesti ja inglise'],
+        ['3', 'Kolm või rohkem', 'Lisaks vene, soome vms'],
+      ] },
+      { id: 'content', h: 'Kas tekstid ja pildid on olemas?', multi: false, opts: [
+        ['ready', 'Jah, olemas', 'Anname valmis materjali'],
+        ['text', 'Tekstidega on vaja abi', 'Pildid on, tekste pole'],
+        ['all', 'Kõigega on vaja abi', 'Tekstid ja visuaalid'],
+      ] },
+      { id: 'extras', h: 'Mida veel vajad?', multi: true, opts: [
+        ['booking-embed', 'Broneerimine olemasolevast süsteemist', 'Nt Fresha, Booksy, majutuse broneerimismootor'],
+        ['booking-own', 'Oma broneerimine koos maksetega', 'Kalender, hinnad ja makse sinu lehel'],
+        ['accounts', 'Kliendikonto või portaal', 'Sisselogimine, tellimused, dokumendid'],
+        ['calc', 'Hinnakalkulaator või konfiguraator', 'Klient arvutab hinna ise'],
+        ['integration', 'Liidestus CRM-i või raamatupidamisega', 'Andmed liiguvad ise'],
+        ['automation', 'Päringute automatiseerimine', 'Päringud CRM-i, vastuste mustandid'],
+        ['blog', 'Blogi või uudised', 'Sisu, mida lisad ise'],
+      ] },
+    ],
+    pkg: {
+      site: ['Ettevõtte koduleht', 'alates 900 €', 'Kuni 6 lehega ettevõtte koduleht algab 900 eurost. Valmis tavaliselt 2–4 nädalaga.', 'koduleht'],
+      siteBig: ['Ettevõtte koduleht', 'alates 900 €', 'Baashind 900 € katab kuni 6 lehte. Sinu valikud lisavad tööd, nii et hind on sellest kõrgem. Eestis jääb väikese ja keskmise ettevõtte kodulehe hind sageli vahemikku 900–4000 €.', 'koduleht'],
+      shop: ['E-pood', 'pakkumise järgi', 'E-poe hind sõltub kõige rohkem tootevalikust, platvormist (Shopify, WooCommerce või eraldi lahendus) ja liidestustest. Saadame fikseeritud hinna pärast lühikest vestlust.', 'e-pood'],
+      platform: ['Veebiplatvorm', 'alates 2 500 €', 'Kliendikonto, oma broneerimine maksetega või portaal teeb lahendusest platvormi. Platvormid algavad 2 500 eurost ja valmivad tavaliselt 4–8 nädalaga.', 'platvorm'],
+    },
+    autoLine: 'Päringute automatiseerimine on eraldi töö: alates 800 €, üks protsess koos auditiga.',
+    factorsH: 'Mis sinu puhul hinda mõjutab',
+    factors: {
+      'pages:m': 'Iga teenus eraldi lehel: rohkem sisu ja struktuuri, aga ka rohkem võimalusi Google’ist leitud saada.',
+      'pages:l': 'Üle 15 lehe: kõige suurem hinnategur. Selgitame vestlusel, millised lehed on kohe vajalikud ja mis võib tulla hiljem.',
+      'langs:2': 'Teine keel: tõlge, eraldi aadressid ja metaandmed igale lehele.',
+      'langs:3': 'Mitu keelt: iga keel on sisuliselt eraldi leht, mida tuleb tõlkida ja testida.',
+      'content:text': 'Tekstide kirjutamine: kirjutame müüvad ja otsingusõbralikud tekstid sinu info põhjal.',
+      'content:all': 'Tekstid ja visuaalid: sisu loomine on sageli suurem töö kui lehe ehitamine.',
+      'extras:booking-embed': 'Olemasoleva broneerimise lisamine on lihtne, kui süsteem võimaldab seda lehele lisada.',
+      'extras:calc': 'Hinnakalkulaator: hinnaloogika tuleb koos sinuga läbi mõelda.',
+      'extras:integration': 'Liidestus: hind sõltub sellest, kas sinu süsteemil on API.',
+      'extras:blog': 'Blogi: seadistame sisuhalduse, et saaksid postitusi ise lisada.',
+    },
+    noFactors: 'Sinu valikud mahuvad baaspaketti.',
+    included: 'Igas hinnas sees',
+    includedList: ['Oma disain, mitte mall', 'Kiire telefonis', 'Tehniline SEO ja analüütika', 'Sisu muudad ise', 'Fikseeritud hind kirjalikult', 'Kood, sisu ja domeen kuuluvad sulle'],
+    cta: 'Küsi täpset hinda',
+    ctaSub: 'Fikseeritud hind kirjalikult ühe tööpäeva jooksul.',
+    reset: 'Alusta uuesti',
+    resultH: 'Sinu tulemus',
+    pick: 'Vali, mida vajad, ja tulemus ilmub siia.',
+    howH: 'Kuidas kalkulaator hinna leiab',
+    how: [
+      'Kalkulaator kasutab ainult meie avalikke alghindu: ettevõtte koduleht kuni 6 lehega alates 900 €, veebiplatvormid alates 2 500 € ja automatiseerimine alates 800 €.',
+      'Lisalehed, keeled, sisu loomine ja erifunktsioonid lisavad tööd, aga nende hind sõltub mahust. Seepärast näitab kalkulaator, mis sinu puhul hinda mõjutab, mitte väljamõeldud täpset summat.',
+      'Täpse hinna saad pärast lühikest vestlust. See on fikseeritud ja kirjalik ega muutu projekti käigus, kui ulatus jääb samaks.',
+    ],
+    moreH: 'Loe lähemalt',
+    more: [
+      ['/blogi/kodulehe-hind', 'Kui palju maksab koduleht 2026. aastal?'],
+      ['/blogi/wix-voi-tellitud-koduleht', 'Wix või tellitud koduleht: kumb sobib ettevõttele?'],
+      ['/teenused/veebilehed/kodulehe-tegemine', 'Kodulehe tegemine ettevõttele'],
+      ['/tasuta-kodulehe-audit', 'Tasuta kodulehe audit ja kiirustest'],
+    ],
+    faq: [
+      ['Kui palju maksab koduleht?', 'Meie juures algab kuni 6 lehega ettevõtte koduleht 900 eurost ja veebiplatvorm 2 500 eurost. Eestis jääb väikese ja keskmise ettevõtte kodulehe hind sageli vahemikku 900–4000 €. Täpne hind sõltub lehtede arvust, keeltest, sisust ja funktsioonidest.'],
+      ['Miks kalkulaator ei näita täpset summat?', 'Lisalehtede, keelte ja funktsioonide töömaht on igal projektil erinev. Ütleme pigem ausalt, mis hinda mõjutab, ja saadame ühe tööpäeva jooksul fikseeritud hinna.'],
+      ['Millal muutub koduleht platvormiks?', 'Kui lehel on kliendikontod, oma broneerimine koos maksetega, portaal või muu loogika, mida kasutajad sisselogituna kasutavad. Siis on tegu veebiplatvormiga, mis algab 2 500 eurost.'],
+      ['Kas hinnas on ka majutus ja domeen?', 'Majutus ja domeen on eraldi püsikulud. Ütleme pakkumises täpselt, mis need sinu lehe puhul on.'],
+    ],
+  },
+  en: {
+    title: 'Website Cost Calculator: How Much Does a Website Cost? | drealm',
+    description: 'Answer five questions to see what kind of solution you need, where our price starts and what affects the price in your case. Websites from €900, platforms from €2,500.',
+    crumb: 'Cost calculator',
+    chip: 'Website cost calculator',
+    h1: 'How much would your website cost?',
+    lead: 'Answer five questions. You’ll see right away what kind of solution you need, where the price starts and what affects it in your case. We send an exact fixed price within one working day.',
+    q: [
+      { id: 'type', h: 'What do you need?', multi: false, opts: [
+        ['site', 'Business website', 'Services, work, contact'],
+        ['landing', 'Landing page', 'One page for one offer'],
+        ['shop', 'Online store', 'Products, cart, payments'],
+        ['platform', 'Web platform', 'Portal, rental or ordering system'],
+      ] },
+      { id: 'pages', h: 'How many pages?', multi: false, opts: [
+        ['s', 'Up to 6', 'Home, services, about, contact'],
+        ['m', '7–15', 'Each service on its own page'],
+        ['l', 'Over 15', 'Many services, areas or projects'],
+      ] },
+      { id: 'langs', h: 'How many languages?', multi: false, opts: [
+        ['1', 'One', 'For example English only'],
+        ['2', 'Two', 'For example English and Estonian'],
+        ['3', 'Three or more', 'More languages on top'],
+      ] },
+      { id: 'content', h: 'Do you have texts and images?', multi: false, opts: [
+        ['ready', 'Yes, ready', 'We provide the material'],
+        ['text', 'Need help with texts', 'We have images, no texts'],
+        ['all', 'Need help with everything', 'Texts and visuals'],
+      ] },
+      { id: 'extras', h: 'What else do you need?', multi: true, opts: [
+        ['booking-embed', 'Booking from an existing system', 'E.g. Fresha, Booksy, a hotel booking engine'],
+        ['booking-own', 'Own booking with payments', 'Calendar, rates and payment on your site'],
+        ['accounts', 'Client accounts or a portal', 'Log-in, orders, documents'],
+        ['calc', 'Price calculator or configurator', 'Clients work out the price themselves'],
+        ['integration', 'Integration with CRM or accounting', 'Data moves by itself'],
+        ['automation', 'Enquiry automation', 'Enquiries into the CRM, draft replies'],
+        ['blog', 'Blog or news', 'Content you add yourself'],
+      ] },
+    ],
+    pkg: {
+      site: ['Business website', 'from €900', 'A business website of up to 6 pages starts from €900. Usually ready in 2–4 weeks.', 'koduleht'],
+      siteBig: ['Business website', 'from €900', 'The €900 base covers up to 6 pages. Your choices add work, so the price will be higher. Small and medium business websites in Estonia often cost €900–4,000.', 'koduleht'],
+      shop: ['Online store', 'on request', 'An online store’s price depends most on the product range, the platform (Shopify, WooCommerce or custom) and integrations. We send a fixed price after a short call.', 'e-pood'],
+      platform: ['Web platform', 'from €2,500', 'Client accounts, your own booking with payments or a portal make it a platform. Platforms start from €2,500 and usually take 4–8 weeks.', 'platvorm'],
+    },
+    autoLine: 'Enquiry automation is separate work: from €800 for one process including the audit.',
+    factorsH: 'What affects your price',
+    factors: {
+      'pages:m': 'Each service on its own page: more content and structure, but also more chances to be found on Google.',
+      'pages:l': 'Over 15 pages: the biggest price factor. We’ll work out which pages you need now and which can come later.',
+      'langs:2': 'A second language: translation, separate addresses and metadata for every page.',
+      'langs:3': 'Several languages: each one is effectively a separate site to translate and test.',
+      'content:text': 'Copywriting: we write texts that sell and rank, based on your information.',
+      'content:all': 'Texts and visuals: creating content is often more work than building the site.',
+      'extras:booking-embed': 'Adding an existing booking system is simple if it can be embedded.',
+      'extras:calc': 'Price calculator: we work out the pricing logic together with you.',
+      'extras:integration': 'Integration: the price depends on whether your system has an API.',
+      'extras:blog': 'Blog: we set up content management so you can add posts yourself.',
+    },
+    noFactors: 'Your choices fit the base package.',
+    included: 'Included in every price',
+    includedList: ['Custom design, not a template', 'Fast on mobile', 'Technical SEO and analytics', 'You edit the content', 'Fixed price in writing', 'Code, content and domain are yours'],
+    cta: 'Get an exact price',
+    ctaSub: 'A fixed price in writing within one working day.',
+    reset: 'Start again',
+    resultH: 'Your result',
+    pick: 'Choose what you need and your result appears here.',
+    howH: 'How the calculator works out the price',
+    how: [
+      'The calculator only uses our published starting prices: business websites of up to 6 pages from €900, web platforms from €2,500 and automation from €800.',
+      'Extra pages, languages, content creation and special features add work, but their price depends on scope. So the calculator shows what affects your price rather than an invented exact figure.',
+      'You get an exact price after a short call. It is fixed, in writing, and doesn’t change during the project as long as the scope stays the same.',
+    ],
+    moreH: 'Read more',
+    more: [
+      ['/en/blog', 'Guides on websites, SEO and AI'],
+      ['/en/services/website-development/business-websites', 'Business website development'],
+      ['/en/free-website-audit', 'Free website audit and speed test'],
+    ],
+    faq: [
+      ['How much does a website cost?', 'With us, a business website of up to 6 pages starts from €900 and a web platform from €2,500. Small and medium business websites in Estonia often cost €900–4,000. The exact price depends on pages, languages, content and features.'],
+      ['Why doesn’t the calculator show an exact figure?', 'The work behind extra pages, languages and features differs for every project. We’d rather say honestly what affects the price and send a fixed price within one working day.'],
+      ['When does a website become a platform?', 'When it has client accounts, its own booking with payments, a portal or other logic people use while logged in. That makes it a web platform, which starts from €2,500.'],
+      ['Are hosting and domain included?', 'Hosting and domain are separate running costs. We state exactly what they are for your site in the quote.'],
+    ],
+  },
+}[lang];
+
+const calcPath = lang === 'et' ? '/kodulehe-hinna-kalkulaator' : '/en/website-cost-calculator';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: C.chip,
+    url: new URL(calcPath, SITE_URL).href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    inLanguage: lang,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: C.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: new URL(r('home', lang), SITE_URL).href },
+      { '@type': 'ListItem', position: 2, name: C.crumb, item: new URL(calcPath, SITE_URL).href },
+    ],
+  },
+];
+const data = { pkg: C.pkg, factors: C.factors, autoLine: C.autoLine, noFactors: C.noFactors, contact: r('contact', lang) };
+---
+
+<V2 lang={lang} title={C.title} description={C.description} alternates={{ et: ROUTES.calc.et, en: ROUTES.calc.en }} jsonLd={jsonLd}>
+  <section class="stage">
+    <div class="stage-card page-card">
+      <canvas class="stage-gl sv-gl" data-gl aria-hidden="true"></canvas>
+      <div class="sv-shade" aria-hidden="true"></div>
+      <div class="page-hero">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href={r('home', lang)}>{t.home}</a><span>/</span><span aria-current="page">{C.crumb}</span></nav>
+        <p class="chip on-dark">{C.chip}</p>
+        <h1 class="sv-h1">{C.h1}</h1>
+        <p class="sv-lead">{C.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-sec">
+    <div class="wrap calc" data-calc>
+      <form class="calc-q" onsubmit="return false">
+        {C.q.map((q, i) => (
+          <fieldset>
+            <legend><span class="calc-n">{String(i + 1).padStart(2, '0')}</span>{q.h}</legend>
+            <div class="calc-opts">
+              {q.opts.map(([v, label, hint], oi) => (
+                <label class="calc-opt">
+                  <input type={q.multi ? 'checkbox' : 'radio'} name={q.id} value={v} checked={!q.multi && oi === 0} />
+                  <span><strong>{label}</strong><small>{hint}</small></span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+      </form>
+
+      <aside class="calc-res" aria-live="polite">
+        <p class="calc-res-h">{C.resultH}</p>
+        <p class="calc-pkg" data-pkg>{C.pkg.site[0]}</p>
+        <p class="calc-price" data-price>{C.pkg.site[1]}</p>
+        <p class="calc-note" data-note>{C.pkg.site[2]}</p>
+        <p class="calc-auto" data-auto hidden>{C.autoLine}</p>
+        <p class="calc-sub">{C.factorsH}</p>
+        <ul class="calc-factors" data-factors><li>{C.noFactors}</li></ul>
+        <a class="btn btn-dark calc-cta" data-cta href={`${r('contact', lang)}?t=koduleht`}><span>{C.cta}</span><Icon name="arrow" size={18} /></a>
+        <p class="calc-small">{C.ctaSub}</p>
+        <p class="calc-sub">{C.included}</p>
+        <ul class="calc-incl">{C.includedList.map((x) => <li><Icon name="check" size={14} />{x}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sv-sec">
+    <div class="wrap calc-text">
+      <div>
+        <h2 class="h-md">{C.howH}</h2>
+        {C.how.map((p) => <p>{p}</p>)}
+        <h2 class="h-md">{C.moreH}</h2>
+        <ul class="calc-links">{C.more.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+      </div>
+      <div class="faq">
+        {C.faq.map(([q, a]) => (
+          <details>
+            <summary>{q}<span class="faq-ic"><Icon name="plus" size={16} /></span></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="calc-data" set:html={JSON.stringify(data)} />
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-calc]');
+    const raw = document.getElementById('calc-data');
+    if (root && raw) {
+      const D = JSON.parse(raw.textContent || '{}');
+      const form = root.querySelector('form')!;
+      const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
+      const val = (n: string) => (form.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)?.value || '');
+      const extras = () => [...form.querySelectorAll<HTMLInputElement>('input[name="extras"]:checked')].map((i) => i.value);
+      const update = () => {
+        const type = val('type');
+        const ex = extras();
+        const platform = type === 'platform' || ex.includes('booking-own') || ex.includes('accounts');
+        const keys: string[] = [];
+        if (val('pages') !== 's') keys.push(`pages:${val('pages')}`);
+        if (val('langs') !== '1') keys.push(`langs:${val('langs')}`);
+        if (val('content') !== 'ready') keys.push(`content:${val('content')}`);
+        ex.forEach((e) => keys.push(`extras:${e}`));
+        const factors = keys.map((k) => D.factors[k]).filter(Boolean);
+        const pkg = platform ? D.pkg.platform : type === 'shop' ? D.pkg.shop : factors.length ? D.pkg.siteBig : D.pkg.site;
+        $('[data-pkg]').textContent = pkg[0];
+        $('[data-price]').textContent = pkg[1];
+        $('[data-note]').textContent = pkg[2];
+        $('[data-auto]').hidden = !ex.includes('automation');
+        $('[data-factors]').innerHTML = '';
+        (factors.length ? factors : [D.noFactors]).forEach((f: string) => {
+          const li = document.createElement('li');
+          li.textContent = f;
+          $('[data-factors]').appendChild(li);
+        });
+        $('[data-cta]').setAttribute('href', `${D.contact}?t=${pkg[3]}`);
+      };
+      form.addEventListener('change', update);
+      update();
+    }
+  </script>
+</V2>
+
+<style>
+  .calc { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .calc-q fieldset { border: 0; padding: 0; margin: 0 0 34px; }
+  .calc-q legend { font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.55rem); color: var(--ink); margin-bottom: 14px; display: flex; gap: 12px; align-items: baseline; }
+  .calc-n { font-family: var(--sans); font-size: 0.8rem; color: var(--r-500); letter-spacing: 0.08em; }
+  .calc-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .calc-opt { position: relative; display: block; cursor: pointer; }
+  .calc-opt input { position: absolute; opacity: 0; inset: 0; }
+  .calc-opt span { display: flex; flex-direction: column; gap: 3px; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); transition: border-color 0.2s, background 0.2s; }
+  .calc-opt strong { font-weight: 600; color: var(--ink); }
+  .calc-opt small { color: var(--muted); font-size: 0.86rem; line-height: 1.35; }
+  .calc-opt:hover span { border-color: var(--r-400); }
+  .calc-opt input:checked + span { border-color: var(--r-500); background: #fff; box-shadow: inset 0 0 0 1px var(--r-500); }
+  .calc-opt input:focus-visible + span { outline: 2px solid var(--r-500); outline-offset: 2px; }
+  .calc-res { position: sticky; top: 100px; background: var(--r-900); color: var(--on-dark); border-radius: var(--r-xl); padding: clamp(22px, 3vw, 32px); }
+  .calc-res-h, .calc-sub { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-dark-2); margin: 0 0 8px; }
+  .calc-sub { margin-top: 22px; }
+  .calc-pkg { font-family: var(--serif); font-size: 1.5rem; margin: 0; }
+  .calc-price { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem); margin: 2px 0 10px; color: var(--peach); }
+  .calc-note, .calc-auto { color: var(--on-dark-2); margin: 0 0 8px; line-height: 1.5; }
+  .calc-auto { color: var(--on-dark); }
+  .calc-factors { margin: 0; padding-left: 18px; color: var(--on-dark); line-height: 1.5; }
+  .calc-factors li { margin-bottom: 6px; }
+  .calc-cta { margin-top: 22px; width: 100%; justify-content: center; background: var(--on-dark); color: var(--ink); }
+  .calc-small { font-size: 0.86rem; color: var(--on-dark-2); text-align: center; margin: 8px 0 0; }
+  .calc-incl { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 0.92rem; }
+  .calc-incl li { display: flex; gap: 8px; align-items: center; }
+  .calc-text { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .calc-text p { color: var(--ink-2); line-height: 1.65; }
+  .calc-links { padding-left: 18px; line-height: 1.9; }
+  .calc-links a { color: var(--ink); }
+  @media (max-width: 900px) {
+    .calc, .calc-text { grid-template-columns: 1fr; }
+    .calc-res { position: static; }
+  }
+</style>
