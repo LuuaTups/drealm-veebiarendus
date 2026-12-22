@@ -4711,3 +4711,163 @@ dd {
 .post-author { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .post-author p:last-child { margin: 0.4rem 0 0; color: var(--ink-2); }
 .foot-tel { margin-top: 0.3rem; }
+
+/* Extra screenshots and designs on project pages */
+.proj-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 1rem;
+  margin-top: 2.4rem;
+}
+.proj-gallery figure {
+  margin: 0;
+}
+.proj-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.proj-gallery figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* Homepage: custom software positioning */
+.stage-tags li > span {
+  display: block;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+  color: rgba(255, 240, 232, 0.85);
+}
+.x-sec {
+  padding: clamp(3.5rem, 8vw, 7rem) 0;
+}
+.x-tight {
+  padding-top: 0;
+}
+.x-h {
+  max-width: 18em;
+  margin: 0.8rem 0 clamp(1.8rem, 4vw, 3rem);
+  font-size: clamp(2.1rem, 4.8vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.x-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.5rem;
+}
+.x-head .link-arrow {
+  margin-bottom: clamp(1.8rem, 4vw, 3rem);
+  white-space: nowrap;
+}
+.x-rows,
+.x-more {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.x-rows a {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(27, 2, 0, 0.18);
+  color: inherit;
+  text-decoration: none;
+}
+.x-rows li:last-child a {
+  border-bottom: 1px solid rgba(27, 2, 0, 0.18);
+}
+.x-rows h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.x-rows a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.x-rows p {
+  margin: 0;
+}
+.x-n {
+  font-size: 0.85rem;
+  opacity: 0.55;
+}
+.x-note {
+  margin: 1.6rem 0 0;
+  color: rgba(255, 240, 232, 0.8);
+}
+.x-more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1.5rem;
+}
+.x-more a {
+  display: block;
+  padding: 1.1rem 0 1.4rem;
+  border-top: 1px solid rgba(27, 2, 0, 0.18);
+  color: inherit;
+  text-decoration: none;
+}
+.x-more b {
+  display: block;
+  font-size: 1.1rem;
+}
+.x-more a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.x-more span {
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+.x-end {
+  padding-top: 0;
+}
+.x-end .x-h {
+  margin-bottom: 0.8rem;
+}
+.x-end p {
+  margin: 0 0 1.6rem;
+  font-size: 1.15rem;
+}
+@media (max-width: 760px) {
+  .x-rows a {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.4rem 0.6rem;
+  }
+  .x-rows p {
+    grid-column: 2;
+  }
+  .x-more {
+    grid-template-columns: 1fr;
+  }
+  .x-head {
+    display: block;
+  }
+}
+
+.x-ex {
+  padding: 1.1rem 0 1.4rem;
+  border-top: 1px solid rgba(27, 2, 0, 0.18);
+}
+.x-ex b {
+  display: block;
+  font-size: 1.1rem;
+}
+.x-ex span {
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+.x-fine {
+  margin: 1rem 0 0;
+  font-size: 0.88rem;
+  opacity: 0.65;
+}

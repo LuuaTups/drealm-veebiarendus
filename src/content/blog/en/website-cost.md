@@ -1,7 +1,7 @@
 ---
 title: "How Much Does a Website Cost in 2026?"
 description: "What a website really costs in Estonia in 2026: typical price ranges for DIY builders, freelancers, studios and agencies, running costs and red flags."
-summary: "At Drealm a business website of up to six pages starts from €900, a property development website with an apartment selector from €2,500 and automating one work process from €800. The price depends mostly on whether copy and photos already exist, template versus custom design, the number of languages, features such as booking, a shop or integrations, whether you edit content yourself, and how well technical SEO and speed are handled. On top of that come running costs such as the domain, hosting and maintenance."
+summary: "At Drealm a business website of up to six pages starts from €900, a property development website with an apartment selector from €4,000 and automating one work process from €800. The price depends mostly on whether copy and photos already exist, template versus custom design, the number of languages, features such as booking, a shop or integrations, whether you edit content yourself, and how well technical SEO and speed are handled. On top of that come running costs such as the domain, hosting and maintenance."
 pubDate: 2026-10-05
 translationKey: "price"
 service: "website"

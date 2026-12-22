@@ -12,6 +12,7 @@ export const postUrl = (p: Post) => `${ROUTES.blog[postLang(p)]}/${postSlug(p)}`
 export const POST_SERVICE: Record<string, string> = {
   website: 'veebilehed',
   development: 'platvormid',
+  'custom-software': 'eritarkvara',
   'ai-automation': 'automatiseerimine',
   'local-seo': 'seo',
   'meta-ads': 'meta',

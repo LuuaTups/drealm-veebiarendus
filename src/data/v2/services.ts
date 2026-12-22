@@ -1,4 +1,4 @@
-// drealm v2: the nine services (Estonian). English lives in services.en.ts with the same ids.
+// drealm v2: the services (Estonian). English lives in services.en.ts with the same ids.
 import { SERVICES_EN } from './services.en';
 
 export type IconName =
@@ -30,9 +30,60 @@ export interface Service {
   timeline: string;
   faqs: { q: string; a: string }[];
   related: string[];
+  /** illustrative systems we could build; never presented as client work */
+  examples?: { t: string; d: string }[];
 }
 
 export const SERVICES: Service[] = [
+  {
+    id: 'eritarkvara',
+    slug: 'eritarkvara',
+    name: 'Eritarkvara',
+    group: 'Veeb',
+    icon: 'stack',
+    short: 'Süsteemid, mis on ehitatud sinu ettevõtte järgi.',
+    pain: 'Terve ettevõte jookseb ühe Exceli tabeli peal.',
+    metaTitle: 'Eritarkvara arendus: süsteemid sinu ettevõtte järgi | drealm',
+    metaDescription: 'Eritarkvara arendus ettevõtetele: sisemised töösüsteemid, kliendiportaalid ja liidestused. Fikseeritud hind ja kood jääb sinu omaks.',
+    h1: 'Eritarkvara, mis teeb täpselt seda, mida sinu äri vajab.',
+    lead: 'Kui valmislahendus enam ei sobi ja töö käib Excelis, e-kirjades ja mitmes eraldi süsteemis, ehitame sinu protsessi järgi ühe süsteemi.',
+    forWho: [
+      'Tellimused, laoseis või pakkumised on tabelites, mida oskab hallata ainult üks inimene.',
+      'Sama info sisestatakse käsitsi mitmesse süsteemi.',
+      'Valmistarkvaras pole funktsiooni, ilma milleta sinu protsess ei tööta.',
+    ],
+    deliverables: [
+      { icon: 'stack', t: 'Töösüsteem', d: 'Tellimused, tööjärjekorrad ja andmed ühes kohas.' },
+      { icon: 'doc', t: 'Kliendiportaal', d: 'Kliendid ja partnerid näevad oma infot ise.' },
+      { icon: 'flow', t: 'Liidestused', d: 'Majandustarkvara, CRM, maksed ja tarne.' },
+      { icon: 'spark', t: 'AI ja automatiseerimine', d: 'Korduv töö liigub süsteemis ise.' },
+      { icon: 'check', t: 'Õigused ja haldus', d: 'Igal rollil oma vaated ja tegevused.' },
+      { icon: 'bell', t: 'Hooldus', d: 'Uuendused ja varukoopiad jäävad meie hooleks.' },
+    ],
+    steps: [
+      { t: 'Kaardistus', d: 'Paneme kirja protsessi ja selle, mida süsteem peab tegema.' },
+      { t: 'Prototüüp', d: 'Näed vaateid enne arendust.' },
+      { t: 'Arendus', d: 'Ehitame osade kaupa ja testime päris andmetega.' },
+      { t: 'Kasutusele', d: 'Koolitame tiimi ja hoiame süsteemi töös.' },
+    ],
+    priceFrom: '6 000 €',
+    priceNote: 'Hind sõltub süsteemi mahust. Fikseerime selle kirjalikult enne arenduse algust.',
+    timeline: 'Sõltub mahust',
+    faqs: [
+      { q: 'Kellele kood kuulub?', a: 'Sulle. Kood, andmed ja ligipääsud jäävad sinu omaks.' },
+      { q: 'Kas saab ühendada olemasolevate süsteemidega?', a: 'Jah, kui süsteemil on liides või andmeid saab turvaliselt vahetada. Vaatame selle kaardistuse ajal üle.' },
+      { q: 'Kas meil on üldse eritarkvara vaja?', a: 'Mitte alati. Kui valmislahendus teeb sinu töö ära, ütleme seda kohe.' },
+    ],
+    related: ['platvormid', 'automatiseerimine', 'ettevotte-ai'],
+    examples: [
+      { t: 'Tootmine', d: 'Tellimused, tootmisjärjekord ja materjalide seis ühes vaates. Müük näeb kohe, millal tellimus valmib.' },
+      { t: 'Hulgimüük', d: 'Tellimiskeskkond, kus iga klient näeb oma hindu ja tellimused liiguvad otse laotarkvarasse.' },
+      { t: 'Ehitus', d: 'Objektid, alltöövõtjad, pakkumised ja aktid ühes süsteemis, mobiilivaatega platsil töötajatele.' },
+      { t: 'Transport ja logistika', d: 'Veod, autojuhid ja saatedokumendid. Klient näeb ise, kus tema saadetis on.' },
+      { t: 'Kinnisvarahaldus', d: 'Üürnike teated, arved ja lepingud portaalis, mis asendab telefonikõnesid ja e-kirju.' },
+      { t: 'Teenusettevõte', d: 'Broneeringud, kliendikaardid ja meeldetuletused ühes süsteemis, iga rolli jaoks eraldi õigustega.' },
+    ],
+  },
   {
     id: 'veebilehed',
     slug: 'veebilehed',
@@ -81,22 +132,23 @@ export const SERVICES: Service[] = [
     name: 'Platvormid',
     group: 'Veeb',
     icon: 'plan',
-    short: 'Korterivalikud, broneerimine ja kliendiportaalid.',
-    pain: 'Ostjad helistavad, et küsida, millised korterid on veel vabad.',
-    metaTitle: 'Kinnisvaraarenduse leht ja veebiplatvormid | drealm',
-    metaDescription: 'Korterivalik ja plaanid arendusprojektile, broneerimissüsteemid ja kliendiportaalid. Ehitame tööriista, mis müüb ja säästab aega.',
+    short: 'Portaalid, rendi- ja broneerimisplatvormid, turuplatsid.',
+    pain: 'Tavalisest kodulehest jääb väheks: kliendid peavad sisse logima, broneerima, rentima või tellima.',
+    metaTitle: 'Veebiplatvormi arendus: portaalid, rendi- ja broneerimisplatvormid | drealm',
+    metaDescription: 'Veebiplatvormide arendus: kliendi- ja kinnisvaraportaalid, rendi- ja broneerimisplatvormid, turuplatsid ja B2B tellimiskeskkonnad koos maksete ja liidestustega. Alates 4 000 €.',
     h1: 'Kui tavalisest kodulehest jääb väheks.',
-    lead: 'Ehitame veebitööriista, mitte ainult lehte: interaktiivse korterivaliku arendusprojektile, broneerimissüsteemi või portaali, kuhu kliendid sisse logivad.',
+    lead: 'Ehitame veebiplatvorme, kus kliendid logivad sisse, broneerivad, rendivad või tellivad: portaalid, rendi- ja broneerimisplatvormid, turuplatsid, B2B tellimiskeskkonnad ja arendusprojektide korterivalikud.',
     forWho: [
       'Müüd kortereid ja ostjad küsivad pidevalt, mis on vaba ja mis maksab.',
       'Broneeringud tulevad telefoni ja e-kirjaga ning lähevad segamini.',
       'Klientidel on vaja ühte kohta, kus näha dokumente ja seisu.',
+      'Rendid tehnikat, ruume või tooteid ja saadavust hoitakse tabelis.',
     ],
     deliverables: [
       { icon: 'plan', t: 'Korterivalik', d: 'Korruseplaanid, filtrid ja staatused, mida uuendad ühest kohast.' },
       { icon: 'doc', t: 'Broneerimine', d: 'Aja või ressursi broneerimine koos kinnituste ja meeldetuletustega.' },
       { icon: 'stack', t: 'Kliendiportaal', d: 'Sisselogimine, dokumendid ja projekti seis ühes vaates.' },
-      { icon: 'mail', t: 'Päringud müüjale', d: 'Iga huvi jõuab õige inimeseni koos kogu infoga.' },
+      { icon: 'spark', t: 'Rendi- ja turuplatvorm', d: 'Saadavus, broneeringud, maksed ja tarne ühes süsteemis.' },
       { icon: 'flow', t: 'Liidesed', d: 'Ühendame CRM-i, raamatupidamise või kinnisvaraportaalidega.' },
       { icon: 'check', t: 'Hooldus', d: 'Uuendused, varukoopiad ja väikesed muudatused jäävad meie hooleks.' },
     ],
@@ -106,15 +158,15 @@ export const SERVICES: Service[] = [
       { t: 'Arendus', d: 'Ehitame ja testime päris andmetega.' },
       { t: 'Kasutusele', d: 'Koolitame tiimi ja hoiame süsteemi töös.' },
     ],
-    priceFrom: '2 500 €',
-    priceNote: 'Arendusprojekti leht korterivalikuga. Keerukamad platvormid pakkumise järgi.',
+    priceFrom: '4 000 €',
+    priceNote: 'Lihtsam platvorm, näiteks arendusprojekti korterivalik. Rendi-, turu- ja B2B platvormid pakkumise järgi.',
     timeline: '4–8 nädalat',
     faqs: [
       { q: 'Kas korterite staatusi saab ise muuta?', a: 'Jah. Staatused, hinnad ja plaanid muudad halduses ning need uuenevad lehel kohe.' },
       { q: 'Kas saab ühendada KV.ee või City24-ga?', a: 'Jah, objektid saab sünkroniseerida kinnisvaraportaalidega, et sama infot ei peaks kaks korda sisestama.' },
       { q: 'Kas teete ka mitmekeelseid platvorme?', a: 'Jah. Eesti, inglise, vene ja soome keel on tavapärased.' },
     ],
-    related: ['veebilehed', 'automatiseerimine', 'meta'],
+    related: ['eritarkvara', 'automatiseerimine', 'veebilehed'],
   },
   {
     id: 'seo',
@@ -384,6 +436,9 @@ export const SERVICES: Service[] = [
   },
 ];
 
+const SERVICE_ORDER = ['eritarkvara', 'platvormid', 'automatiseerimine', 'ettevotte-ai', 'veebilehed', 'seo', 'meta', 'reklaampildid', 'video', 'koolitused'];
+SERVICES.sort((a, b) => SERVICE_ORDER.indexOf(a.id) - SERVICE_ORDER.indexOf(b.id));
+
 export type Lang = 'et' | 'en';
 
 export const servicesFor = (lang: Lang) => (lang === 'en' ? SERVICES_EN : SERVICES);
@@ -402,6 +457,6 @@ export const priceOffer = (s: Service) => {
   };
 };
 export const GROUP_LABEL: Record<Lang, Record<Group, string>> = {
-  et: { Veeb: 'Veeb', Turundus: 'Turundus', AI: 'AI' },
-  en: { Veeb: 'Web', Turundus: 'Marketing', AI: 'AI' },
+  et: { Veeb: 'Tarkvara ja veeb', Turundus: 'Turundus', AI: 'AI' },
+  en: { Veeb: 'Software & web', Turundus: 'Marketing', AI: 'AI' },
 };

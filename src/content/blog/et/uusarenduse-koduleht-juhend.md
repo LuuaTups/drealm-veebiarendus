@@ -1,7 +1,7 @@
 ---
 title: "Uusarenduse koduleht: mida see peab sisaldama"
 description: "Mida peab sisaldama hea uusarenduse koduleht: korterivalik, plaanid, staatused, visuaalid, asukoht, mitmekeelsus, päringute liikumine ja õige avamise aeg."
-summary: "Uusarenduse koduleht peab sisaldama telefonis töötavat korterivalikut, iga korteri eraldi lehte plaaniga, alati õigeid staatusi, visuaale, asukoha infot, vajadusel mitut keelt ja päringute selget liikumist müügimeeskonnani. Drealmis algab arendusprojekti leht korterivalikuga 2 500 eurost."
+summary: "Uusarenduse koduleht peab sisaldama telefonis töötavat korterivalikut, iga korteri eraldi lehte plaaniga, alati õigeid staatusi, visuaale, asukoha infot, vajadusel mitut keelt ja päringute selget liikumist müügimeeskonnani. Drealmis algab arendusprojekti leht korterivalikuga 4 000 eurost."
 pubDate: 2026-10-05
 translationKey: "development"
 service: "development"

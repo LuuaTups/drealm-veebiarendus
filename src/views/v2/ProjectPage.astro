@@ -1,6 +1,6 @@
 ---
 import V2 from '../../layouts/V2.astro';
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Icon from '../../components/mock/Icon.astro';
 import ProjectShot from '../../components/v2/ProjectShot.astro';
 import ProjectCard from '../../components/v2/ProjectCard.astro';
@@ -110,6 +110,18 @@ const jsonLd = [
         {c.challenge.map((x) => <p>{x}</p>)}
         <h2>{c.solutionH}</h2>
         {c.solution.map((x) => <p>{x}</p>)}
+        {
+          p.gallery?.length && (
+            <div class="proj-gallery">
+              {p.gallery.map((g) => (
+                <figure>
+                  <Image src={shotFiles[`../../assets/projects/${g.src}`].default} alt={g[lang]} widths={[480, 800, 1200]} sizes="(max-width: 960px) 92vw, 640px" loading="lazy" />
+                  <figcaption>{g[lang]}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )
+        }
       </div>
       <aside class="incl-card proj-facts" data-glow>
         <dl>

@@ -1,0 +1,465 @@
+---
+// Robin Rattasep personal profile page: the page that should answer a search for his name.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import V2 from '../../layouts/V2.astro';
+import Icon from '../../components/mock/Icon.astro';
+import RobinTimeline from '../../components/v2/RobinTimeline.astro';
+import { type Lang } from '../../data/v2/services';
+import { ROUTES, SITE_URL, EMAIL, PHONES, UI, r } from '../../data/v2/ui';
+import { PROJECTS, pName, projHref } from '../../data/v2/projects';
+import { ROBIN_SKILLS, ROBIN_SAME_AS } from '../../data/v2/robin';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+
+const c = {
+  et: {
+    title: 'Robin Rattasep: tarkvaraarendaja ja Drealmi asutaja',
+    description: 'Robin Rattasep on tarkvaraarendaja, AI-lahenduste ekspert ja Drealmi asutaja. Ta ehitab ettevõtetele AI-süsteeme, eritarkvara ja veebiplatvorme ning töötab Eesti ja Austraalia turul.',
+    crumb: 'Robin Rattasep',
+    chip: 'Asutaja',
+    h1: 'Robin Rattasep',
+    lead: 'Tarkvaraarendaja, AI-lahenduste ekspert ja Drealmi asutaja. Ehitab süsteeme, mille peal ettevõtted teenivad raha, ja teeb seda samal tasemel rahvusvahelise turu parimatega, nii Eestis kui Austraalias.',
+    bioChip: 'Lühidalt',
+    bioH: 'Kes on Robin?',
+    bio: [
+      'Robin hakkas programmeerima 2017. aastal, sest tahtis teada, kuidas mänguserverid seestpoolt töötavad. Ta ehitas ise ühe ja see oli ühel nädalal Eesti enim mängitud FiveM server. Hiljem müüs ta selle maha Soome programmeerijale.',
+      'Sealt edasi tulid kümned e-poed ja kodulehed ning oma AI tooted. Tema FaceAI näoanalüüsi platvorm müüs tasulise teenusena kasutajatele rahvusvahelisel turul, teenis üle 10 000 € ja jõudis mobiiliäppi. See on turg, kus konkureeritakse otse maailma suurimate tootestuudiotega. Ta on õpetanud Linuxit ja IT-d kutsehariduskeskuses ning viib ettevõtetes läbi AI töötubasid.',
+      'Täna on Robini tugevaimad valdkonnad AI-lahendused ja automatiseerimine, ärisüsteemide ja ERP-de liidesed ning keerukad veebiplatvormid. Tema ehitatud süsteemid haldavad päris laoseisu, tellimusi, makseid ja broneeringuid ettevõtetes, mille käive sõltub nende töökindlusest. Ta töötab korraga Eesti ja Austraalia turul ning hoiab end kursis sellega, mida maailma tipptiimid AI vallas teevad.',
+      'Robin projekteerib ja kirjutab süsteemid ise algusest lõpuni ning hoiab need pärast käivitamist ise töös. Klient räägib otse inimesega, kes tema süsteemi ehitab, ja selle inimese teadmised ei kao kuhugi pärast projekti üleandmist.',
+    ],
+    facts: [
+      ['Ettevõte', 'OÜ Drealm, asutaja'],
+      ['Asukoht', 'Eesti ja Perth, Austraalia'],
+      ['Programmeerib', 'aastast 2017'],
+      ['Keeled', 'eesti, inglise'],
+    ],
+    numbersChip: 'Numbrites',
+    numbers: [
+      ['2017', 'programmeerib aastast'],
+      ['#1', 'Eesti enim mängitud FiveM server (ühel nädalal)'],
+      ['10 000 €+', 'FaceAI käive tasulise teenusena'],
+      ['2', 'turgu: Eesti ja Austraalia'],
+      ['Kümned', 'e-poed, platvormid ja AI süsteemid'],
+      [String(PROJECTS.length), 'tööd drealm.ee lehel'],
+    ],
+    timelineChip: 'Teekond',
+    timelineH: 'Mänguserverist ärisüsteemideni.',
+    workChip: 'Valitud tööd',
+    workH: 'Süsteemid, mida Robin on ehitanud.',
+    skillsChip: 'Oskused',
+    skillsH: 'Millega Robin tegeleb.',
+    faqChip: 'Korduma kippuvad küsimused',
+    faqH: 'Robin Rattasep lühidalt.',
+    faq: [
+      ['Kes on Robin Rattasep?', 'Robin Rattasep on Eesti tarkvaraarendaja ja tarkvarastuudio Drealm (OÜ Drealm) asutaja. Ta on AI-lahenduste, eritarkvara ja ärisüsteemide liidestuse ekspert, kes projekteerib ja kirjutab süsteemid ise algusest lõpuni. Tema ehitatud platvormid haldavad ettevõtetes laoseisu, tellimusi, makseid ja broneeringuid. Ta töötab Eesti ja Austraalia (Perth) turul.'],
+      ['Mida Robin Rattasep on teinud?', 'Robin on ehitanud ärisüsteemidega ühendatud e-poode, oma saadavusmootoriga rendi- ja broneerimisplatvorme, rahvusvahelisel turul müünud AI näoanalüüsi platvormi FaceAI, mis teenis üle 10 000 €, AI toitumisrakenduse NutriCoach, n8n automatiseerimised ja AI leadide generaatori. Tema esimene suur projekt, FiveM server Savage RP, oli ühel nädalal Eesti enim mängitud.'],
+      ['Millega Robin Rattasep praegu tegeleb?', 'Robin juhib Drealmi, mis teeb Eesti ettevõtetele eritarkvara, veebiplatvorme, e-poode ja AI lahendusi. Austraalias tegutseb ta AI koolituste brändiga TeachAI ning veebi- ja tarkvarastuudioga WA Websites. Lisaks viib ta ettevõtetes läbi AI töötubasid.'],
+      ['Kuidas Robin Rattasepaga ühendust võtta?', `Kirjuta ${EMAIL}, helista ${PHONES[0]?.label ?? ''} või saada päring aadressil drealm.ee/kontakt. Robin vastab ühe tööpäeva jooksul.`],
+    ],
+    ctaH: 'Kirjuta Robinile otse.',
+    ctaP: 'Kirjelda paari lausega, mida sul vaja on. Vastus tuleb ühe tööpäeva jooksul.',
+    jobTitle: 'Tarkvaraarendaja ja Drealmi asutaja',
+  },
+  en: {
+    title: 'Robin Rattasep: software developer and founder of Drealm',
+    description: 'Robin Rattasep is a software developer, AI solutions expert and the founder of Drealm. He builds AI systems, custom software and web platforms for companies in Estonia and Australia.',
+    crumb: 'Robin Rattasep',
+    chip: 'Founder',
+    h1: 'Robin Rattasep',
+    lead: 'Software developer, AI solutions expert and founder of Drealm. He builds systems companies make money on, to the standard of the best in the international market, in both Estonia and Australia.',
+    bioChip: 'In short',
+    bioH: 'Who is Robin?',
+    bio: [
+      'Robin started programming in 2017 because he wanted to know how game servers work on the inside. He built one, and for a week it was the most played FiveM server in Estonia. He later sold it to a Finnish programmer.',
+      'Dozens of online stores, websites and his own AI products followed. His FaceAI face analysis platform sold as a paid service to users in the international market, earned over €10,000 and became a mobile app, in a market where you compete head-on with the world’s biggest product studios. He has taught Linux and IT at a vocational school and runs AI workshops for companies.',
+      'Today Robin’s strongest fields are AI solutions and automation, ERP and business system integrations, and complex web platforms. Systems he built handle real stock, orders, payments and bookings for companies whose revenue depends on them. He works in the Estonian and Australian markets at the same time and keeps up with what the world’s top teams are doing in AI.',
+      'Robin designs and writes the systems himself from start to finish and keeps them running after launch. Clients talk directly to the person building their system, and that knowledge doesn’t walk away after handover.',
+    ],
+    facts: [
+      ['Company', 'OÜ Drealm, founder'],
+      ['Based in', 'Estonia and Perth, Australia'],
+      ['Programming', 'since 2017'],
+      ['Languages', 'Estonian, English'],
+    ],
+    numbersChip: 'In numbers',
+    numbers: [
+      ['2017', 'programming since'],
+      ['#1', 'most played FiveM server in Estonia (for a week)'],
+      ['€10,000+', 'FaceAI revenue as a paid service'],
+      ['2', 'markets: Estonia and Australia'],
+      ['Dozens', 'stores, platforms and AI systems'],
+      [String(PROJECTS.length), 'projects on drealm.ee'],
+    ],
+    timelineChip: 'Path',
+    timelineH: 'From a game server to business systems.',
+    workChip: 'Selected work',
+    workH: 'Systems Robin has built.',
+    skillsChip: 'Skills',
+    skillsH: 'What Robin works on.',
+    faqChip: 'FAQ',
+    faqH: 'Robin Rattasep in brief.',
+    faq: [
+      ['Who is Robin Rattasep?', 'Robin Rattasep is an Estonian software developer and the founder of the software studio Drealm (OÜ Drealm). He is an expert in AI solutions, custom software and business system integrations, and designs and writes the systems himself from start to finish. Platforms he built handle stock, orders, payments and bookings for companies. He works in the Estonian and Australian (Perth) markets.'],
+      ['What has Robin Rattasep built?', 'Robin has built online stores connected to ERP systems, rental and booking platforms with their own availability engines, the AI face analysis platform FaceAI, which sold internationally and earned over €10,000, the AI nutrition app NutriCoach, n8n automations and an AI lead generator. His first big project, the FiveM server Savage RP, was for one week the most played in Estonia.'],
+      ['What does Robin Rattasep do now?', 'Robin runs Drealm, which builds custom software, web platforms, online stores and AI solutions for companies. In Australia he runs the AI training brand TeachAI and the web and software studio WA Websites. He also runs AI workshops for companies.'],
+      ['How do I contact Robin Rattasep?', `Email ${EMAIL}, call ${PHONES[0]?.label ?? ''} or send an enquiry at drealm.ee/en/contact. Robin replies within one working day.`],
+    ],
+    ctaH: 'Write to Robin directly.',
+    ctaP: 'Describe what you need in a couple of sentences. You’ll get a reply within one working day.',
+    jobTitle: 'Software developer and founder of Drealm',
+  },
+}[lang];
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/photos/robin.{jpg,jpeg,png,webp}', { eager: true });
+const photo = Object.values(photos)[0]?.default;
+
+const work = ['faceai', 'nutricoach', 'teachai', 'outreach', 'leadgen', 'fivem'].map((id) => PROJECTS.find((p) => p.id === id)!).filter(Boolean);
+const pageUrl = new URL(r('robin', lang), SITE_URL).href;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: pageUrl,
+    inLanguage: lang,
+    mainEntity: {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/meist#robin`,
+      name: 'Robin Rattasep',
+      url: pageUrl,
+      jobTitle: c.jobTitle,
+      description: c.description,
+      email: `mailto:${EMAIL}`,
+      worksFor: { '@id': `${SITE_URL}/#org` },
+      knowsAbout: ROBIN_SKILLS[lang],
+      knowsLanguage: ['et', 'en'],
+      homeLocation: { '@type': 'Country', name: lang === 'et' ? 'Eesti' : 'Estonia' },
+      sameAs: ROBIN_SAME_AS,
+      ...(photo ? { image: new URL(photo.src, SITE_URL).href } : {}),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: new URL(r('home', lang), SITE_URL).href },
+      { '@type': 'ListItem', position: 2, name: t.about, item: new URL(r('about', lang), SITE_URL).href },
+      { '@type': 'ListItem', position: 3, name: c.crumb, item: pageUrl },
+    ],
+  },
+];
+---
+
+<V2 lang={lang} title={c.title} description={c.description} alternates={{ et: ROUTES.robin.et, en: ROUTES.robin.en }} jsonLd={jsonLd} ogType="profile">
+  <section class="stage">
+    <div class="stage-card page-card">
+      <canvas class="stage-gl sv-gl" data-gl aria-hidden="true"></canvas>
+      <div class="sv-shade" aria-hidden="true"></div>
+      <div class="page-hero">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href={r('home', lang)}>{t.home}</a><span>/</span><a href={r('about', lang)}>{t.about}</a><span>/</span><span aria-current="page">{c.crumb}</span></nav>
+        <p class="chip on-dark">{c.chip}</p>
+        <h1 class="sv-h1 about-h1">{c.h1}</h1>
+        <p class="sv-lead">{c.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-sec">
+    <div class="wrap rp-bio">
+      <div>
+        <p class="chip">{c.bioChip}</p>
+        <h2 class="grad">{c.bioH}</h2>
+        {c.bio.map((p) => <p class="rp-p">{p}</p>)}
+      </div>
+      <div>
+      {photo && (
+        <figure class="rp-photo">
+          <Image src={photo} alt="Robin Rattasep" widths={[480]} sizes="(max-width: 760px) 92vw, 420px" />
+        </figure>
+      )}
+      <dl class="rp-facts">
+        {
+          c.facts.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-sec">
+    <div class="wrap">
+      <p class="chip">{c.numbersChip}</p>
+      <dl class="rp-nums">
+        {
+          c.numbers.map(([n, l]) => (
+            <div>
+              <dt>{n}</dt>
+              <dd>{l}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="sv-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="chip">{c.timelineChip}</p>
+          <h2 class="grad">{c.timelineH}</h2>
+        </div>
+      </div>
+      <RobinTimeline lang={lang} />
+    </div>
+  </section>
+
+  <section class="sv-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="chip">{c.workChip}</p>
+          <h2 class="grad">{c.workH}</h2>
+        </div>
+      </div>
+      <ul class="rp-work">
+        {
+          work.map((p) => (
+            <li>
+              <a href={projHref(p, lang)}>
+                <span class="rp-name">{pName(p, lang)}</span>
+                <span class="rp-type">{p[lang].type}</span>
+                <span class="rp-year">{p.year}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="rp-all"><a href={r('work', lang)}>{t.allWork} →</a></p>
+    </div>
+  </section>
+
+  <section class="sv-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="chip">{c.skillsChip}</p>
+          <h2 class="grad">{c.skillsH}</h2>
+        </div>
+      </div>
+      <ul class="rp-skills">{ROBIN_SKILLS[lang].map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sv-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="chip">{c.faqChip}</p>
+          <h2 class="grad">{c.faqH}</h2>
+        </div>
+      </div>
+      <div class="rp-faq">
+        {
+          c.faq.map(([q, a]) => (
+            <div>
+              <h3>{q}</h3>
+              <p>{a}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-sec sv-last">
+    <div class="wrap">
+      <div class="about-cta dark-card" data-glow>
+        <div>
+          <h2>{c.ctaH}</h2>
+          <p>{c.ctaP}</p>
+        </div>
+        <a class="cta-glow" href={r('contact', lang)}><span class="box"><Icon name="arrow" size={16} /></span>{t.askPrice}</a>
+      </div>
+    </div>
+  </section>
+</V2>
+
+<style>
+  .rp-bio {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .rp-p {
+    color: var(--ink-2);
+    font-size: 1.08rem;
+    line-height: 1.7;
+    max-width: 62ch;
+    margin: 1rem 0 0;
+  }
+  .rp-photo {
+    margin: 0 0 1.5rem;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--r-m);
+  }
+  .rp-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .rp-facts {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .rp-facts div {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rp-facts dt {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .rp-facts dd {
+    margin: 0.2rem 0 0;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+  .rp-nums {
+    margin: 1.2rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .rp-nums div {
+    padding: 1.6rem 1.5rem 1.6rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rp-nums dt {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .rp-nums dd {
+    margin: 0.5rem 0 0;
+    color: var(--ink-2);
+    max-width: 24ch;
+  }
+  @media (max-width: 760px) {
+    .rp-nums {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .rp-faq {
+    border-top: 1px solid var(--line);
+  }
+  .rp-faq div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rp-faq h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+  .rp-faq p {
+    margin: 0;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  @media (max-width: 760px) {
+    .rp-faq div {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+  .rp-work {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .rp-work a {
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .rp-work a:hover .rp-name {
+    color: var(--r-500);
+  }
+  .rp-name {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  }
+  .rp-type {
+    color: var(--ink-2);
+  }
+  .rp-year {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .rp-all a {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .rp-skills {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 3rem;
+  }
+  .rp-skills li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+    break-inside: avoid;
+    color: var(--ink);
+  }
+  @media (max-width: 760px) {
+    .rp-bio {
+      grid-template-columns: 1fr;
+    }
+    .rp-work a {
+      grid-template-columns: 1fr auto;
+    }
+    .rp-type {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .rp-skills {
+      columns: 1;
+    }
+  }
+</style>

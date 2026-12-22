@@ -37,6 +37,7 @@ export const ROUTES = {
   faq: { et: '/kkk', en: '/en/faq' },
   contact: { et: '/kontakt', en: '/en/contact' },
   about: { et: '/meist', en: '/en/about' },
+  robin: { et: '/robin-rattasep', en: '/en/robin-rattasep' },
   blog: { et: '/blogi', en: '/en/blog' },
   privacy: { et: '/privaatsus', en: '/en/privacy' },
   calc: { et: '/kodulehe-hinna-kalkulaator', en: '/en/website-cost-calculator' },

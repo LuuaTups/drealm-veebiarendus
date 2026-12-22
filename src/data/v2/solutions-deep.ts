@@ -41,7 +41,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
         { t: 'Kõigi klientide üleviimine', d: 'Saadame kutsed, aitame esimesed sisselogimised läbi teha ja parandame, mis vaja.' },
       ],
       pricing: [
-        'B2B keskkond on platvorm ja platvormid algavad 2 500 eurost. Hinda mõjutab kõige rohkem see, kui keerulised on sinu hinnareeglid ja millise süsteemiga tuleb liidestuda. Kui laoprogrammil on dokumenteeritud liides, on töö etteaimatav. Kui liidest pole, tuleb leida teine lahendus, näiteks failivahetus.',
+        'B2B keskkond on platvorm ja platvormid algavad 4 000 eurost. Hinda mõjutab kõige rohkem see, kui keerulised on sinu hinnareeglid ja millise süsteemiga tuleb liidestuda. Kui laoprogrammil on dokumenteeritud liides, on töö etteaimatav. Kui liidest pole, tuleb leida teine lahendus, näiteks failivahetus.',
         'Teised hinda mõjutavad asjad on tootevalikute arv, mitme keele vajadus, kliendi töötajate erinevad õigused ja see, kas samal platvormil töötab ka tavaklientide e-pood. Platvormi arendus võtab tavaliselt 4–8 nädalat.',
       ],
       faqs: [
@@ -75,7 +75,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
         { t: 'Moving all customers over', d: 'We send invitations, help with the first logins and fix whatever comes up.' },
       ],
       pricing: [
-        'A B2B portal is a platform, and platforms start from €2,500. The biggest price factors are how complex your pricing rules are and which system it has to integrate with. If your inventory software has a documented API, the work is predictable. If not, another route is needed, such as file exchange.',
+        'A B2B portal is a platform, and platforms start from €4,000. The biggest price factors are how complex your pricing rules are and which system it has to integrate with. If your inventory software has a documented API, the work is predictable. If not, another route is needed, such as file exchange.',
         'Other factors are the number of product variants, the need for several languages, different permissions for customer staff, and whether a consumer store runs on the same platform. Platform development usually takes 4–8 weeks.',
       ],
       faqs: [
@@ -113,7 +113,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
         { t: 'Avamine ja tugi', d: 'Platvorm läheb käiku ja jälgime esimesi nädalaid koos sinuga.' },
       ],
       pricing: [
-        'Rendiplatvorm on platvorm ning platvormid algavad 2 500 eurost. Hinda mõjutab enim saadavuse loogika keerukus: kas on üks ladu või mitu, kas renditakse päevade või tundide kaupa, kas esemetel on komplektid ja kas sama toodet nii müüakse kui renditakse.',
+        'Rendiplatvorm on platvorm ning platvormid algavad 4 000 eurost. Hinda mõjutab enim saadavuse loogika keerukus: kas on üks ladu või mitu, kas renditakse päevade või tundide kaupa, kas esemetel on komplektid ja kas sama toodet nii müüakse kui renditakse.',
         'Lisaks mõjutavad hinda makse- ja tarnelahendused, firmaklientide arve alusel maksmine, keelte arv ja see, kas vanast e-poest tuleb tooted ja kliendid üle tuua. Platvormi arendus võtab tavaliselt 4–8 nädalat.',
       ],
       faqs: [
@@ -147,7 +147,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
         { t: 'Launch and support', d: 'The platform goes live and we watch the first weeks together with you.' },
       ],
       pricing: [
-        'A rental platform is a platform, and platforms start from €2,500. The main price factor is how complex availability is: one warehouse or several, rental by day or by hour, item bundles, and whether the same product is both sold and rented.',
+        'A rental platform is a platform, and platforms start from €4,000. The main price factor is how complex availability is: one warehouse or several, rental by day or by hour, item bundles, and whether the same product is both sold and rented.',
         'Payment and delivery options, invoice payment for business customers, the number of languages and whether products and customers need moving from an old store also affect the price. Platform development usually takes 4–8 weeks.',
       ],
       faqs: [
@@ -185,7 +185,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
         { t: 'Täitmine ja käivitus', d: 'Portaal avatakse siis, kui sees on piisavalt objekte, et ostjal oleks mida vaadata.' },
       ],
       pricing: [
-        'Platvormide hinnad algavad 2 500 eurost, aga kuulutajate kontode ja impordiga portaal on keerukam kui lihtne objektinimekiri. Sellise portaali hinna saad pärast kaardistust, kui on selge, mitu objektitüüpi, mitu importi ja millised maksed on vaja.',
+        'Platvormide hinnad algavad 4 000 eurost, aga kuulutajate kontode ja impordiga portaal on keerukam kui lihtne objektinimekiri. Sellise portaali hinna saad pärast kaardistust, kui on selge, mitu objektitüüpi, mitu importi ja millised maksed on vaja.',
         'Hinda mõjutavad veel kaardi ja otsingu nõuded, keelte arv, modereerimise töövoog ning see, kas kuulutuste eest võetakse tasu. Kõige odavam on alustada ühest objektitüübist ja lisada teisi siis, kui esimene töötab.',
       ],
       faqs: [
@@ -219,7 +219,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
         { t: 'Filling and launch', d: 'The portal opens once it holds enough listings for buyers to browse.' },
       ],
       pricing: [
-        'Platforms start from €2,500, but a portal with advertiser accounts and imports is more complex than a simple listing page. You get its price after mapping, once the number of property types, imports and payment needs is clear.',
+        'Platforms start from €4,000, but a portal with advertiser accounts and imports is more complex than a simple listing page. You get its price after mapping, once the number of property types, imports and payment needs is clear.',
         'Map and search requirements, the number of languages, the moderation workflow and whether listings are paid also affect the price. The cheapest route is to start with one property type and add others once the first works.',
       ],
       faqs: [
@@ -257,7 +257,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
         { t: 'Avamine ja koolitus', d: 'Näitame büroo juhile ja maakleritele, kuidas portaali hallata.' },
       ],
       pricing: [
-        'Maakleribüroo portaal on platvorm ja platvormid algavad 2 500 eurost. Hind sõltub eelkõige sellest, kust objektid tulevad. Kui büroo tarkvaral on liides, on ühendus lihtne. Kui objekte tuleb hoida mitmes kohas, kulub kaardistusele ja arendusele rohkem aega.',
+        'Maakleribüroo portaal on platvorm ja platvormid algavad 4 000 eurost. Hind sõltub eelkõige sellest, kust objektid tulevad. Kui büroo tarkvaral on liides, on ühendus lihtne. Kui objekte tuleb hoida mitmes kohas, kulub kaardistusele ja arendusele rohkem aega.',
         'Lisaks mõjutavad hinda maaklerite arv ja õigused, piirkonna lehtede maht, keelte arv ja see, kas portaal peab tegema ka CRM-i tööd. Arendus võtab tavaliselt 4–8 nädalat.',
       ],
       faqs: [
@@ -291,7 +291,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
         { t: 'Launch and training', d: 'We show the manager and agents how to run the portal.' },
       ],
       pricing: [
-        'An agency portal is a platform, and platforms start from €2,500. The price depends mostly on where listings come from. If your agency software has an API, the connection is straightforward. If listings live in several places, mapping and development take longer.',
+        'An agency portal is a platform, and platforms start from €4,000. The price depends mostly on where listings come from. If your agency software has an API, the connection is straightforward. If listings live in several places, mapping and development take longer.',
         'The number of agents and permissions, the volume of area pages, the number of languages and whether the portal also has to do CRM work affect the price too. Development usually takes 4–8 weeks.',
       ],
       faqs: [
@@ -546,7 +546,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
       ],
       pricing: [
         'Kodulehed algavad 900 eurost. Väiksema majutuse leht, kus broneering tuleb olemasolevast broneerimismootorist, jääb sageli sellesse suurusjärku. Hinda tõstavad tubade ja pakettide lehtede arv ning keelte arv, sest iga keel tähendab ka tõlgitud ja kontrollitud tekste.',
-        'Kui broneerimismootorit pole ja otsebroneering tuleb ehitada ise koos kalendri, hindade ja maksega, on tegu platvormiga ning platvormid algavad 2 500 eurost. Lihtne koduleht valmib tavaliselt 2–4 nädalaga.',
+        'Kui broneerimismootorit pole ja otsebroneering tuleb ehitada ise koos kalendri, hindade ja maksega, on tegu platvormiga ning platvormid algavad 4 000 eurost. Lihtne koduleht valmib tavaliselt 2–4 nädalaga.',
       ],
       faqs: [
         { q: 'Kas kodulehel tohib olla odavam hind kui portaalis?', a: 'See sõltub sinu lepingust portaaliga. Paljud majutused pakuvad otse broneerijale hinna asemel lisaväärtust, näiteks hommikusööki või hilist väljaregistreerimist.' },
@@ -580,7 +580,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
       ],
       pricing: [
         'Websites start from €900. A smaller property’s site, with booking from an existing booking engine, often stays in that range. The number of room and package pages and the number of languages raise the price, since every language means translated and checked copy.',
-        'If there’s no booking engine and direct booking has to be built with calendar, rates and payment, it becomes a platform, and platforms start from €2,500. A simple website usually takes 2–4 weeks.',
+        'If there’s no booking engine and direct booking has to be built with calendar, rates and payment, it becomes a platform, and platforms start from €4,000. A simple website usually takes 2–4 weeks.',
       ],
       faqs: [
         { q: 'Can the website show a lower price than the portal?', a: 'That depends on your portal contract. Many properties offer direct bookers extra value instead of a lower price, such as breakfast or late check-out.' },
@@ -1193,7 +1193,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
         { t: 'Pakkujad enne ostjaid', d: 'Aitame esimesed pakkujad platvormile ja avame selle ostjatele, kui valik on olemas.' },
       ],
       pricing: [
-        'Platvormid algavad 2 500 eurost, kuid see hind käib arendusprojekti lehe kohta, millel on korterivalik. Turuplats kahe kasutajatüübi, maksete jagamise ja halduspaneeliga on keerukam, nii et selle hinna saad pärast kaardistust.',
+        'Platvormid algavad 4 000 eurost, kuid see hind käib arendusprojekti lehe kohta, millel on korterivalik. Turuplats kahe kasutajatüübi, maksete jagamise ja halduspaneeliga on keerukam, nii et selle hinna saad pärast kaardistust.',
         'Hinda mõjutavad kõige rohkem maksete loogika, see, kas müüakse tooteid või broneeritavaid teenuseid, tarneviiside arv, keeled ning see, kui palju tuleb esimesse versiooni. Mida väiksem on esimene versioon, seda kiiremini saab päris tehingutest õppida. Platvormi arendus võtab tavaliselt 4–8 nädalat.',
       ],
       faqs: [
@@ -1227,7 +1227,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
         { t: 'Providers before buyers', d: 'We help the first providers onto the platform and open it to buyers once there is a choice.' },
       ],
       pricing: [
-        'Platforms start from €2,500, but that price refers to a development project site with an apartment selector. A marketplace with two user types, split payments and an admin panel is more complex, so you get its price after mapping.',
+        'Platforms start from €4,000, but that price refers to a development project site with an apartment selector. A marketplace with two user types, split payments and an admin panel is more complex, so you get its price after mapping.',
         'The biggest price factors are the payment logic, whether you sell products or bookable services, the number of delivery methods, languages and how much goes into the first version. The smaller the first version, the sooner you learn from real transactions. Platform development usually takes 4–8 weeks.',
       ],
       faqs: [
@@ -1265,7 +1265,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
         { t: 'Müügi avamine', d: 'Seome platvormi kodulehe ja uudiskirjaga ning avame müügi.' },
       ],
       pricing: [
-        'Platvormid algavad 2 500 eurost, aga see hind kehtib arendusprojekti lehele, millel on korterivalik. Kursuseplatvormi hinna saad pärast kaardistust, kui on selge, kas vaja on ühekordseid oste, püsitellimusi, ettevõtte kontosid või kõike korraga.',
+        'Platvormid algavad 4 000 eurost, aga see hind kehtib arendusprojekti lehele, millel on korterivalik. Kursuseplatvormi hinna saad pärast kaardistust, kui on selge, kas vaja on ühekordseid oste, püsitellimusi, ettevõtte kontosid või kõike korraga.',
         'Hinda mõjutavad veel kursuste ja moodulite arv, tunnistused, keeled ning see, kas platvorm peab ühenduma uudiskirja- või raamatupidamisprogrammiga. Videoteenusel on tavaliselt oma kuutasu, mis sõltub videote mahust. Platvormi arendus võtab tavaliselt 4–8 nädalat.',
       ],
       faqs: [
@@ -1299,7 +1299,7 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
         { t: 'Opening sales', d: 'We connect the platform to your website and newsletter and open sales.' },
       ],
       pricing: [
-        'Platforms start from €2,500, but that price applies to a development project site with an apartment selector. You get a course platform’s price after mapping, once it’s clear whether you need one-off purchases, subscriptions, company accounts or all of them.',
+        'Platforms start from €4,000, but that price applies to a development project site with an apartment selector. You get a course platform’s price after mapping, once it’s clear whether you need one-off purchases, subscriptions, company accounts or all of them.',
         'The number of courses and modules, certificates, languages and whether the platform must connect to newsletter or accounting software also affect the price. The video service usually has its own monthly fee depending on video volume. Platform development usually takes 4–8 weeks.',
       ],
       faqs: [

@@ -40,7 +40,7 @@ A portal’s price doesn’t depend on the number of pages but on the logic. Fiv
 
 **5. Listing volume.** Ten listings and ten thousand listings are technically different tasks. Search, images and the map must be built so speed doesn’t drop as the portal grows.
 
-A simple portal showing one agency’s listings can be built in a few weeks. An open portal with many advertisers, payments and integrations is a project of several months. Our platforms start from €2,500, and you get an exact price after a short mapping session, once it’s clear what the first version must do.
+A simple portal showing one agency’s listings can be built in a few weeks. An open portal with many advertisers, payments and integrations is a project of several months. Our platforms start from €4,000, and you get an exact price after a short mapping session, once it’s clear what the first version must do.
 
 ## How to start the right way
 

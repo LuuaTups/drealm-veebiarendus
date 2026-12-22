@@ -29,6 +29,8 @@ export interface Project {
   shots: { desktop?: string; mobile?: string; photo?: string; phones?: string[]; mock?: 'leads' | 'flow' | 'social' | 'shop' | 'terminal' };
   /** illustrative (AI-generated) photo rather than a real screenshot */
   illustrative?: boolean;
+  /** extra real screenshots or designs shown on the project page (files in src/assets/projects) */
+  gallery?: { src: string; et: string; en: string }[];
   /** don't list on service/solution pages */
   hideOnServices?: boolean;
   services: string[];
@@ -46,7 +48,8 @@ export const PROJECTS: Project[] = [
     year: '2026',
     own: false,
     shots: { desktop: 'rebelle-d.jpg', mobile: 'rebelle-m.jpg' },
-    services: ['platvormid', 'veebilehed', 'seo'],
+    gallery: [{ src: 'rebelle-d2.jpg', et: 'Rebelle kataloogivaade', en: 'Rebelle catalogue view' }],
+    services: ['eritarkvara', 'platvormid', 'veebilehed', 'seo'],
     solutions: ['rendiplatvorm'],
     tech: ['Next.js', 'MariaDB', 'Montonio', 'Smartpost', 'next-intl', 'Zone'],
     et: {
@@ -99,6 +102,70 @@ export const PROJECTS: Project[] = [
         { t: 'Three languages', d: 'Estonian, Russian and English.' },
         { t: 'SEO content', d: 'Category, brand and occasion pages plus a blog.' },
         { t: 'Admin', d: 'Orders, customers, codes and statistics.' },
+      ],
+    },
+  },
+  {
+    id: 'diivaniparadiis',
+    name: 'Diivaniparadiis',
+    url: 'https://www.paradiis.ee',
+    year: '2026',
+    own: false,
+    shots: { desktop: 'diivaniparadiis-d.jpg', mobile: 'diivaniparadiis-m.jpg' },
+    gallery: [{ src: 'diivaniparadiis-d2.jpg', et: 'Kategooria vaade tüübipõhiste filtritega', en: 'Category view with product-type filters' }],
+    services: ['eritarkvara', 'platvormid', 'veebilehed', 'seo'],
+    solutions: ['seo-kolimine'],
+    tech: ['Laravel', 'Filament', 'Livewire', 'MariaDB', 'NOOM API', 'Montonio', 'Inbank', 'ESTO'],
+    et: {
+      slug: 'diivaniparadiis-e-pood-noom',
+      type: 'E-pood ja ärisüsteemi liides',
+      metaTitle: 'Diivaniparadiis: mööblikaupluse uus e-pood ja NOOM-i liides | drealm tööd',
+      metaDescription: 'Diivaniparadiisi uus e-pood: tooted, hinnad, laoseis ja tellimused NOOM-iga ühenduses, toa sisustamise tööriist, järelmaks ja üle 900 toote üle toodud. Live aadressil paradiis.ee.',
+      h1: 'Diivaniparadiis: mööblipood, mis räägib laoga samas keeles.',
+      lead: 'Uus e-pood Eesti mööblikauplusele: tooted, hinnad, laoseis ja tellimused liiguvad NOOM-i ärisüsteemiga, ostja saab toa mõõtude järgi sobiva mööbli.',
+      challengeH: 'Lähteolukord',
+      challenge: [
+        'Diivaniparadiisil on poed Tallinnas, Tartus, Pärnus, Viljandis ja Narvas ning kogu kaubavaru, hinnad ja tellimused elavad NOOM-i ärisüsteemis. Vana e-pood oli teise firma tehtud vananenud raamistikul ja iga väiksemgi muudatus käis läbi välise arendaja.',
+        'Tooteinfo oli ebaühtlane, filtreid oli vähe ja ostja ei saanud lehelt kätte asju, mida ta poes küsib: millises poes toode on, millal see kohale jõuab ja kas see üldse tuppa mahub.',
+      ],
+      solutionH: 'Mida tegime',
+      solution: [
+        'Ehitasime poe nullist uuele alusele. Tooted, hinnad, laoseis ja tarneajad tulevad NOOM-ist ning tellimused lähevad tagasi NOOM-i, nii et töötajad jätkavad oma tavapärases süsteemis. Üle 900 toote koos piltidega tõime vanast poest üle ja kõik vanad aadressid suunasime uutele, et Google’i nähtavus ei kaoks.',
+        'Ostja jaoks tegime tooteliigipõhised filtrid, toa sisustamise tööriista (toa mõõdud sisse, näha on ainult mööbel, mis mahub, ja see paigutatakse plaanile), poodide lehed, lisamüügi ostukorvis ning maksed pangalingi, kaardi, Apple ja Google Pay, järelmaksu ja kolmes osas maksmisega. Töötajad haldavad kampaaniaid, tasuta transporti, bännereid ja tekste ise halduses. Pood läks live’i umbes neli nädalat pärast töö algust.',
+      ],
+      features: [
+        { t: 'NOOM-i liides', d: 'Laoseis, hinnad ja tellimused ühes süsteemis.' },
+        { t: 'Sisusta tuba', d: 'Mööbel toa mõõtude järgi plaanile.' },
+        { t: 'Järelmaks', d: 'Inbank ja ESTO, 0% ja kolmes osas.' },
+        { t: 'Täpsed filtrid', d: 'Laius, kohtade arv, magamisfunktsioon ja muu.' },
+        { t: 'Kolm keelt', d: 'Eesti, inglise ja vene keel.' },
+        { t: 'SEO kolimine', d: 'Üle 900 toote ja vanad aadressid ümber suunatud.' },
+      ],
+    },
+    en: {
+      slug: 'diivaniparadiis-furniture-store-noom',
+      type: 'Online store and ERP integration',
+      metaTitle: 'Diivaniparadiis: furniture retailer’s new online store with NOOM ERP integration | drealm work',
+      metaDescription: 'A new online store for Estonian furniture retailer Diivaniparadiis: products, prices, stock and orders synced with the NOOM ERP, a room planner, buy now pay later and 900+ products migrated.',
+      h1: 'Diivaniparadiis: a furniture store that speaks the same language as the warehouse.',
+      lead: 'A new online store for an Estonian furniture retailer: products, prices, stock and orders flow through the NOOM ERP, and shoppers see furniture that fits their room.',
+      challengeH: 'The starting point',
+      challenge: [
+        'Diivaniparadiis has stores in Tallinn, Tartu, Pärnu, Viljandi and Narva, and all stock, prices and orders live in the NOOM ERP. The old online store was built by another company on an outdated framework, and every small change had to go through an outside developer.',
+        'Product information was inconsistent, filters were limited, and shoppers couldn’t find what they ask about in store: which shop has the item, when it will arrive and whether it fits the room.',
+      ],
+      solutionH: 'What we built',
+      solution: [
+        'We rebuilt the store from scratch. Products, prices, stock and delivery times come from NOOM and orders go back into NOOM, so staff keep working in the system they know. We migrated over 900 products with images and redirected every old URL so Google visibility wasn’t lost.',
+        'For shoppers we added product-type filters, a room planner (enter the room size, see only furniture that fits, placed on a plan), store pages, cart upsells and payments by bank link, card, Apple and Google Pay, buy now pay later and pay in three. Staff manage campaigns, free delivery, banners and copy themselves in the admin. The store went live about four weeks after work started.',
+      ],
+      features: [
+        { t: 'NOOM integration', d: 'Stock, prices and orders in one system.' },
+        { t: 'Room planner', d: 'Furniture placed by room size.' },
+        { t: 'Buy now pay later', d: 'Inbank and ESTO, 0% and pay in three.' },
+        { t: 'Precise filters', d: 'Width, seats, sleeping function and more.' },
+        { t: 'Three languages', d: 'Estonian, English and Russian.' },
+        { t: 'SEO migration', d: '900+ products and old URLs redirected.' },
       ],
     },
   },
@@ -160,6 +227,133 @@ export const PROJECTS: Project[] = [
         { t: 'Call booking', d: 'Slots straight into the calendar.' },
         { t: 'Own n8n server', d: 'Workflows and data under our control.' },
         { t: 'Fast static site', d: 'No heavy framework.' },
+      ],
+    },
+  },
+  {
+    id: 'quiz',
+    name: 'The Questionnaire',
+    url: 'https://quiz.drealm.ee',
+    year: '2026',
+    own: true,
+    shots: { desktop: 'quiz-d.jpg', mobile: 'quiz-m.jpg' },
+    gallery: [
+      { src: 'quiz-ad-01.jpg', et: 'Meta reklaam: küsimus', en: 'Meta ad: question' },
+      { src: 'quiz-ad-02.jpg', et: 'Meta reklaam: tulemus', en: 'Meta ad: result' },
+      { src: 'quiz-ad-06.jpg', et: 'Meta reklaam: aura test', en: 'Meta ad: aura quiz' },
+    ],
+    services: ['ettevotte-ai', 'platvormid', 'reklaampildid'],
+    solutions: [],
+    tech: ['Next.js', 'Claude API', 'Stripe', 'SQLite', 'Docker', 'Caddy'],
+    et: {
+      slug: 'the-questionnaire-ai-testide-leht',
+      type: 'AI veebitoode',
+      metaTitle: 'The Questionnaire: AI testide leht | drealm tööd',
+      metaDescription: 'The Questionnaire on meie oma testide leht: kümme testi, mille tulemuse kirjutab AI, trükiajakirja kujundus ja ühekordne Stripe’i makse täistulemuse eest.',
+      h1: 'The Questionnaire: kümme testi, mille tulemuse kirjutab AI.',
+      lead: 'Meie oma veebitoode: testid armastusest, iseloomust ja stiilist, trükiajakirja moodi kujunduses ja ühekordse maksega täistulemuse eest.',
+      challengeH: 'Eesmärk',
+      challenge: [
+        'Tavalised veebitestid annavad kõigile sama paari valmisvastust. Tahtsime teha testid, mille tulemus on kirjutatud just nende vastuste põhjal, ja kujunduse, mis ei näeks välja nagu järjekordne AI-rakendus.',
+      ],
+      solutionH: 'Mida tegime',
+      solution: [
+        'Ehitasime kümme testi, kus AI kirjutab vastuste põhjal iga tulemuse eraldi. Osa tulemusest on tasuta nähtav, ülejäänu avaneb ühekordse Stripe’i maksega. Lukus olev tekst ei jõua enne makset üldse brauserisse.',
+        'Kolmes testis saab kasutada selfit ja neid pilte ei salvestata. Iga tulemuse kohta tekib jagatav pilt ning samast süsteemist sünnivad ka Meta reklaamide kujundused.',
+      ],
+      features: [
+        { t: 'Kümme testi', d: 'Armastus, iseloom ja stiil.' },
+        { t: 'AI tulemused', d: 'Iga tulemus kirjutatakse eraldi.' },
+        { t: 'Ühekordne makse', d: 'Täistulemus Stripe’i kaudu.' },
+        { t: 'Kaitstud sisu', d: 'Lukus tekst jääb serverisse.' },
+        { t: 'Jagatavad pildid', d: 'Tulemus sotsiaalmeedia formaadis.' },
+        { t: 'Reklaamikujundused', d: 'Sama visuaalne keel Metas.' },
+      ],
+    },
+    en: {
+      slug: 'the-questionnaire-ai-quiz-site',
+      type: 'AI web product',
+      metaTitle: 'The Questionnaire: AI quiz site | drealm work',
+      metaDescription: 'The Questionnaire is our own quiz site: ten quizzes with AI-written results, a printed-magazine design and a one-time Stripe payment for the full result.',
+      h1: 'The Questionnaire: ten quizzes with results written by AI.',
+      lead: 'Our own web product: quizzes about love, personality and style, designed like a printed magazine, with a one-time payment for the full result.',
+      challengeH: 'The goal',
+      challenge: [
+        'Ordinary online quizzes hand everyone the same few stock answers. We wanted quizzes whose results are written from the actual answers, and a design that doesn’t look like yet another AI app.',
+      ],
+      solutionH: 'What we built',
+      solution: [
+        'We built ten quizzes where AI writes each result individually. Part of the result is free and the rest unlocks with a one-time Stripe payment. The locked text never reaches the browser before payment.',
+        'Three quizzes can use a selfie, and those photos are not stored. Each result produces a shareable image, and the Meta ad designs come from the same system.',
+      ],
+      features: [
+        { t: 'Ten quizzes', d: 'Love, personality and style.' },
+        { t: 'AI results', d: 'Every result written individually.' },
+        { t: 'One-time payment', d: 'Full result through Stripe.' },
+        { t: 'Protected content', d: 'Locked text stays on the server.' },
+        { t: 'Shareable images', d: 'Results in social formats.' },
+        { t: 'Ad designs', d: 'The same visual language on Meta.' },
+      ],
+    },
+  },
+  {
+    id: 'diving',
+    name: 'Freedive Bali',
+    url: 'https://diving.drealm.ee/en',
+    year: '2026',
+    own: true,
+    shots: { desktop: 'diving-d.jpg', mobile: 'diving-m.jpg' },
+    services: ['veebilehed', 'seo'],
+    solutions: [],
+    tech: ['Astro', 'nginx', 'Docker', 'Caddy'],
+    et: {
+      slug: 'freedive-bali-reeglite-juhend',
+      type: 'Sisuleht',
+      metaTitle: 'Freedive Bali: vabasukeldumise reeglite juhend | drealm tööd',
+      metaDescription: 'Freedive Bali on ingliskeelne juhend Bali vabasukeldumise reeglitest: viisad, tööload, merepargid, ohutus ja kohad, iga reegli juures link allikale.',
+      h1: 'Freedive Bali: reeglid ühes kohas, iga väite juures allikas.',
+      lead: 'Ingliskeelne juhend Bali vabasukeldujale: viisad, tööload, merepargid, ohutus ja sukeldumiskohad.',
+      challengeH: 'Eesmärk',
+      challenge: [
+        'Info Bali vabasukeldumise reeglite kohta on laiali blogides, ametlikel lehtedel ja foorumites ning läheb kiiresti vanaks. Eesmärk oli teha üks kiire leht, kust külastaja, instruktor või ettevõtja leiab vastuse koos viitega allikale.',
+      ],
+      solutionH: 'Mida tegime',
+      solution: [
+        'Kogusime reeglid kokku teemade kaupa: sisenemine ja viisad, Bali turistimaks, töötamine instruktorina, ettevõtte pidamine, merepargid, loodusreeglid ja ohutus. Iga reegli juures on link allikale ja kui allikad lähevad lahku, ütleb leht seda otse.',
+        'Leht on staatiline, nii et see laeb kiiresti ka kehva ühendusega. Eraldi lehed katavad õigusnõuded, sukeldumiskohad ja ohutuse koos hädaabinumbrite ja survekambritega.',
+      ],
+      features: [
+        { t: 'Allikatega sisu', d: 'Iga reegli juures viide.' },
+        { t: 'Õigusnõuded', d: 'Viisad, tööload ja ettevõtlus.' },
+        { t: 'Sukeldumiskohad', d: 'Reeglid iga koha kohta.' },
+        { t: 'Ohutus', d: 'Survekambrid ja hädaabinumbrid.' },
+        { t: 'Staatiline leht', d: 'Kiire ka kehva ühendusega.' },
+        { t: 'Ausad piirid', d: 'Ebaselge info on märgitud.' },
+      ],
+    },
+    en: {
+      slug: 'freedive-bali-legal-guide',
+      type: 'Content site',
+      metaTitle: 'Freedive Bali: legal guide to freediving | drealm work',
+      metaDescription: 'Freedive Bali is an English guide to the rules of freediving in Bali: visas, work permits, marine parks, safety and spots, with a source for every rule.',
+      h1: 'Freedive Bali: the rules in one place, with a source for every claim.',
+      lead: 'An English guide for freedivers in Bali: visas, work permits, marine parks, safety and dive spots.',
+      challengeH: 'The goal',
+      challenge: [
+        'Information about freediving rules in Bali is scattered across blogs, official pages and forums, and it dates quickly. The goal was one fast site where a visitor, instructor or business owner finds the answer with a link to the source.',
+      ],
+      solutionH: 'What we built',
+      solution: [
+        'We organised the rules by topic: entry and visas, the Bali tourist levy, working as an instructor, running a business, marine parks, wildlife rules and safety. Every rule links to its source, and where sources disagree the site says so.',
+        'The site is static, so it loads quickly even on a poor connection. Separate pages cover legal requirements, dive spots and safety, including emergency numbers and hyperbaric chambers.',
+      ],
+      features: [
+        { t: 'Sourced content', d: 'A reference for every rule.' },
+        { t: 'Legal requirements', d: 'Visas, permits and business.' },
+        { t: 'Dive spots', d: 'The rules at each location.' },
+        { t: 'Safety', d: 'Chambers and emergency numbers.' },
+        { t: 'Static site', d: 'Fast on a poor connection.' },
+        { t: 'Honest limits', d: 'Unclear information is flagged.' },
       ],
     },
   },
@@ -229,7 +423,8 @@ export const PROJECTS: Project[] = [
     year: '2023–2025',
     own: false,
     shots: { phones: ['faceai-2.png', 'faceai-1.jpg'] },
-    services: ['platvormid', 'ettevotte-ai'],
+    gallery: [{ src: 'faceai-web.jpg', et: 'FaceAI uus veebiversioon', en: 'The new FaceAI web version' }],
+    services: ['eritarkvara', 'platvormid', 'ettevotte-ai'],
     solutions: [],
     tech: ['OpenAI Vision', 'React', 'Node.js', 'Stripe', 'Expo / React Native', 'Firebase', 'StoreKit'],
     et: {
@@ -351,7 +546,7 @@ export const PROJECTS: Project[] = [
     year: '2023–2026',
     own: false,
     shots: { mock: 'flow' },
-    services: ['automatiseerimine', 'ettevotte-ai'],
+    services: ['eritarkvara', 'automatiseerimine', 'ettevotte-ai'],
     solutions: ['auto-paringud', 'auto-aruanded'],
     tech: ['n8n', 'OpenAI', 'Claude', 'CRM', 'SMTP', 'Docker', 'PostgreSQL'],
     et: {
@@ -651,7 +846,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-const ORDER = ['rebelle', 'faceai', 'teachai', 'leadgen', 'outreach', 'nutricoach', 'social', 'woo', 'linux', 'fivem'];
+const ORDER = ['rebelle', 'faceai', 'outreach', 'leadgen', 'teachai', 'quiz', 'nutricoach', 'diving', 'social', 'woo', 'linux', 'fivem'];
 PROJECTS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
 export const pName = (p: Project, lang: Lang) => (lang === 'en' && p.nameEn ? p.nameEn : p.name);

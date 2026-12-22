@@ -1,4 +1,4 @@
-// Sub-services: specific offerings under each of the nine services. ET + EN.
+// Sub-services: specific offerings under each service. ET + EN.
 // URL: /teenused/<parent slug>/<slug>  and  /en/services/<parent slug>/<slug>
 import type { IconName, Lang } from './services';
 import { byId } from './services';
@@ -24,6 +24,329 @@ export interface SubService {
 }
 
 export const SUBSERVICES: SubService[] = [
+  // ---------- Eritarkvara ----------
+  {
+    id: 'tarkvaraarendus',
+    parent: 'eritarkvara',
+    icon: 'stack',
+    et: {
+      slug: 'tarkvaraarendus',
+      name: 'Tarkvaraarendus',
+      metaTitle: 'Tarkvaraarendus ettevõtetele: süsteemid, platvormid ja liidestused | drealm',
+      metaDescription: 'Tarkvaraarendus ettevõtetele: veebirakendused, sisemised süsteemid ja liidestused kaardistusest hoolduseni. Fikseeritud hind ja kood jääb sinu omaks.',
+      h1: 'Tarkvaraarendus ettevõtetele, kaardistusest hoolduseni.',
+      lead: 'Võtame projekti enda kanda algusest lõpuni: paneme protsessi kirja, ehitame süsteemi ja hoiame selle töös.',
+      body: [
+        'Tarkvaraarendus ei alga koodist. Kõigepealt paneme kirja, kuidas töö praegu käib, kus aeg kaotsi läheb ja mida süsteem peab tegema. Selle põhjal saad fikseeritud hinna ja näed vaateid enne, kui arendus algab.',
+        'Ehitame osade kaupa ja testime päris andmetega, et probleemid tuleksid välja varakult. Rebelle rendiplatvormi puhul tähendas see saadavusmootorit, makseid, pakiautomaate ja haldust ühes süsteemis, koos vanade aadresside ümbersuunamisega. Pärast avamist jäävad uuendused ja varukoopiad meie hooleks, kui soovid.',
+      ],
+      includes: ['Protsessi kaardistus', 'Vaated enne arendust', 'Arendus ja testimine', 'Andmete kolimine', 'Tiimi koolitus', 'Hooldus pärast avamist'],
+      faqs: [
+        { q: 'Kas arendus on fikseeritud hinnaga?', a: 'Jah. Ulatus ja hind pannakse kirja enne arenduse algust. Kui soovid midagi juurde, ütleme enne, mis see maksab.' },
+        { q: 'Kas kood jääb meile?', a: 'Jah. Kood, andmed ja ligipääsud jäävad sinu omaks.' },
+        { q: 'Mis maksab tarkvaraarendus?', a: 'Eritarkvara projektid algavad 6 000 eurost ja veebiplatvormid 4 000 eurost. Hind sõltub sellest, mitu protsessi ja liidestust süsteem katab. Selle paneme kirja enne arenduse algust.' },
+        { q: 'Milliseid süsteeme te arendate?', a: 'Sisemisi töösüsteeme, kliendiportaale, rendi- ja broneerimisplatvorme, e-poode koos tarnija ja raamatupidamise liidestusega ning mobiilirakendusi.' },
+      ],
+    },
+    en: {
+      slug: 'software-development',
+      name: 'Software development',
+      metaTitle: 'Software Development Company in Estonia | drealm',
+      metaDescription: 'Software development for businesses: web applications, internal systems and integrations from mapping to maintenance. Fixed price, and the code stays yours.',
+      h1: 'Software development company in Estonia, from mapping to maintenance.',
+      lead: 'We take a project from start to finish: we write down the process, build the system and keep it running.',
+      body: [
+        'Software development doesn’t start with code. First we write down how the work happens today, where time is lost and what the system must do. Based on that you get a fixed price and see the screens before development starts.',
+        'We build in parts and test with real data so problems surface early. On the Rebelle rental platform that meant an availability engine, payments, parcel lockers and admin in one system, with every old URL redirected. After launch, updates and backups can stay with us.',
+      ],
+      includes: ['Process mapping', 'Screens before development', 'Development and testing', 'Data migration', 'Team training', 'Maintenance after launch'],
+      faqs: [
+        { q: 'Is development fixed price?', a: 'Yes. Scope and price are put in writing before development starts. If you want something added, we tell you the cost first.' },
+        { q: 'Do we keep the code?', a: 'Yes. The code, data and access stay yours.' },
+        { q: 'Why work with a software development company in Estonia?', a: 'Estonia is in the EU and uses the euro, so contracts, invoicing and data protection follow EU rules. We are in the same time zone as Finland and work in English.' },
+        { q: 'How much does software development cost?', a: 'Custom software projects start from €6,000 and web platforms from €4,000. The price depends on how many processes and integrations the system covers, and we put it in writing before development starts.' },
+      ],
+    },
+  },
+  {
+    id: 'toosusteem',
+    parent: 'eritarkvara',
+    icon: 'plan',
+    et: {
+      slug: 'ettevotte-toosusteem',
+      name: 'Ettevõtte töösüsteem',
+      metaTitle: 'Ettevõtte töösüsteem ja CRM arendus | drealm',
+      metaDescription: 'Ettevõtte töösüsteem Exceli ja e-kirjade asemel: tellimused, laoseis, pakkumised ja tööjärjekorrad ühes kohas, koos õiguste ja aruannetega.',
+      h1: 'Ettevõtte töösüsteem Exceli ja e-kirjade asemel.',
+      lead: 'Tellimused, kliendid, laoseis ja tööjärjekorrad ühes kohas, nii et igaüks näeb seda, mida tema töö jaoks vaja on.',
+      body: [
+        'Paljudes ettevõtetes on töösüsteem tegelikult Exceli failide, e-kirjade ja kellegi mälu kombinatsioon. See töötab seni, kuni maht kasvab või üks võtmeinimene on puhkusel. Ehitame sellest ühe süsteemi, mis järgib sinu protsessi, mitte vastupidi.',
+        'Süsteem võib olla sisemine CRM, tellimuste ja tootmise haldus, pakkumiste koostamine või nende kombinatsioon. Igal rollil on oma vaated ja õigused, muudatused jäävad logisse ning juht näeb numbreid ilma kellegi käest aruannet küsimata.',
+      ],
+      includes: ['Tellimused ja tööjärjekorrad', 'Kliendid ja ajalugu', 'Rollid ja õigused', 'Aruanded ja töölauad', 'Andmete import Excelist', 'Liidestused teiste süsteemidega'],
+      faqs: [
+        { q: 'Kas olemasolevad Exceli andmed saab üle tuua?', a: 'Jah. Puhastame andmed ja impordime need uude süsteemi enne kasutuselevõttu.' },
+        { q: 'Kas peame korraga kõigest loobuma?', a: 'Ei. Tavaliselt alustame ühest protsessist ja lisame järgmised siis, kui esimene töötab.' },
+      ],
+    },
+    en: {
+      slug: 'operations-systems',
+      name: 'Company operations systems',
+      metaTitle: 'Internal Business Systems & Custom CRM | drealm',
+      metaDescription: 'A company operations system instead of Excel and email: orders, stock, quotes and work queues in one place, with permissions and reports.',
+      h1: 'A company operations system instead of Excel and email.',
+      lead: 'Orders, clients, stock and work queues in one place, so everyone sees what their job requires.',
+      body: [
+        'In many companies the operations system is really a mix of Excel files, email and somebody’s memory. It works until volume grows or a key person goes on holiday. We turn that into one system that follows your process, not the other way round.',
+        'It can be an internal CRM, order and production management, quoting, or a combination. Each role has its own views and permissions, changes are logged, and managers see the numbers without asking anyone for a report.',
+      ],
+      includes: ['Orders and work queues', 'Clients and history', 'Roles and permissions', 'Reports and dashboards', 'Import from Excel', 'Integrations with other systems'],
+      faqs: [
+        { q: 'Can our existing Excel data be moved over?', a: 'Yes. We clean the data and import it before rollout.' },
+        { q: 'Do we have to replace everything at once?', a: 'No. We usually start with one process and add the next once the first works.' },
+      ],
+    },
+  },
+  {
+    id: 'kliendiportaal',
+    parent: 'eritarkvara',
+    icon: 'doc',
+    et: {
+      slug: 'kliendiportaali-arendus',
+      name: 'Kliendiportaali arendus',
+      metaTitle: 'Kliendiportaali arendus ettevõttele | drealm',
+      metaDescription: 'Kliendi- ja partneriportaali arendus: sisselogimine, tellimused, dokumendid, kliendipõhised hinnad ja õigused ühes turvalises keskkonnas.',
+      h1: 'Kliendiportaal, kus kliendid leiavad vastused ise.',
+      lead: 'Turvaline koht, kuhu kliendid või edasimüüjad sisse logivad ja näevad oma tellimusi, dokumente ja hindu.',
+      body: [
+        'Kui kliendid helistavad või kirjutavad, et küsida tellimuse seisu, arvet või dokumenti, teevad sinu töötajad tööd, mille süsteem võiks ära teha. Portaal annab kliendile selle info otse, ilma et keegi peaks vahel olema.',
+        'Portaali saab ehitada teenusettevõttele, hulgimüüjale või partnerivõrgule. Õigused on paigas nii, et iga klient näeb ainult enda andmeid, ning andmed tulevad otse sinu olemasolevatest süsteemidest.',
+      ],
+      includes: ['Sisselogimine ja kasutajad', 'Tellimused ja staatused', 'Dokumendid ja arved', 'Kliendipõhised hinnad', 'Õigused ettevõtte sees', 'Liidestus sinu süsteemidega'],
+      faqs: [
+        { q: 'Mis on kliendiportaal?', a: 'Kliendiportaal on veebikeskkond, kuhu sinu kliendid või partnerid logivad sisse ja näevad oma tellimusi, arveid, dokumente ja hindu. Nad leiavad vastuse ise ega pea helistama ega kirjutama.' },
+        { q: 'Kuidas on andmed kaitstud?', a: 'Iga päringu juures kontrollitakse õigusi, nii et klient näeb ainult enda andmeid. Ühendus on krüpteeritud ja tehakse varukoopiaid.' },
+        { q: 'Kas portaal saab olla ka mobiilis?', a: 'Jah. Portaal töötab telefonis ja selle saab lisada ka kodukuvale.' },
+      ],
+    },
+    en: {
+      slug: 'client-portals',
+      name: 'Client portal development',
+      metaTitle: 'Client Portal Development for Businesses | drealm',
+      metaDescription: 'Client and partner portal development: login, orders, documents, client-specific pricing and permissions in one secure environment.',
+      h1: 'A client portal where clients find answers themselves.',
+      lead: 'A secure place where clients or resellers log in to see their orders, documents and prices.',
+      body: [
+        'When clients phone or email to ask about an order, an invoice or a document, your staff are doing work a system could do. A portal gives clients that information directly, with nobody in between.',
+        'A portal can serve a service business, a wholesaler or a partner network. Permissions ensure each client sees only their own data, and the data comes straight from your existing systems.',
+      ],
+      includes: ['Login and users', 'Orders and statuses', 'Documents and invoices', 'Client-specific pricing', 'Permissions within a company', 'Integration with your systems'],
+      faqs: [
+        { q: 'What is a client portal?', a: 'A client portal is a web environment where your clients or partners log in to see their orders, invoices, documents and prices. They find the answer themselves instead of phoning or emailing.' },
+        { q: 'How is the data protected?', a: 'Permissions are checked on every request, so a client only sees their own data. Connections are encrypted and backups are taken.' },
+        { q: 'Can the portal work on mobile?', a: 'Yes. It works on phones and can be added to the home screen.' },
+      ],
+    },
+  },
+  {
+    id: 'liidestused',
+    parent: 'eritarkvara',
+    icon: 'flow',
+    et: {
+      slug: 'api-liidestused',
+      name: 'API liidestused',
+      metaTitle: 'API liidestused ja süsteemide ühendamine | drealm',
+      metaDescription: 'API liidestused majandustarkvara, CRM-i, e-poe, maksete ja tarnega. Ühendame süsteemid, et sama infot ei peaks käsitsi kaks korda sisestama.',
+      h1: 'API liidestused, et sama infot ei sisestataks kaks korda.',
+      lead: 'Ühendame majandustarkvara, CRM-i, e-poe, maksed ja tarne, nii et andmed liiguvad ise.',
+      body: [
+        'Kui töötaja tõstab tellimusi e-poest raamatupidamisse või kliente ühest süsteemist teise, maksad iga päev töö eest, mille arvuti teeb kiiremini ja vigadeta. Liidestus teeb selle ühenduse püsivaks.',
+        'Oleme ühendanud Montonio maksed ja pakiautomaadid, Stripe’i, CRM-id ja tehisintellekti teenused. Vaatame alati, kas teisel süsteemil on korralik API. Vigade jaoks lisame teavitused ja logid, et katkenud ühendus ei jääks kellelegi märkamata.',
+      ],
+      includes: ['Olemasolevate süsteemide kaardistus', 'Liides või sünkroonimine', 'Andmete vastavusse viimine', 'Veateavitused ja logid', 'Testimine päris andmetega', 'Hooldus ja jälgimine'],
+      faqs: [
+        { q: 'Mis siis, kui süsteemil pole API-t?', a: 'Siis vaatame muid võimalusi, näiteks failivahetust või otse andmebaasi. Ütleme enne pakkumist, mis on võimalik.' },
+        { q: 'Mis juhtub, kui liidestus katkeb?', a: 'Süsteem saadab veateate ja pooleli jäänud andmed saab uuesti saata, nii et need kaduma ei lähe.' },
+      ],
+    },
+    en: {
+      slug: 'api-integrations',
+      name: 'API integrations',
+      metaTitle: 'API Integrations & System Integration | drealm',
+      metaDescription: 'API integrations with accounting software, CRM, online stores, payments and delivery. We connect systems so nothing has to be typed in twice.',
+      h1: 'API integrations, so nothing gets typed in twice.',
+      lead: 'We connect accounting, CRM, online stores, payments and delivery, so data moves by itself.',
+      body: [
+        'When someone moves orders from a store into accounting, or clients from one system to another, you pay every day for work a computer does faster and without mistakes. An integration makes that connection permanent.',
+        'We have connected Montonio payments and parcel lockers, Stripe, CRMs and AI services. We always check whether the other system has a decent API. We add alerts and logs so a broken connection doesn’t go unnoticed.',
+      ],
+      includes: ['Mapping existing systems', 'API or data sync', 'Data mapping', 'Error alerts and logs', 'Testing with real data', 'Maintenance and monitoring'],
+      faqs: [
+        { q: 'What if a system has no API?', a: 'Then we look at other options, such as file exchange or the database. We tell you what’s possible before quoting.' },
+        { q: 'What happens if an integration breaks?', a: 'The system sends an alert and unfinished data can be resent, so it isn’t lost.' },
+      ],
+    },
+  },
+  {
+    id: 'epood-erp',
+    parent: 'eritarkvara',
+    icon: 'flow',
+    et: {
+      slug: 'e-poe-ja-erp-liidestus',
+      name: 'E-poe ja ERP liidestus',
+      metaTitle: 'E-poe ja ERP liidestus: tarnija, ladu, raamatupidamine | drealm',
+      metaDescription: 'E-pood, mis võtab tooted, hinnad ja laoseisu otse tarnija või laosüsteemist ning saadab tellimused ja arved edasi raamatupidamisse. Maksed, järelmaks ja pakiautomaadid samas süsteemis.',
+      h1: 'E-pood, mis on ühendatud tarnija, lao ja raamatupidamisega.',
+      lead: 'Tooted, hinnad ja laoseis tulevad ise süsteemist. Tellimus liigub edasi lattu ja raamatupidamisse, ilma et keegi seda ümber trükiks.',
+      body: [
+        'Suure tootevalikuga poes ei jõua inimene käsitsi hindu ja laoseisu ajas hoida. Kui e-pood näitab vana hinda või toodet, mida enam pole, läheb aeg vabandamise ja tagasimaksete peale. Liidestus hoiab poe tarnija või laosüsteemiga kogu aeg samas seisus.',
+        'Ühe mööblimüüja jaoks ehitasime e-poe, mis võtab tooted, variandid, hinnad ja laoseisu otse tarnija süsteemist. Samasse süsteemi on ühendatud maksed ja tarne. Raamatupidamisprogrammi, järelmaksu, makselahenduste ja pakiautomaatidega oleme liidestusi teinud ka teistele klientidele.',
+      ],
+      includes: ['Tooted, hinnad ja laoseis tarnija või lao süsteemist', 'Tellimused lattu ja raamatupidamisse', 'Kaardimaksed ja järelmaks', 'Pakiautomaadid ja kullerid', 'Veateavitused ja logid', 'Hooldus pärast avamist'],
+      faqs: [
+        { q: 'Mis on ERP liidestus?', a: 'ERP liidestus tähendab, et e-pood ja sinu majandustarkvara vahetavad andmeid ise. Tooted, hinnad ja laoseis tulevad ERP-st poodi ning tellimused ja arved liiguvad poest tagasi.' },
+        { q: 'Kas saame alles jätta oma praeguse ERP või laotarkvara?', a: 'Jah. Ehitame poe sinu olemasoleva süsteemi külge. Kui sellel on API või failivahetus, saame andmed kätte.' },
+        { q: 'Mis maksab e-poe ja ERP liidestus?', a: 'Eritarkvara projektid algavad 6 000 eurost. Täpse hinna paneme kirja pärast seda, kui oleme näinud, milliste süsteemidega pood peab ühenduma.' },
+      ],
+    },
+    en: {
+      slug: 'ecommerce-erp-integration',
+      name: 'E-commerce and ERP integration',
+      metaTitle: 'E-commerce & ERP Integration: Supplier, Warehouse, Accounting | drealm',
+      metaDescription: 'An online store that pulls products, prices and stock straight from your supplier or warehouse system and sends orders and invoices on to accounting. Payments, buy-now-pay-later and parcel lockers in the same system.',
+      h1: 'An online store connected to your supplier, warehouse and accounting.',
+      lead: 'Products, prices and stock come from your systems automatically. Orders move on to the warehouse and accounting without anyone retyping them.',
+      body: [
+        'With a large catalogue, nobody can keep prices and stock up to date by hand. When a store shows an old price or a product that is gone, time goes on apologies and refunds. An integration keeps the store in sync with your supplier or warehouse system at all times.',
+        'For a furniture retailer we built an online store that pulls products, variants, prices and stock directly from the supplier’s system, with payments and delivery connected in the same place. We have also integrated accounting software, buy-now-pay-later, payment providers and parcel lockers for other clients.',
+      ],
+      includes: ['Products, prices and stock from your supplier or warehouse system', 'Orders to the warehouse and accounting', 'Card payments and buy-now-pay-later', 'Parcel lockers and couriers', 'Error alerts and logs', 'Maintenance after launch'],
+      faqs: [
+        { q: 'What is ERP integration?', a: 'ERP integration means your online store and your business software exchange data automatically. Products, prices and stock flow from the ERP into the store, and orders and invoices flow back.' },
+        { q: 'Can we keep our current ERP or warehouse software?', a: 'Yes. We build the store on top of your existing system. If it has an API or a file exchange, we can get the data.' },
+        { q: 'How much does e-commerce and ERP integration cost?', a: 'Custom software projects start from €6,000. We put the exact price in writing once we have seen which systems the store needs to connect to.' },
+      ],
+    },
+  },
+  {
+    id: 'raamatupidamine-liides',
+    parent: 'eritarkvara',
+    icon: 'doc',
+    et: {
+      slug: 'raamatupidamisprogrammi-liidestus',
+      name: 'Raamatupidamisprogrammi liidestus',
+      metaTitle: 'Raamatupidamisprogrammi liidestus: Merit Aktiva, Directo, Standard Books | drealm',
+      metaDescription: 'Liidestame e-poe, CRM-i või oma süsteemi raamatupidamisprogrammiga, et arved, kliendid ja maksed liiguksid ise. Eestis levinud programmidel nagu Merit Aktiva, Directo ja Standard Books on liidestuse jaoks API.',
+      h1: 'Raamatupidamisprogrammi liidestus, et arveid ei peaks käsitsi ümber trükkima.',
+      lead: 'Müügiarved, kliendid ja laekumised liiguvad sinu süsteemist raamatupidamisse ise ja õigel kujul.',
+      body: [
+        'Kui raamatupidaja tõstab iga kuu sadu arveid e-poest või tabelist käsitsi raamatupidamisprogrammi, maksad töö eest, mida arvuti teeb sekundiga ja ilma näpuvigadeta. Liidestus teeb selle ühenduse püsivaks.',
+        'Eestis levinud raamatupidamisprogrammidel, nagu Merit Aktiva, Directo ja Standard Books, on API, mille kaudu saab arveid, kliente ja tooteid saata ja lugeda. Enne pakkumist vaatame üle, mida sinu programm ja pakett võimaldavad, ning ütleme, mis on võimalik.',
+      ],
+      includes: ['Müügi- ja ostuarved', 'Kliendid ja tooted', 'Laekumised ja maksed', 'Käibemaks ja kontod õigesti', 'Veateavitused ja logid', 'Hooldus ja jälgimine'],
+      faqs: [
+        { q: 'Kas liidestate Merit Aktiva või Directoga?', a: 'Liidestame programmidega, millel on API. Merit Aktiva, Directo ja Standard Books pakuvad seda. Enne pakkumist kontrollime, mida sinu pakett lubab.' },
+        { q: 'Kas raamatupidaja peab midagi ümber õppima?', a: 'Ei. Raamatupidaja töötab edasi oma programmis, lihtsalt arved jõuavad sinna ise.' },
+        { q: 'Mis liidestus maksab?', a: 'Hind sõltub sellest, mitu süsteemi ühendame ja milliseid andmeid liigutame. Eritarkvara projektid algavad 6 000 eurost ja hinna paneme kirja enne arenduse algust.' },
+      ],
+    },
+    en: {
+      slug: 'accounting-software-integration',
+      name: 'Accounting software integration',
+      metaTitle: 'Accounting Software Integration: Merit Aktiva, Directo, Standard Books | drealm',
+      metaDescription: 'We connect your online store, CRM or own system to your accounting software, so invoices, clients and payments move by themselves. Common Estonian accounting packages such as Merit Aktiva, Directo and Standard Books offer an API for this.',
+      h1: 'Accounting software integration, so nobody retypes invoices.',
+      lead: 'Sales invoices, clients and payments move from your system into accounting automatically and in the right format.',
+      body: [
+        'When an accountant copies hundreds of invoices a month from a store or spreadsheet into the accounting software, you pay for work a computer does in a second without typos. An integration makes that connection permanent.',
+        'Common Estonian accounting packages such as Merit Aktiva, Directo and Standard Books have an API for sending and reading invoices, clients and products. Before quoting, we check what your software and plan allow and tell you what is possible.',
+      ],
+      includes: ['Sales and purchase invoices', 'Clients and products', 'Payments received', 'VAT and accounts set correctly', 'Error alerts and logs', 'Maintenance and monitoring'],
+      faqs: [
+        { q: 'Do you integrate with Merit Aktiva or Directo?', a: 'We integrate with software that has an API. Merit Aktiva, Directo and Standard Books offer one. Before quoting, we check what your plan allows.' },
+        { q: 'Does the accountant need to learn anything new?', a: 'No. The accountant keeps working in their own software; the invoices simply arrive there by themselves.' },
+        { q: 'How much does an integration cost?', a: 'It depends on how many systems we connect and what data we move. Custom software projects start from €6,000, and we put the price in writing before development starts.' },
+      ],
+    },
+  },
+  {
+    id: 'uuendamine',
+    parent: 'eritarkvara',
+    icon: 'check',
+    et: {
+      slug: 'vana-tarkvara-uuendamine',
+      name: 'Vana tarkvara uuendamine',
+      metaTitle: 'Vana tarkvara uuendamine ja asendamine | drealm',
+      metaDescription: 'Vana tarkvara uuendamine: asendame aegunud süsteemi kaasaegsega nii, et andmed, aadressid ja igapäevatöö üleminekul alles jäävad.',
+      h1: 'Vana süsteem, mida keegi enam puutuda ei julge?',
+      lead: 'Uuendame või asendame aegunud tarkvara nii, et andmed ja igapäevatöö üleminekul alles jäävad.',
+      body: [
+        'Vana tarkvara muutub riskiks vaikselt: raamistik ei saa enam turvauuendusi, arendaja on kadunud ja iga muudatus lõhub midagi muud. Alustame sellest, et vaatame üle, mis süsteemis päriselt toimub ja mida sellest edasi on vaja.',
+        'Rebelle kolis WordPressist eraldi platvormile nii, et tooted imporditi automaatselt ja kõik vanad aadressid suunati uutele, et Google’i nähtavus ei kaoks. Sama põhimõttega teeme ka sisemiste süsteemide üleminekuid: uus ja vana võivad vajadusel mõnda aega kõrvuti töötada.',
+      ],
+      includes: ['Olemasoleva süsteemi ülevaade', 'Üleminekuplaan', 'Andmete kolimine', 'Ümbersuunamised', 'Testimine enne vahetust', 'Tiimi koolitus'],
+      faqs: [
+        { q: 'Kas töö peab ülemineku ajaks seisma?', a: 'Ei. Üleminek plaanitakse nii, et igapäevatöö saaks jätkuda.' },
+        { q: 'Kas ilma vana arendajata saab hakkama?', a: 'Tavaliselt jah. Kui kood ja andmed on kättesaadavad, saame süsteemi üle võtta või asendada.' },
+      ],
+    },
+    en: {
+      slug: 'legacy-software-modernisation',
+      name: 'Legacy software modernisation',
+      metaTitle: 'Legacy Software Modernisation | drealm',
+      metaDescription: 'Legacy software modernisation: we replace outdated systems with modern ones so your data, URLs and daily work survive the move.',
+      h1: 'An old system nobody dares to touch?',
+      lead: 'We update or replace outdated software so your data and daily work survive the move.',
+      body: [
+        'Old software becomes a risk quietly: the framework no longer gets security updates, the developer is gone and every change breaks something else. We start by looking at what the system really does and what you still need from it.',
+        'Rebelle moved from WordPress to its own platform with products imported automatically and every old URL redirected so Google visibility wasn’t lost. We use the same approach for internal systems: if needed, old and new can run side by side for a while.',
+      ],
+      includes: ['Review of the existing system', 'Migration plan', 'Data migration', 'Redirects', 'Testing before switchover', 'Team training'],
+      faqs: [
+        { q: 'Does work have to stop during migration?', a: 'No. The migration is planned so daily work can continue.' },
+        { q: 'Can it be done without the old developer?', a: 'Usually yes. If the code and data are available, we can take the system over or replace it.' },
+      ],
+    },
+  },
+  {
+    id: 'mobiilirakendus',
+    parent: 'eritarkvara',
+    icon: 'bell',
+    et: {
+      slug: 'mobiilirakenduse-arendus',
+      name: 'Mobiilirakenduse arendus',
+      metaTitle: 'Mobiilirakenduse arendus iOS ja Android | drealm',
+      metaDescription: 'Mobiilirakenduse arendus iOS-ile ja Androidile: kasutajakontod, maksed ja teavitused. FaceAI jõudis veebiplatvormist mobiiliäpini.',
+      h1: 'Mobiilirakendus iOS-ile ja Androidile.',
+      lead: 'Rakendused kasutajakontode, maksete ja teavitustega, ühe koodibaasiga mõlemale platvormile.',
+      body: [
+        'Mobiilirakendus tasub teha siis, kui kasutaja tuleb tagasi iga päev või vajab kaamerat ja teavitusi. Paljudel juhtudel piisab ka rakendusest, mis lisatakse ilma App Store’ita kodukuvale, ja ütleme ausalt, kumb sinu puhul mõistlikum on.',
+        'FaceAI puhul ehitasime kõigepealt veebiplatvormi ja seejärel iOS-i ja Androidi äpi: kaamera ja galerii, kasutajakontod, Apple’i tellimused koos serveripoolse kontrolliga ning teavitused. NutriCoach töötab iPhone’i kodukuval ilma App Store’ita.',
+      ],
+      includes: ['iOS ja Android', 'Kasutajakontod', 'Maksed ja tellimused', 'Teavitused', 'Serveripool ja andmebaas', 'App Store’i ja Google Play avaldamine'],
+      faqs: [
+        { q: 'Kas on vaja eraldi äppi või piisab veebirakendusest?', a: 'Sageli piisab veebirakendusest. Eraldi äpp tasub ära siis, kui vajad poodides olekut või seadme funktsioone.' },
+        { q: 'Kas teete ka serveripoole?', a: 'Jah. Ehitame rakenduse koos serveri, andmebaasi ja haldusega.' },
+      ],
+    },
+    en: {
+      slug: 'mobile-app-development',
+      name: 'Mobile app development',
+      metaTitle: 'Mobile App Development for iOS and Android | drealm',
+      metaDescription: 'Mobile app development for iOS and Android: user accounts, payments and notifications. FaceAI went from web platform to mobile app.',
+      h1: 'Mobile apps for iOS and Android.',
+      lead: 'Apps with accounts, payments and notifications, from one codebase for both platforms.',
+      body: [
+        'A mobile app is worth it when users come back every day or need the camera and notifications. In many cases an app added to the home screen without the App Store is enough, and we’ll tell you honestly which fits.',
+        'For FaceAI we built the web platform first and then the iOS and Android app: camera and gallery, user accounts, Apple subscriptions with server-side verification, and notifications. NutriCoach runs on the iPhone home screen without the App Store.',
+      ],
+      includes: ['iOS and Android', 'User accounts', 'Payments and subscriptions', 'Notifications', 'Server and database', 'App Store and Google Play release'],
+      faqs: [
+        { q: 'Do we need a separate app or is a web app enough?', a: 'Often a web app is enough. A separate app pays off when you need store presence or device features.' },
+        { q: 'Do you build the back end too?', a: 'Yes. We build the app together with the server, database and admin.' },
+      ],
+    },
+  },
   // ---------- Veebilehed ----------
   {
     id: 'kodulehe-tegemine',

@@ -1,7 +1,7 @@
 ---
 title: "New Development Website: What It Must Include"
 description: "What a new development website needs: an apartment selector, floor plans, live statuses, visuals, location, multiple languages, lead flow and launch timing."
-summary: "A new development website needs an apartment selector that works on a phone, a separate page with a floor plan for every apartment, statuses that are always accurate, visuals, location information, multiple languages where relevant and a clear lead flow to the sales team. At Drealm a development project website with an apartment selector starts from €2,500."
+summary: "A new development website needs an apartment selector that works on a phone, a separate page with a floor plan for every apartment, statuses that are always accurate, visuals, location information, multiple languages where relevant and a clear lead flow to the sales team. At Drealm a development project website with an apartment selector starts from €4,000."
 pubDate: 2026-10-05
 translationKey: "development"
 service: "development"

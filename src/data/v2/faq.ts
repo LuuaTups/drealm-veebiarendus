@@ -10,10 +10,20 @@ export interface FaqGroup {
 export const FAQ: Record<Lang, FaqGroup[]> = {
   et: [
     {
+      id: 'tarkvara',
+      title: 'Eritarkvara',
+      items: [
+        { q: 'Mis on eritarkvara?', a: 'Eritarkvara on süsteem, mis ehitatakse ühe ettevõtte protsessi järgi, erinevalt valmistarkvarast, mida kasutavad paljud ettevõtted samal kujul.' },
+        { q: 'Mis eritarkvara maksab?', a: 'Hind sõltub äriloogikast, kasutajarollidest, liidestustest ja andmete kolimisest. Veebiplatvormid algavad 4 000 eurost. Eritarkvara hinna paneme kirja pärast kaardistust ja enne arenduse algust.' },
+        { q: 'Kellele kuulub valmis tarkvara kood?', a: 'Sulle. Kood, andmed ja ligipääsud jäävad sinu omaks ja võid meiega jätkata või mitte.' },
+        { q: 'Kas saate ühendada meie olemasolevate süsteemidega?', a: 'Jah, kui süsteemil on liides või andmeid saab turvaliselt vahetada. Vaatame selle kaardistuse ajal üle.' },
+      ],
+    },
+    {
       id: 'hind',
       title: 'Hind ja pakkumine',
       items: [
-        { q: 'Kui palju koduleht maksab?', a: 'Kodulehed algavad 900 eurost ja veebiplatvormid 2 500 eurost. Täpne hind sõltub lehtede arvust, keeltest, funktsioonidest ja liidestest. Pärast lühikest vestlust saad fikseeritud hinna kirjalikult.' },
+        { q: 'Kui palju koduleht maksab?', a: 'Kodulehed algavad 900 eurost ja veebiplatvormid 4 000 eurost. Täpne hind sõltub lehtede arvust, keeltest, funktsioonidest ja liidestest. Pärast lühikest vestlust saad fikseeritud hinna kirjalikult.' },
         { q: 'Kas hind võib töö käigus muutuda?', a: 'Kokkulepitud ulatuse hind ei muutu. Kui soovid töö käigus midagi juurde, ütleme enne, mis see maksab, ja teeme ainult siis, kui oled nõus.' },
         { q: 'Kuidas maksmine käib?', a: 'Maksetingimused lepime kokku pakkumises ja need on kirjas enne töö algust. Suuremate projektide puhul saab makse jagada etappide kaupa.' },
         { q: 'Kas esimene konsultatsioon on tasuta?', a: 'Jah. Esimene kõne või kohtumine on tasuta. Selle põhjal saad pakkumise, kohustust sellega ei kaasne.' },
@@ -63,10 +73,20 @@ export const FAQ: Record<Lang, FaqGroup[]> = {
   ],
   en: [
     {
+      id: 'software',
+      title: 'Custom software',
+      items: [
+        { q: 'What is custom software?', a: 'Custom software is a system built around one company’s process, unlike off-the-shelf software that many companies use in the same form.' },
+        { q: 'How much does custom software cost?', a: 'The price depends on business logic, user roles, integrations and data migration. Web platforms start from €4,000. We put the price for custom software in writing after mapping and before development starts.' },
+        { q: 'Who owns the finished code?', a: 'You do. The code, data and access stay yours, and you can continue with us or not.' },
+        { q: 'Can you connect to our existing systems?', a: 'Yes, if the system has an API or data can be exchanged securely. We check this during mapping.' },
+      ],
+    },
+    {
       id: 'price',
       title: 'Price and quotes',
       items: [
-        { q: 'How much does a website cost?', a: 'Websites start from €900 and web platforms from €2,500. The exact price depends on pages, languages, features and integrations. After a short call you get a fixed price in writing.' },
+        { q: 'How much does a website cost?', a: 'Websites start from €900 and web platforms from €4,000. The exact price depends on pages, languages, features and integrations. After a short call you get a fixed price in writing.' },
         { q: 'Can the price change during the project?', a: 'The price for the agreed scope doesn’t change. If you want something extra along the way, we tell you the cost first and only do it if you agree.' },
         { q: 'How does payment work?', a: 'Payment terms are agreed in the quote and written down before work starts. For larger projects payment can be split by phase.' },
         { q: 'Is the first consultation free?', a: 'Yes. The first call or meeting is free. You get a quote based on it, with no obligation.' },

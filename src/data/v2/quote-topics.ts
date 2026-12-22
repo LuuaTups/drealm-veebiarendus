@@ -11,6 +11,12 @@ export interface QuoteTopic {
 }
 
 export const TOPICS_ET: Record<string, QuoteTopic> = {
+  eritarkvara: {
+    svc: 'eritarkvara',
+    h1: 'Kirjelda oma projekti.',
+    lead: 'Kirjuta paari lausega, mis praegu ei tööta ja mida süsteem peaks tegema. Vastame ühe tööpäeva jooksul.',
+    facts: ['Alates 6 000 €', 'Fikseeritud hind kirjalikult', 'Kood jääb sinu omaks', 'Räägid otse arendajaga'],
+  },
   koduleht: {
     svc: 'veebilehed',
     h1: 'Küsi kodulehe hinda.',
@@ -27,7 +33,7 @@ export const TOPICS_ET: Record<string, QuoteTopic> = {
     svc: 'platvormid',
     h1: 'Küsi veebiplatvormi hinda.',
     lead: 'Kirjelda, mida platvorm peaks tegema ja millega see peaks ühenduma. Saad ühe tööpäeva jooksul pakkumise või paar täpsustavat küsimust.',
-    facts: ['Alates 2 500 €', 'Valmis 4–8 nädalaga', 'Liidesed CRM-i ja raamatupidamisega'],
+    facts: ['Alates 4 000 €', 'Valmis 4–8 nädalaga', 'Liidesed CRM-i ja raamatupidamisega'],
   },
   broneerimine: {
     svc: 'platvormid',
@@ -39,7 +45,7 @@ export const TOPICS_ET: Record<string, QuoteTopic> = {
     svc: 'platvormid',
     h1: 'Küsi arenduse kodulehe hinda.',
     lead: 'Kirjelda projekti ja korterite arvu. Saad ühe tööpäeva jooksul pakkumise koos korterivaliku lahendusega.',
-    facts: ['Interaktiivne korterivalik', 'Alates 2 500 €', 'Valmis 4–8 nädalaga'],
+    facts: ['Interaktiivne korterivalik', 'Alates 4 000 €', 'Valmis 4–8 nädalaga'],
   },
   seo: {
     svc: 'seo',

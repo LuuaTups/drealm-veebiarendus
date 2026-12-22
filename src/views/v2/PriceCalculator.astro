@@ -1,7 +1,7 @@
 ---
 // Website price calculator (/kodulehe-hinna-kalkulaator, /en/website-cost-calculator).
 // Only uses prices published elsewhere on the site: websites from 900 € (up to 6 pages),
-// platforms from 2 500 €, automation from 800 €. Everything else is described, not priced.
+// platforms from 4 000 €, automation from 800 €. Everything else is described, not priced.
 import V2 from '../../layouts/V2.astro';
 import Icon from '../../components/mock/Icon.astro';
 import type { Lang } from '../../data/v2/services';
@@ -16,7 +16,7 @@ const t = UI[lang];
 const C = {
   et: {
     title: 'Kodulehe hinna kalkulaator: kui palju koduleht maksab? | drealm',
-    description: 'Vasta viiele küsimusele ja näed, mis tüüpi lahendust vajad, millest meie hind algab ja mis sinu puhul hinda tõstab. Kodulehed alates 900 €, platvormid alates 2 500 €.',
+    description: 'Vasta viiele küsimusele ja näed, mis tüüpi lahendust vajad, millest meie hind algab ja mis sinu puhul hinda tõstab. Kodulehed alates 900 €, platvormid alates 4 000 €.',
     crumb: 'Hinna kalkulaator',
     chip: 'Kodulehe hinna kalkulaator',
     h1: 'Kui palju sinu koduleht maksaks?',
@@ -57,7 +57,7 @@ const C = {
       site: ['Ettevõtte koduleht', 'alates 900 €', 'Kuni 6 lehega ettevõtte koduleht algab 900 eurost. Valmis tavaliselt 2–4 nädalaga.', 'koduleht'],
       siteBig: ['Ettevõtte koduleht', 'alates 900 €', 'Baashind 900 € katab kuni 6 lehte. Sinu valikud lisavad tööd, nii et hind on sellest kõrgem. Eestis jääb väikese ja keskmise ettevõtte kodulehe hind sageli vahemikku 900–4000 €.', 'koduleht'],
       shop: ['E-pood', 'pakkumise järgi', 'E-poe hind sõltub kõige rohkem tootevalikust, platvormist (Shopify, WooCommerce või eraldi lahendus) ja liidestustest. Saadame fikseeritud hinna pärast lühikest vestlust.', 'e-pood'],
-      platform: ['Veebiplatvorm', 'alates 2 500 €', 'Kliendikonto, oma broneerimine maksetega või portaal teeb lahendusest platvormi. Platvormid algavad 2 500 eurost ja valmivad tavaliselt 4–8 nädalaga.', 'platvorm'],
+      platform: ['Veebiplatvorm', 'alates 4 000 €', 'Kliendikonto, oma broneerimine maksetega või portaal teeb lahendusest platvormi. Platvormid algavad 4 000 eurost ja valmivad tavaliselt 4–8 nädalaga.', 'platvorm'],
     },
     autoLine: 'Päringute automatiseerimine on eraldi töö: alates 800 €, üks protsess koos auditiga.',
     factorsH: 'Mis sinu puhul hinda mõjutab',
@@ -83,7 +83,7 @@ const C = {
     pick: 'Vali, mida vajad, ja tulemus ilmub siia.',
     howH: 'Kuidas kalkulaator hinna leiab',
     how: [
-      'Kalkulaator kasutab ainult meie avalikke alghindu: ettevõtte koduleht kuni 6 lehega alates 900 €, veebiplatvormid alates 2 500 € ja automatiseerimine alates 800 €.',
+      'Kalkulaator kasutab ainult meie avalikke alghindu: ettevõtte koduleht kuni 6 lehega alates 900 €, veebiplatvormid alates 4 000 € ja automatiseerimine alates 800 €.',
       'Lisalehed, keeled, sisu loomine ja erifunktsioonid lisavad tööd, aga nende hind sõltub mahust. Seepärast näitab kalkulaator, mis sinu puhul hinda mõjutab, mitte väljamõeldud täpset summat.',
       'Täpse hinna saad pärast lühikest vestlust. See on fikseeritud ja kirjalik ega muutu projekti käigus, kui ulatus jääb samaks.',
     ],
@@ -95,15 +95,15 @@ const C = {
       ['/tasuta-kodulehe-audit', 'Tasuta kodulehe audit'],
     ],
     faq: [
-      ['Kui palju maksab koduleht?', 'Meie juures algab kuni 6 lehega ettevõtte koduleht 900 eurost ja veebiplatvorm 2 500 eurost. Eestis jääb väikese ja keskmise ettevõtte kodulehe hind sageli vahemikku 900–4000 €. Täpne hind sõltub lehtede arvust, keeltest, sisust ja funktsioonidest.'],
+      ['Kui palju maksab koduleht?', 'Meie juures algab kuni 6 lehega ettevõtte koduleht 900 eurost ja veebiplatvorm 4 000 eurost. Eestis jääb väikese ja keskmise ettevõtte kodulehe hind sageli vahemikku 900–4000 €. Täpne hind sõltub lehtede arvust, keeltest, sisust ja funktsioonidest.'],
       ['Miks kalkulaator ei näita täpset summat?', 'Lisalehtede, keelte ja funktsioonide töömaht on igal projektil erinev. Ütleme pigem ausalt, mis hinda mõjutab, ja saadame ühe tööpäeva jooksul fikseeritud hinna.'],
-      ['Millal muutub koduleht platvormiks?', 'Kui lehel on kliendikontod, oma broneerimine koos maksetega, portaal või muu loogika, mida kasutajad sisselogituna kasutavad. Siis on tegu veebiplatvormiga, mis algab 2 500 eurost.'],
+      ['Millal muutub koduleht platvormiks?', 'Kui lehel on kliendikontod, oma broneerimine koos maksetega, portaal või muu loogika, mida kasutajad sisselogituna kasutavad. Siis on tegu veebiplatvormiga, mis algab 4 000 eurost.'],
       ['Kas hinnas on ka majutus ja domeen?', 'Majutus ja domeen on eraldi püsikulud. Ütleme pakkumises täpselt, mis need sinu lehe puhul on.'],
     ],
   },
   en: {
     title: 'Website Cost Calculator: How Much Does a Website Cost? | drealm',
-    description: 'Answer five questions to see what kind of solution you need, where our price starts and what affects the price in your case. Websites from €900, platforms from €2,500.',
+    description: 'Answer five questions to see what kind of solution you need, where our price starts and what affects the price in your case. Websites from €900, platforms from €4,000.',
     crumb: 'Cost calculator',
     chip: 'Website cost calculator',
     h1: 'How much would your website cost?',
@@ -144,7 +144,7 @@ const C = {
       site: ['Business website', 'from €900', 'A business website of up to 6 pages starts from €900. Usually ready in 2–4 weeks.', 'koduleht'],
       siteBig: ['Business website', 'from €900', 'The €900 base covers up to 6 pages. Your choices add work, so the price will be higher. Small and medium business websites in Estonia often cost €900–4,000.', 'koduleht'],
       shop: ['Online store', 'on request', 'An online store’s price depends most on the product range, the platform (Shopify, WooCommerce or custom) and integrations. We send a fixed price after a short call.', 'e-pood'],
-      platform: ['Web platform', 'from €2,500', 'Client accounts, your own booking with payments or a portal make it a platform. Platforms start from €2,500 and usually take 4–8 weeks.', 'platvorm'],
+      platform: ['Web platform', 'from €4,000', 'Client accounts, your own booking with payments or a portal make it a platform. Platforms start from €4,000 and usually take 4–8 weeks.', 'platvorm'],
     },
     autoLine: 'Enquiry automation is separate work: from €800 for one process including the audit.',
     factorsH: 'What affects your price',
@@ -170,7 +170,7 @@ const C = {
     pick: 'Choose what you need and your result appears here.',
     howH: 'How the calculator works out the price',
     how: [
-      'The calculator only uses our published starting prices: business websites of up to 6 pages from €900, web platforms from €2,500 and automation from €800.',
+      'The calculator only uses our published starting prices: business websites of up to 6 pages from €900, web platforms from €4,000 and automation from €800.',
       'Extra pages, languages, content creation and special features add work, but their price depends on scope. So the calculator shows what affects your price rather than an invented exact figure.',
       'You get an exact price after a short call. It is fixed, in writing, and doesn’t change during the project as long as the scope stays the same.',
     ],
@@ -181,9 +181,9 @@ const C = {
       ['/en/free-website-audit', 'Free website audit'],
     ],
     faq: [
-      ['How much does a website cost?', 'With us, a business website of up to 6 pages starts from €900 and a web platform from €2,500. Small and medium business websites in Estonia often cost €900–4,000. The exact price depends on pages, languages, content and features.'],
+      ['How much does a website cost?', 'With us, a business website of up to 6 pages starts from €900 and a web platform from €4,000. Small and medium business websites in Estonia often cost €900–4,000. The exact price depends on pages, languages, content and features.'],
       ['Why doesn’t the calculator show an exact figure?', 'The work behind extra pages, languages and features differs for every project. We’d rather say honestly what affects the price and send a fixed price within one working day.'],
-      ['When does a website become a platform?', 'When it has client accounts, its own booking with payments, a portal or other logic people use while logged in. That makes it a web platform, which starts from €2,500.'],
+      ['When does a website become a platform?', 'When it has client accounts, its own booking with payments, a portal or other logic people use while logged in. That makes it a web platform, which starts from €4,000.'],
       ['Are hosting and domain included?', 'Hosting and domain are separate running costs. We state exactly what they are for your site in the quote.'],
     ],
   },

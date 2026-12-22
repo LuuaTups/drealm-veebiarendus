@@ -1,9 +1,12 @@
 ---
 import V2 from '../../layouts/V2.astro';
 import Icon from '../../components/mock/Icon.astro';
-import ServiceMock from '../../components/v2/ServiceMock.astro';
-import { GROUP_LABEL, servicesFor, serviceHref, type Lang } from '../../data/v2/services';
+import ProjectCard from '../../components/v2/ProjectCard.astro';
+import { servicesFor, serviceHref, type Lang } from '../../data/v2/services';
+import { PROJECTS } from '../../data/v2/projects';
+import { SOLUTIONS, solHref } from '../../data/v2/solutions';
 import { ROUTES, UI, r } from '../../data/v2/ui';
+import { SUBSERVICES, subHref } from '../../data/v2/subservices';
 
 interface Props {
   lang: Lang;
@@ -11,41 +14,97 @@ interface Props {
 const { lang } = Astro.props;
 const t = UI[lang];
 const services = servicesFor(lang);
-const tileClass: Record<string, string> = {
-  veebilehed: 't-web',
-  platvormid: 't-plat dark',
-  seo: 't-seo',
-  meta: 't-meta',
-  reklaampildid: 't-ads',
-  video: 't-video dark',
-  automatiseerimine: 't-auto',
-  koolitused: 't-course',
-  'ettevotte-ai': 't-pai dark',
-};
+const svc = (id: string) => serviceHref(services.find((s) => s.id === id)!, lang);
+const sol = (id: string) => solHref(SOLUTIONS.find((s) => s.id === id)!, lang);
+const sub = (id: string) => subHref(SUBSERVICES.find((s) => s.id === id)!, lang);
+const examples = services.find((s) => s.id === 'eritarkvara')!.examples!;
+const brief = `${r('contact', lang)}?t=eritarkvara`;
+const featured = ['rebelle', 'diivaniparadiis', 'faceai', 'outreach'].map((id) => PROJECTS.find((p) => p.id === id)!);
+const moreIds = ['veebilehed', 'seo', 'meta', 'reklaampildid', 'video', 'koolitused'];
+const more = moreIds.map((id) => services.find((s) => s.id === id)!);
+
 const c = {
   et: {
-    title: 'Kodulehe tegemine, veebiarendus ja AI-lahendused | drealm',
-    description: 'Teeme ettevõtetele kodulehti, toome kliente Google’ist ja reklaamidest ning automatiseerime tööd AI-ga. Fikseeritud hind.',
-    kicker: 'Kodulehed · Turundus · AI',
-    h1: 'Kodulehed, mis näevad välja sama head kui sinu teenus.',
-    lead: 'Kodulehe tegemine, veebiplatvormide arendus, SEO ja reklaamid ning AI-lahendused ettevõttele. Fikseeritud hinnaga.',
-    cta: 'Küsi hinda',
-    servicesH: 'Mida teeme',
-    servicesP: 'Vali teenus, et näha, kuidas see töötab ja mis see maksab.',
-    painsChip: 'Kliendid ütlevad meile',
-    talk: 'Räägime sellest',
+    title: 'Eritarkvara ja tarkvaraarendus ettevõtetele | drealm',
+    description: 'Tarkvaraarendus ettevõtetele: töösüsteemid, kliendiportaalid, veebiplatvormid, e-poe ja ERP liidestused ning AI-automatiseerimine. Fikseeritud hind, kood jääb sinu omaks.',
+    kicker: 'Eritarkvara · Liidestused · AI',
+    h1: 'Eritarkvara, mis on ehitatud sinu ettevõtte järgi.',
+    lead: 'Kui valmislahendused enam ei sobi ja töö käib Excelis, e-kirjades ja mitmes eraldi süsteemis, ehitame ühe süsteemi, mis teeb täpselt seda, mida sinu äri vajab.',
+    cta: 'Kirjelda projekti',
+    facts: ['Fikseeritud hind kirjalikult', 'Kood jääb sinu omaks', 'Räägid otse arendajaga'],
+    buildChip: 'Mida ehitame',
+    buildH: 'Süsteemid, mille peal ettevõte töötab.',
+    build: [
+      { t: 'Sisemised töösüsteemid', d: 'Tellimused, laoseis, pakkumised ja tööjärjekorrad ühes süsteemis, Exceli ja e-kirjade asemel.', href: sub('toosusteem') },
+      { t: 'Kliendi- ja partneriportaalid', d: 'Koht, kuhu kliendid või edasimüüjad sisse logivad ja näevad oma tellimusi, dokumente ja hindu.', href: sub('kliendiportaal') },
+      { t: 'Rendi- ja broneerimisplatvormid', d: 'Saadavus, maksed, tarne ja haldus ühes süsteemis.', href: sol('rendiplatvorm') },
+      { t: 'Liidestused', d: 'Ühendame majandustarkvara, CRM-i, maksed ja tarne, et sama infot ei sisestataks kaks korda.', href: sub('liidestused') },
+      { t: 'AI ja automatiseerimine', d: 'Päringud, pakkumised, aruanded ja andmete liikumine ilma käsitööta.', href: svc('automatiseerimine') },
+      { t: 'Veebi- ja mobiilirakendused', d: 'Tooted, mis jõuavad maksvate kasutajateni veebis, iOS-is ja Androidis.', href: sub('mobiilirakendus') },
+    ],
+    exChip: 'Näited',
+    exH: 'Mida see võiks sinu valdkonnas tähendada.',
+    exNote: 'Need on näited võimalikest lahendustest, mitte kliendilood.',
+    workChip: 'Tööd',
+    workH: 'Süsteemid, mis on päriselt kasutusel.',
+    allWork: 'Kõik tööd',
+    whenChip: 'Tüüpilised olukorrad',
+    whenH: 'Millal eritarkvara ära tasub.',
+    whenNote: 'Kui valmislahendus teeb sinu töö ära, ütleme seda kohe.',
+    when: [
+      'Tellimused on Excelis ja ainult üks inimene teab, kuidas see töötab.',
+      'Sama infot sisestatakse käsitsi kolme süsteemi.',
+      'Valmistarkvara kuutasu kasvab iga kasutajaga, aga vajalikku funktsiooni pole ikka.',
+      'Vana süsteemi ei julge keegi enam puutuda.',
+      'Kliendid helistavad, et küsida infot, mida nad võiksid ise näha.',
+      'Iga pakkumise koostamine võtab tunde.',
+    ],
+    whenLink: 'Räägime sellest',
+    moreChip: 'Lisaks',
+    moreH: 'Kui süsteemile on vaja ka kasutajaid.',
+    endH: 'Kirjelda, mis praegu ei tööta.',
+    endP: 'Paarist lausest piisab. Vastame ühe tööpäeva jooksul.',
   },
   en: {
-    title: 'Website Development, Web Platforms & AI Solutions | drealm',
-    description: 'We build websites and platforms for businesses, bring clients from Google and Meta ads, and automate routine work with AI. Fixed prices in writing.',
-    kicker: 'Websites · Marketing · AI',
-    h1: 'Websites that look as good as your service.',
-    lead: 'Website development, custom web platforms, SEO and ads, and AI solutions for businesses. At a fixed price.',
-    cta: 'Get a quote',
-    servicesH: 'What we do',
-    servicesP: 'Pick a service to see how it works and what it costs.',
-    painsChip: 'What clients tell us',
-    talk: 'Let’s talk about it',
+    title: 'Custom Software Development Company in Estonia | drealm',
+    description: 'We build custom software for businesses: internal systems, client portals, platforms, integrations and AI automation. Fixed price in writing, and the code stays yours.',
+    kicker: 'Custom software · Integrations · AI',
+    h1: 'Custom software built around how your company works.',
+    lead: 'When off-the-shelf tools stop fitting and work lives in Excel, email and several separate systems, we build one system that does exactly what your business needs.',
+    cta: 'Describe your project',
+    facts: ['Fixed price in writing', 'The code stays yours', 'You talk directly to the developer'],
+    buildChip: 'What we build',
+    buildH: 'The systems a company runs on.',
+    build: [
+      { t: 'Internal systems', d: 'Orders, stock, quotes and work queues in one system instead of Excel and email.', href: sub('toosusteem') },
+      { t: 'Client and partner portals', d: 'One place where clients or resellers log in to see their orders, documents and prices.', href: sub('kliendiportaal') },
+      { t: 'Rental and booking platforms', d: 'Availability, payments, delivery and admin in one system.', href: sol('rendiplatvorm') },
+      { t: 'Integrations', d: 'We connect accounting, CRM, payments and delivery so nothing is typed in twice.', href: sub('liidestused') },
+      { t: 'AI and automation', d: 'Enquiries, quotes, reports and data moving without manual work.', href: svc('automatiseerimine') },
+      { t: 'Web and mobile apps', d: 'Products that reach paying users on the web, iOS and Android.', href: sub('mobiilirakendus') },
+    ],
+    exChip: 'Examples',
+    exH: 'What this could mean in your field.',
+    exNote: 'These are examples of possible solutions, not client stories.',
+    workChip: 'Work',
+    workH: 'Systems in real use.',
+    allWork: 'All work',
+    whenChip: 'Typical situations',
+    whenH: 'When custom software pays off.',
+    whenNote: 'If an off-the-shelf tool does the job, we’ll tell you straight away.',
+    when: [
+      'Orders live in Excel and only one person knows how it works.',
+      'The same information is typed by hand into three systems.',
+      'The software bill grows with every user, and the feature you need still isn’t there.',
+      'Nobody dares to touch the old system any more.',
+      'Clients phone to ask for information they could see themselves.',
+      'Every quote takes hours to put together.',
+    ],
+    whenLink: 'Let’s talk about it',
+    moreChip: 'Also',
+    moreH: 'When the system needs users too.',
+    endH: 'Describe what isn’t working.',
+    endP: 'A few lines is enough. We reply within one working day.',
   },
 }[lang];
 ---
@@ -59,75 +118,91 @@ const c = {
         <p class="stage-kicker">{c.kicker}</p>
         <h1>{c.h1}</h1>
         <p class="stage-lead">{c.lead}</p>
-        <a class="cta-glow" href={r('contact', lang)}><span class="box"><Icon name="arrow" size={16} /></span>{c.cta}</a>
+        <a class="cta-glow" href={brief}><span class="box"><Icon name="arrow" size={16} /></span>{c.cta}</a>
       </div>
-      <ul class="stage-tags" aria-label={t.services}>
-        {services.map((s) => <li><a href={`#${s.id}`}>{s.name}</a></li>)}
+      <ul class="stage-tags" aria-label={c.kicker}>
+        {c.facts.map((f) => <li><span>{f}</span></li>)}
       </ul>
     </div>
   </section>
 
-  <section class="services" id="teenused">
+  <section class="x-sec" id="ehitame">
     <div class="wrap">
-      <div class="sec-head">
+      <p class="chip">{c.buildChip}</p>
+      <h2 class="x-h">{c.buildH}</h2>
+      <ul class="x-rows">
+        {c.build.map((b, i) => (
+          <li>
+            <a href={b.href}>
+              <span class="x-n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{b.t}</h3>
+              <p>{b.d}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="x-sec x-tight">
+    <div class="wrap">
+      <p class="chip">{c.exChip}</p>
+      <h2 class="x-h">{c.exH}</h2>
+      <ul class="x-more">
+        {examples.map((e) => <li><div class="x-ex"><b>{e.t}</b><span>{e.d}</span></div></li>)}
+      </ul>
+      <p class="x-fine">{c.exNote}</p>
+    </div>
+  </section>
+
+  <section class="x-sec x-tight">
+    <div class="wrap">
+      <div class="x-head">
         <div>
-          <p class="chip">{t.services}</p>
-          <h2 class="grad">{c.servicesH}</h2>
+          <p class="chip">{c.workChip}</p>
+          <h2 class="x-h">{c.workH}</h2>
         </div>
-        <div class="sec-side">
-          <p>{c.servicesP}</p>
-          <a class="link-arrow" href={r('solutions', lang)}>{t.allSolutions} <Icon name="arrow" size={16} /></a>
-        </div>
+        <a class="link-arrow" href={r('work', lang)}>{c.allWork} <Icon name="arrow" size={16} /></a>
       </div>
-      <div class="bento">
-        {
-          services.map((s) => (
-            <article class:list={['tile', tileClass[s.id]]} id={s.id} data-glow>
-              <header class="tile-head">
-                <span class="ibox">
-                  <Icon name={s.icon} size={22} />
-                </span>
-                <span class="tag">{GROUP_LABEL[lang][s.group]}</span>
-                <h3>{s.name}</h3>
-                <p>{s.short}</p>
-                <a class="tile-more" href={serviceHref(s, lang)}>
-                  {t.seeMore} <Icon name="arrow" size={15} />
-                </a>
-              </header>
-              <ServiceMock id={s.id} lang={lang} />
-            </article>
-          ))
-        }
+      <div class="proj-grid">
+        {featured.map((p) => <ProjectCard p={p} lang={lang} />)}
       </div>
     </div>
   </section>
 
-  <section class="pains" aria-labelledby="pains-h">
+  <section class="pains" aria-labelledby="when-h">
     <div class="dark-card">
       <div class="pains-compact">
         <div class="pains-top">
           <div>
-            <p class="chip on-dark">{c.painsChip}</p>
-            <h2 id="pains-h" class="grad-dark">{t.soundsFamiliar}</h2>
+            <p class="chip on-dark">{c.whenChip}</p>
+            <h2 id="when-h" class="grad-dark">{c.whenH}</h2>
           </div>
-          <a class="btn-glass" href={r('contact', lang)}><span>{c.talk}</span><Icon name="arrow" size={16} /></a>
+          <a class="btn-glass" href={brief}><span>{c.whenLink}</span><Icon name="arrow" size={16} /></a>
         </div>
         <ul class="pain-grid">
-          {
-            services.map((s) => (
-              <li>
-                <a href={serviceHref(s, lang)} data-glow>
-                  <q>{s.pain}</q>
-                  <span class="pain-svc">
-                    {s.name}
-                    <Icon name="arrow" size={14} />
-                  </span>
-                </a>
-              </li>
-            ))
-          }
+          {c.when.map((w) => <li><a href={brief} data-glow><q>{w}</q></a></li>)}
         </ul>
+        <p class="x-note">{c.whenNote}</p>
       </div>
+    </div>
+  </section>
+
+  <section class="x-sec">
+    <div class="wrap">
+      <p class="chip">{c.moreChip}</p>
+      <h2 class="x-h">{c.moreH}</h2>
+      <ul class="x-more">
+        {more.map((s) => <li><a href={serviceHref(s, lang)}><b>{s.name}</b><span>{s.short}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="x-sec x-end">
+    <div class="wrap">
+      <h2 class="x-h">{c.endH}</h2>
+      <p>{c.endP}</p>
+      <a class="cta-glow" href={brief}><span class="box"><Icon name="arrow" size={16} /></span>{c.cta}</a>
     </div>
   </section>
 </V2>

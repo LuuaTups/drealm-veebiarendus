@@ -237,6 +237,21 @@ const d: Demo = demo ?? {
     )
   }
   {
+    id === 'eritarkvara' && (
+      <div class="flow" data-flow>
+        <div class="flow-step" data-step="0"><span class="ico"><Icon name="doc" size={18} /></span><div><strong>{lang === 'et' ? 'Tellimus saabub' : 'Order received'}</strong><small>{lang === 'et' ? 'Klient portaalist' : 'From the client portal'}</small></div></div>
+        <div class="flow-line"><i></i></div>
+        <div class="flow-step" data-step="1"><span class="ico"><Icon name="stack" size={18} /></span><div><strong>{lang === 'et' ? 'Süsteem kontrollib' : 'System checks'}</strong><small>{lang === 'et' ? 'Laoseis ja kliendi hind' : 'Stock and client price'}</small></div></div>
+        <div class="flow-line"><i></i></div>
+        <div class="flow-split">
+          <div class="flow-step" data-step="2"><span class="ico"><Icon name="doc" size={18} /></span><div><strong>{lang === 'et' ? 'Arve' : 'Invoice'}</strong><small>{lang === 'et' ? 'Raamatupidamisse' : 'To accounting'}</small></div></div>
+          <div class="flow-step" data-step="2"><span class="ico"><Icon name="flow" size={18} /></span><div><strong>{lang === 'et' ? 'Tarne' : 'Delivery'}</strong><small>{lang === 'et' ? 'Silt valmis' : 'Label ready'}</small></div></div>
+          <div class="flow-step" data-step="2"><span class="ico"><Icon name="bell" size={18} /></span><div><strong>{lang === 'et' ? 'Laos' : 'Warehouse'}</strong><small>{lang === 'et' ? 'Töö järjekorras' : 'Job queued'}</small></div></div>
+        </div>
+      </div>
+    )
+  }
+  {
     id === 'automatiseerimine' && (
       <Fragment>
                 <div class="flow" data-flow>

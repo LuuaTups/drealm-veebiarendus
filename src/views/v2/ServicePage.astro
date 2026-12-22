@@ -24,6 +24,7 @@ const subs = subsOf(s.id);
 const sols = solutionsFor(s.id);
 const projs = projectsForService(s.id);
 const SOLL = { et: { chip: 'Lahendused', h: 'Konkreetsed lahendused, kus see teenus on keskne.' }, en: { chip: 'Solutions', h: 'Specific solutions built around this service.' } }[lang];
+const EXL = { et: { chip: 'Näited', h: 'Süsteemid, mida saame ehitada.', note: 'Need on näited võimalikest lahendustest, mitte kliendilood. Päris tööd on allpool.' }, en: { chip: 'Examples', h: 'Systems we can build.', note: 'These are examples of possible solutions, not client stories. Real work is further down.' } }[lang];
 const SUBL = { et: { chip: 'Alamteenused', h: 'Vali täpsem lahendus.' }, en: { chip: 'Specific services', h: 'Pick the exact solution.' } }[lang];
 const jsonLd = [
   {
@@ -165,6 +166,21 @@ const jsonLd = [
       </div>
     </div>
   </section>
+
+  {
+    s.examples && (
+      <section class="sv-sec">
+        <div class="wrap">
+          <p class="chip">{EXL.chip}</p>
+          <h2 class="x-h">{EXL.h}</h2>
+          <ul class="x-more">
+            {s.examples.map((e) => <li><div class="x-ex"><b>{e.t}</b><span>{e.d}</span></div></li>)}
+          </ul>
+          <p class="x-fine">{EXL.note}</p>
+        </div>
+      </section>
+    )
+  }
 
   <section class="sv-sec" id="sisu">
     <div class="wrap">

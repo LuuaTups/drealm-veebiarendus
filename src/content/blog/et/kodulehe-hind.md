@@ -1,7 +1,7 @@
 ---
 title: "Kui palju maksab koduleht 2026. aastal?"
 description: "Kodulehe hind sõltub sellest, kes ja kuidas selle teeb. Võrdleme kodulehe tegemise hindu Eestis, püsikulusid ning ohumärke, mida pakkumises jälgida."
-summary: "Drealmis algab ettevõtte koduleht kuni kuue lehega 900 eurost, arendusprojekti leht korterivalikuga 2 500 eurost ja ühe tööprotsessi automatiseerimine 800 eurost. Kodulehe hinda mõjutavad kõige rohkem see, kas tekstid ja pildid on olemas, kas disain on mall või kohandatud, mitu keelt on vaja, milliseid funktsioone (broneerimine, e-pood, liidestused) lisatakse, kas sisu hallatakse ise ning kui hoolikalt on tehtud tehniline SEO ja kiirus. Lisaks tuleb arvestada püsikuludega nagu domeen, majutus ja hooldus."
+summary: "Drealmis algab ettevõtte koduleht kuni kuue lehega 900 eurost, arendusprojekti leht korterivalikuga 4 000 eurost ja ühe tööprotsessi automatiseerimine 800 eurost. Kodulehe hinda mõjutavad kõige rohkem see, kas tekstid ja pildid on olemas, kas disain on mall või kohandatud, mitu keelt on vaja, milliseid funktsioone (broneerimine, e-pood, liidestused) lisatakse, kas sisu hallatakse ise ning kui hoolikalt on tehtud tehniline SEO ja kiirus. Lisaks tuleb arvestada püsikuludega nagu domeen, majutus ja hooldus."
 pubDate: 2026-10-05
 translationKey: "price"
 service: "website"

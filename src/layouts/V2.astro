@@ -15,7 +15,7 @@ interface Props {
   /** this page's path in each language */
   alternates: { et: string; en: string };
   jsonLd?: Record<string, unknown>[];
-  ogType?: 'website' | 'article';
+  ogType?: 'website' | 'article' | 'profile';
   /** page-specific share image (absolute URL, 1200×630); defaults to /og.png */
   ogImage?: { src: string; alt: string };
   noindex?: boolean;
@@ -49,7 +49,7 @@ const org = {
   knowsLanguage: ['et', 'en'],
   priceRange: '€€',
   founder: [
-    { '@type': 'Person', '@id': `${SITE_URL}/meist#robin`, name: 'Robin Rattasep', url: new URL(r('about', lang), SITE_URL).href, jobTitle: lang === 'et' ? 'Asutaja, arendaja ja disainer' : 'Founder, developer and designer' },
+    { '@type': 'Person', '@id': `${SITE_URL}/meist#robin`, name: 'Robin Rattasep', url: new URL(r('robin', lang), SITE_URL).href, jobTitle: lang === 'et' ? 'Asutaja, arendaja ja disainer' : 'Founder, developer and designer' },
     { '@type': 'Person', name: 'Karlos Rattasep', jobTitle: lang === 'et' ? 'Turundus ja äriarendus' : 'Marketing and business development' },
   ],
   knowsAbout: services.map((s) => s.name),
@@ -251,6 +251,7 @@ const website = {
         <div class="foot-bottom">
           <Logo />
           <nav aria-label={t.footNav}>
+            <a href={serviceHref(services[0], lang)}>{services[0].name}</a>
             <a href={r('services', lang)}>{t.services}</a>
             <a href={r('solutions', lang)}>{t.solutions}</a>
             <a href={r('work', lang)}>{t.work}</a>
