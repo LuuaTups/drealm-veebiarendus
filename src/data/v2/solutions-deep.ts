@@ -87,6 +87,76 @@ export const SOL_DEEP: Record<string, { et: SolDeep; en: SolDeep }> = {
   },
 
   // ======================= RENTAL PLATFORM =======================
+  laohaldus: {
+    et: {
+      body: [
+        'Laohaldussüsteem on mõeldud ettevõttele, kelle kaup liigub iga päev: e-pood, hulgimüüja, tootja või rendifirma. Tüüpiline olukord on see, et laoseis elab Excelis või ERP-s, e-pood näeb seda tunniajase viivitusega ja plukkija saab tellimuse välja prinditud paberil. Iga samm on väike, aga koos tekitavad need vigu, mida klient märkab kohe: vale toode, puuduv toode või tellimus, mida pole ammu saadetud.',
+        'Kõige tavalisem põhjus on see, et laoseis uueneb mujal kui seal, kus kaup liigub. Kui kaup võetakse vastu, plukkitakse ja saadetakse skaneerides, uueneb seis samal hetkel, kui kaup liigub. Siis ei sõltu laoseis sellest, kas keegi meenutab pärast tabelit uuendada.',
+        'Igapäevaselt näeb see välja nii: vastuvõtja skaneerib saabunud kauba ja paneb selle riiulikohale. Tellimus e-poest või ERP-st jõuab plukkimisnimekirja ise, plukkija skaneerib kauba ja pakkija prindib saatesildi. Juht näeb ühest vaatest, mis on otsas, mis seisab ja mis on tellimustes lubatud rohkem kui laos.',
+        'Valmislahendus on sageli parem valik, kui sinu protsess on tavaline. Eritarkvara tasub, kui laos on seerianumbriga kaup, partiid ja aegumiskuupäevad, rendikaup, mis liigub laost välja ja tagasi, või plukkimisreeglid, mida ükski valmissüsteem ei toeta. Seda otsust ei tee me sinu eest müügikõnena, vaid kaardistuse käigus.',
+      ],
+      example: {
+        title: 'Näide: e-pood ja hulgimüük ühest laost',
+        text: 'Kujutame ette ettevõtet, mis müüb samast laost nii e-poe kaudu eraklientidele kui hulgimüüjana poodidele. Laoseis on Excelis ja e-pood uuendab seda käsitsi kaks korda päevas, mistõttu müüakse aeg-ajalt toodet, mida laos enam pole. Esimeses versioonis skaneeritakse kaup vastuvõtul ja paigutatakse riiulikohale, e-poe ja hulgimüügi tellimused jõuavad ühte plukkimisnimekirja ning laoseis uueneb e-poes iga liikumisega. Inventuuri teeb kaks inimest telefoniga ja lahknevused on kohe näha. Laojuht vaatab halduses ainult erandeid: kaup, mis on madala seisuga, tellimus, mis ootab kauba saabumist, ja loendus, mis ei klapi.',
+        scope: [
+          'Vastuvõtt ja paigutus vöötkoodiga',
+          'Plukkimisnimekirjad e-poe ja hulgimüügi tellimustest',
+          'Laoseis reaalajas e-poe suunas',
+          'Inventuur telefonis',
+          'Liides ERP-ga',
+        ],
+      },
+      process: [
+        { t: 'Laoprotsessi kaardistus', d: 'Käime läbi, kuidas kaup lattu siseneb, liigub ja lahkub, ning kus vead praegu tekivad.' },
+        { t: 'Vaated ja reeglid', d: 'Näed plukkija, vastuvõtja ja juhi vaateid enne arenduse algust ning paneme paika plukkimisreeglid.' },
+        { t: 'Ehitus ja katsetus laos', d: 'Ehitame osade kaupa ja proovime süsteemi päris kaubaga, enne kui vana viis ära kaob.' },
+        { t: 'Kasutusele võtt', d: 'Laadime andmed sisse, koolitame laotöötajad ja oleme esimestel nädalatel valmis kiireid parandusi tegema.' },
+      ],
+      pricing: [
+        'Laohaldussüsteem on eritarkvara ja eritarkvara projektid algavad 6 000 eurost. Hinda mõjutab kõige rohkem see, mitu ladu ja protsessi süsteem katab, kas kaup on seerianumbri või partiiga ning millega tuleb liidestuda.',
+        'Hinda mõjutavad ka seadmed (näiteks skannerid), kasutajaõiguste hulk ja andmete sisseviimine vanast tabelist. Ulatuse ja hinna paneme kirja enne arenduse algust ning kood jääb sinu omaks.',
+      ],
+      faqs: [
+        { q: 'Kas peame vahetama ERP?', a: 'Ei pea. Laohaldussüsteem võib töötada ERP kõrval: ERP jääb arvete ja raamatupidamise jaoks ning laos tehakse töö meie süsteemis. See sõltub sellest, kas ERP-l on liides.' },
+        { q: 'Mis juhtub meie olemasoleva laoseisuga?', a: 'Impordime selle tabelist või ERP-st ning võrdleme esimese inventuuriga, et lähteseis oleks õige.' },
+        { q: 'Kui paljud töötajad saavad süsteemi kasutada?', a: 'Nii mitu, kui vaja. Igale rollile (vastuvõtja, plukkija, juht) tehakse eraldi õigused ja vaated.' },
+      ],
+    },
+    en: {
+      body: [
+        'A warehouse management system is for businesses whose goods move every day: e-shops, wholesalers, manufacturers or rental firms. The typical situation is stock living in Excel or an ERP, the shop seeing it with a delay of an hour and the picker working from a printed sheet. Each step is small, but together they produce mistakes a customer notices at once: the wrong item, a missing item or an order that hasn’t shipped in days.',
+        'The most common cause is that stock is updated somewhere other than where the goods move. When goods are received, picked and shipped by scanning, the count changes at the same moment the goods do. Stock then no longer depends on someone remembering to update a sheet afterwards.',
+        'Day to day it looks like this: the receiver scans the delivery and puts it on a shelf location. An order from the shop or ERP reaches the pick list by itself, the picker scans the item and the packer prints the shipping label. The manager sees in one view what is out of stock, what is sitting idle and what has been promised in orders beyond what is in the warehouse.',
+        'Off-the-shelf software is often the better choice when your process is standard. Custom software pays off when the warehouse holds serial-numbered goods, batches and expiry dates, rental items that leave and come back, or picking rules no ready-made system supports. We don’t settle that with a sales pitch, but during mapping.',
+      ],
+      example: {
+        title: 'Example: an e-shop and wholesale from one warehouse',
+        text: 'Imagine a company selling from one warehouse both to consumers through its shop and to retailers as a wholesaler. Stock sits in Excel and the shop is updated by hand twice a day, so now and then it sells an item that isn’t on the shelf. In the first version, goods are scanned on receiving and put on a shelf location, shop and wholesale orders reach one pick list and the shop’s stock updates with every movement. Two people do stocktaking on phones and differences show up at once. The warehouse manager only looks at exceptions in the admin: items running low, an order waiting for a delivery and a count that doesn’t match.',
+        scope: [
+          'Receiving and putaway by barcode',
+          'Pick lists from shop and wholesale orders',
+          'Live stock levels pushed to the shop',
+          'Stocktaking on a phone',
+          'ERP integration',
+        ],
+      },
+      process: [
+        { t: 'Warehouse process mapping', d: 'We walk through how goods enter, move and leave the warehouse, and where mistakes happen today.' },
+        { t: 'Screens and rules', d: 'You see the picker, receiver and manager screens before development starts, and we agree the picking rules.' },
+        { t: 'Build and test in the warehouse', d: 'We build in parts and try the system on real goods before the old way goes away.' },
+        { t: 'Go-live', d: 'We load the data, train the warehouse staff and stay ready for quick fixes in the first weeks.' },
+      ],
+      pricing: [
+        'A warehouse management system is custom software, and custom software projects start from €6,000. The price depends most on how many warehouses and processes it covers, whether goods carry serial numbers or batches and what it has to integrate with.',
+        'Devices (such as scanners), the number of user roles and moving data from an old sheet also affect it. We put the scope and price in writing before development starts, and the code stays yours.',
+      ],
+      faqs: [
+        { q: 'Do we have to replace our ERP?', a: 'No. A warehouse system can run alongside your ERP: the ERP stays for invoicing and accounting while warehouse work happens in our system. It depends on whether the ERP has an API.' },
+        { q: 'What happens to our existing stock data?', a: 'We import it from the sheet or ERP and compare it against a first stocktake so the starting numbers are right.' },
+        { q: 'How many staff can use the system?', a: 'As many as needed. Each role (receiver, picker, manager) gets its own permissions and screens.' },
+      ],
+    },
+  },
   rendiplatvorm: {
     et: {
       body: [
