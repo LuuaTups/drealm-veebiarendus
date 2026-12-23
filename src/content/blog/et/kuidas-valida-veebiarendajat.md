@@ -53,7 +53,7 @@ Väiksemas stuudios suhtled tavaliselt otse inimesega, kes tööd teeb. Suuremas
 
 Võrdle pakkumisi sisu, mitte ainult hinna järgi. Kõige olulisemad on omand, hinna sisu, tekstide tegija, SEO ja see, mis juhtub pärast käivitamist. Kui arendaja vastab neile küsimustele selgelt ja kirjalikult, on koostöö tõenäoliselt hea.
 
-Meie vastused leiad [KKK lehelt](/kkk). Kui tahad konkreetset pakkumist, [küsi hinda](/kontakt?t=veebilehed) ja saad selle kirjalikult ühe tööpäeva jooksul.
+Kui tahad näha, mida [veebiarendus](/teenused/veebiarendus) meie juures sisaldab, mis see maksab ja kuidas vahet teha kodulehel, platvormil ja eritarkvaral, on see kokku võetud ühel lehel. Meie vastused leiad [KKK lehelt](/kkk). Kui tahad konkreetset pakkumist, [küsi hinda](/kontakt?t=veebilehed) ja saad selle kirjalikult ühe tööpäeva jooksul.
 
 ## Allikad
 

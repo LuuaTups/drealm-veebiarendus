@@ -5,6 +5,7 @@ import Icon from '../mock/Icon.astro';
 import type { Lang } from '../../data/v2/services';
 import { UI } from '../../data/v2/ui';
 import { auditHref, customSoftware, packageFaq, packagesFor } from '../../data/v2/packages';
+import { WEBDEV_HREF } from '../../data/v2/webdev';
 
 interface Props {
   lang: Lang;
@@ -57,7 +58,10 @@ const c = {
         ))
       }
     </ul>
-    <p class="pk-more">{c.more} <a href={cs.href}>{cs.name} {cs.price}</a></p>
+    <p class="pk-more">
+      {c.more} <a href={cs.href}>{cs.name} {cs.price}</a>
+      {lang === 'et' && <> · Kõik koos: <a href={WEBDEV_HREF}>veebiarendus ettevõttele</a></>}
+    </p>
 
     <div class="pk-band dark-card">
       <p class="pk-proof">{c.proof} <small>{c.proofNote}</small></p>

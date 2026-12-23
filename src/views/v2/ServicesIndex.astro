@@ -4,6 +4,7 @@ import Icon from '../../components/mock/Icon.astro';
 import { GROUP_LABEL, servicesFor, serviceHref, type Lang } from '../../data/v2/services';
 import { ROUTES, UI, r } from '../../data/v2/ui';
 import { subHref, subsOf } from '../../data/v2/subservices';
+import { WEBDEV_HREF } from '../../data/v2/webdev';
 
 interface Props {
   lang: Lang;
@@ -66,6 +67,9 @@ const icons = { Veeb: 'web', Turundus: 'target', AI: 'spark' } as const;
               </p>
               <h2 class="grad h-md">{c.groups[g]}</h2>
             </div>
+            {lang === 'et' && g === 'Veeb' && (
+              <a class="link-arrow" href={WEBDEV_HREF}>Veebiarendus: kõik ühel lehel <Icon name="arrow" size={16} /></a>
+            )}
           </div>
           <div class="rel-grid">
             {services

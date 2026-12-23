@@ -8,6 +8,7 @@ import { subHref, subsOf } from '../../data/v2/subservices';
 import { solHref, solutionsFor } from '../../data/v2/solutions';
 import { projectsForService } from '../../data/v2/projects';
 import ProjectCard from '../../components/v2/ProjectCard.astro';
+import { WEBDEV_HREF } from '../../data/v2/webdev';
 
 interface Props {
   s: Service;
@@ -25,6 +26,8 @@ const sols = solutionsFor(s.id);
 const projs = projectsForService(s.id);
 const SOLL = { et: { chip: 'Lahendused', h: 'Konkreetsed lahendused, kus see teenus on keskne.' }, en: { chip: 'Solutions', h: 'Specific solutions built around this service.' } }[lang];
 const EXL = { et: { chip: 'Näited', h: 'Süsteemid, mida saame ehitada.', note: 'Need on näited võimalikest lahendustest, mitte kliendilood. Päris tööd on allpool.' }, en: { chip: 'Examples', h: 'Systems we can build.', note: 'These are examples of possible solutions, not client stories. Real work is further down.' } }[lang];
+// ET-only hub page that ties the web/software services together
+const webdevLink = lang === 'et' && ['veebilehed', 'platvormid', 'eritarkvara', 'automatiseerimine'].includes(s.id);
 const SUBL = { et: { chip: 'Alamteenused', h: 'Vali täpsem lahendus.' }, en: { chip: 'Specific services', h: 'Pick the exact solution.' } }[lang];
 const jsonLd = [
   {
@@ -320,6 +323,13 @@ const jsonLd = [
           ))
         }
       </div>
+      {
+        webdevLink && (
+          <p class="pk-more">
+            Kodulehed, platvormid, eritarkvara ja automatiseerimine ühel lehel: <a href={WEBDEV_HREF}>veebiarendus ettevõttele</a>.
+          </p>
+        )
+      }
     </div>
   </section>
 </V2>

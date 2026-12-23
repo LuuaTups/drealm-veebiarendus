@@ -20,6 +20,7 @@ export const GET: APIRoute = async () => {
     '',
     '## Services',
     ...SERVICES.map((s) => `- [${s.name}](${u(serviceHref(s, 'et'))}): ${s.short}${s.priceFrom ? ` Alates ${s.priceFrom}.` : ''}`),
+    `- [Veebiarendus](${u('/teenused/veebiarendus')}): hub for websites, web platforms, custom software and AI automation: prices, timelines, how to choose.`,
     '',
     '## Service details',
     ...SERVICES.flatMap((s) => subsOf(s.id).map((x) => `- [${x.et.name}](${u(subHref(x, 'et'))}): ${x.et.metaDescription}`)),

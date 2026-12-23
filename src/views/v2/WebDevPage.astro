@@ -1,0 +1,313 @@
+---
+// Estonian hub page for "veebiarendus": what it covers, how to tell a website, platform and custom software apart,
+// how the work goes, what to check before choosing a developer, FAQ. Facts come from services.ts via webdev.ts.
+import V2 from '../../layouts/V2.astro';
+import Icon from '../../components/mock/Icon.astro';
+import { priceOffer } from '../../data/v2/services';
+import { SITE_URL, UI, r } from '../../data/v2/ui';
+import { auditHref } from '../../data/v2/packages';
+import { WEBDEV_HREF, webdevCards, webdevFaq, webdevMeta, webdevServices } from '../../data/v2/webdev';
+
+const lang = 'et' as const;
+const t = UI[lang];
+const meta = webdevMeta();
+const cards = webdevCards();
+const faqs = webdevFaq();
+const { web, plat, cs, ai } = webdevServices();
+const url = new URL(WEBDEV_HREF, SITE_URL).href;
+const audit = auditHref(lang);
+const name = 'Veebiarendus';
+
+const before = [
+  { icon: 'check', t: 'Kood jääb sinu omaks', d: 'Kood, andmed, domeen ja ligipääsud on sinu nimel. Võid meiega jätkata või mitte ja saad kõik kaasa võtta.' },
+  { icon: 'doc', t: 'Fikseeritud hind kirjalikult', d: 'Saad hinna kirjalikult enne töö algust ja kokkulepitud ulatuse hind ei muutu. Kui soovid midagi juurde, ütleme enne, mis see maksab.' },
+  { icon: 'rank', t: 'Tehniline SEO on sees', d: 'Kiirus, struktuur, pealkirjad, struktureeritud andmed ja sitemap kuuluvad iga lehe juurde. Vana lehe aadressid suuname uutele.' },
+  { icon: 'bell', t: 'Mis saab pärast avamist', d: 'Kodulehe puhul näitame, kuidas seda ise hallata. Platvormi ja eritarkvara puhul koolitame tiimi ja hoiame süsteemi töös: uuendused ja varukoopiad jäävad meie hooleks.' },
+] as const;
+
+const reading = [
+  { href: r('calc', lang), t: 'Kodulehe hinna kalkulaator' },
+  { href: '/blogi/kuidas-valida-veebiarendajat', t: 'Kuidas valida veebiarendajat: 10 küsimust enne lepingut' },
+  { href: '/blogi/kodulehe-hind', t: 'Kui palju maksab koduleht 2026. aastal?' },
+  { href: '/blogi/eritarkvara-hind', t: 'Tarkvaraarenduse hind ja tunnihind Eestis' },
+  { href: r('faq', lang), t: 'Korduma kippuvad küsimused' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    serviceType: 'Veebiarendus',
+    description: meta.description,
+    url,
+    inLanguage: lang,
+    areaServed: { '@type': 'Country', name: 'Estonia' },
+    provider: { '@id': `${SITE_URL}/#org` },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name,
+      itemListElement: cards.map((c) => ({
+        ...priceOffer(c.s),
+        itemOffered: { '@type': 'Service', name: c.name, url: new URL(c.href, SITE_URL).href },
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: new URL(r('home', lang), SITE_URL).href },
+      { '@type': 'ListItem', position: 2, name: t.services, item: new URL(r('services', lang), SITE_URL).href },
+      { '@type': 'ListItem', position: 3, name, item: url },
+    ],
+  },
+];
+---
+
+<V2 lang={lang} title={meta.title} description={meta.description} alternates={{ et: WEBDEV_HREF }} jsonLd={jsonLd}>
+  <section class="stage">
+    <div class="stage-card page-card">
+      <canvas class="stage-gl sv-gl" data-gl aria-hidden="true"></canvas>
+      <div class="sv-shade" aria-hidden="true"></div>
+      <div class="page-hero">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href={r('home', lang)}>{t.home}</a><span>/</span><a href={r('services', lang)}>{t.services}</a><span>/</span><span aria-current="page">{name}</span>
+        </nav>
+        <p class="chip on-dark">{t.services} · {name}</p>
+        <h1 class="sv-h1">{meta.h1}</h1>
+        <p class="sv-lead">
+          Disainime ja ehitame kodulehti, e-poode, veebiplatvorme ja eritarkvara ning automatiseerime korduvat tööd. Saad fikseeritud hinna kirjalikult, tehniline SEO on sees ja kood jääb sinu omaks.
+        </p>
+        <div class="sv-ctas">
+          <a class="cta-glow" href={r('contact', lang)}><span class="box"><Icon name="arrow" size={16} /></span>{t.askPrice}</a>
+          <a class="btn-glass" href={audit}><span>{t.freeAudit}</span><Icon name="arrow" size={16} /></a>
+        </div>
+        <ul class="stage-tags left">
+          <li><a href="#sisaldab">Mida sisaldab</a></li>
+          <li><a href="#erinevus">Koduleht, platvorm või tarkvara</a></li>
+          <li><a href="#protsess">Kuidas töö käib</a></li>
+          <li><a href="#valimine">Enne valimist</a></li>
+          <li><a href="#kkk">KKK</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-sec" id="sisaldab">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="chip">Mida veebiarendus meil sisaldab</p>
+          <h2 class="grad h-md">Neli tööd, üks tiim.</h2>
+        </div>
+        <p>Hinnad ja ajakavad on samad mis teenuste lehtedel. Täpse ulatuse ja hinna paneme kirja enne töö algust.</p>
+      </div>
+      <ul class="pk-grid wd-grid">
+        {
+          cards.map((c) => (
+            <li class="pk-card">
+              <h3>{c.name}</h3>
+              <p class="pk-price">{c.price}</p>
+              <p class="pk-note">{c.note}</p>
+              <p class="wd-what">{c.what}</p>
+              <p class="pk-time"><span>{t.timeline}</span> {c.timeline}</p>
+              <a class="link-arrow" href={c.href}>{t.seeMore} <Icon name="arrow" size={15} /></a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="pk-more">Kodulehe esialgse hinna saad ise välja arvutada: <a href={r('calc', lang)}>kodulehe hinna kalkulaator</a>.</p>
+    </div>
+  </section>
+
+  <section class="sv-sec" id="erinevus">
+    <div class="wrap">
+      <div class="prose wd-prose">
+        <p class="chip">Kuidas vahet teha</p>
+        <h2>Koduleht, veebiplatvorm või eritarkvara?</h2>
+        <p>
+          Kõik kolm on veebiarendus, aga need lahendavad eri probleemi. Kõige lihtsam küsimus on see, mida külastaja või kasutaja lehel teeb: kas ta loeb ja võtab ühendust, logib sisse ja broneerib või tellib, või kasutab süsteemi oma igapäevatöös.
+        </p>
+        <div class="wd-table">
+          <table>
+            <thead>
+              <tr><th scope="col"></th><th scope="col">Mida see teeb</th><th scope="col">Sobib, kui</th><th scope="col">Hind</th><th scope="col">Ajakava</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href={cards[0].href}>Koduleht ja e-pood</a></th>
+                <td>Tutvustab ettevõtet ja toob päringuid või müüki.</td>
+                <td>Praegune leht on vana või alustad uut äri ja tahad korralikku esmamuljet.</td>
+                <td>{UI.et.from} {web.priceFrom}</td>
+                <td>{web.timeline}</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href={cards[1].href}>Veebiplatvorm</a></th>
+                <td>Kasutajad logivad sisse, broneerivad, rendivad või tellivad.</td>
+                <td>Broneeringud, korterite seis või kliendi dokumendid on praegu telefonis, e-kirjades või tabelis.</td>
+                <td>{UI.et.from} {plat.priceFrom}</td>
+                <td>{plat.timeline}</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href={cards[2].href}>Eritarkvara</a></th>
+                <td>Sisemine süsteem, mis on ehitatud sinu protsessi järgi.</td>
+                <td>Valmistarkvara ei sobi ja töö käib Excelis, e-kirjades ja mitmes eraldi süsteemis.</td>
+                <td>{UI.et.from} {cs.priceFrom}</td>
+                <td>{cs.timeline}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Kui sama töö kordub iga päev, näiteks päringute sortimine, pakkumiste mustandid või arved, võib õige vastus olla hoopis <a href={cards[3].href}>AI automatiseerimine</a> ({UI.et.from} {ai.priceFrom}, {ai.timeline}). See ühendab tööriistad, mida juba kasutad.
+        </p>
+        <p>
+          Eritarkvara pole alati vaja. Kui valmislahendus teeb sinu töö ära, ütleme seda kohe. Rohkem hinnast: <a href="/blogi/kodulehe-hind">kodulehe hind</a> ja <a href="/blogi/eritarkvara-hind">eritarkvara hind</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-sec" id="protsess">
+    <div class="wrap">
+      <div class="steps-card">
+        <div class="steps-head">
+          <p class="chip">{t.howItWorks}</p>
+          <p class="steps-time"><Icon name="bell" size={16} />Koduleht {web.timeline}</p>
+        </div>
+        <ol class="steps-row">
+          {
+            web.steps.map((st, i) => (
+              <li>
+                <span class="step-dot">{i + 1}</span>
+                <h3>{st.t}</h3>
+                <p>{st.d}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <p class="pk-more">
+        Platvormi ja eritarkvara puhul käib töö nii: kaardistus, prototüüp, arendus ja kasutuselevõtt. Enne arendust paneme kirja, mida süsteem peab tegema, näed vaateid enne arendust ja pärast koolitame tiimi.
+      </p>
+    </div>
+  </section>
+
+  <section class="sv-sec" id="valimine">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="chip">Enne veebiarendaja valimist</p>
+          <h2 class="grad h-md">Neli asja, mida küsida igalt arendajalt.</h2>
+        </div>
+        <p>Pikemalt: <a class="link-arrow" href="/blogi/kuidas-valida-veebiarendajat">kuidas valida veebiarendajat <Icon name="arrow" size={15} /></a></p>
+      </div>
+      <div class="del-grid">
+        {
+          before.map((d) => (
+            <div class="del-card" data-glow>
+              <span class="ibox">
+                <Icon name={d.icon} size={20} />
+              </span>
+              <h3>{d.t}</h3>
+              <p>{d.d}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="pk-band dark-card">
+        <p class="pk-proof">
+          Meie enda leht drealm.ee: Lighthouse’i mobiilne kiirus 72 → 98 (3 mõõtmise mediaan, 23.12.2026).
+          <small>drealm.ee enda leht, mitte kliendijuhtum.</small>
+        </p>
+        <a class="btn btn-light" href={audit}><span>{t.freeAudit}</span><Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-sec" id="kkk">
+    <div class="wrap">
+      <div class="faq faq-wide">
+        <p class="chip">{t.faq}</p>
+        {
+          faqs.map((f, i) => (
+            <details open={i === 0}>
+              <summary>
+                {f.q}
+                <span class="faq-ic">
+                  <Icon name="plus" size={16} />
+                </span>
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sv-sec sv-last">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="chip">Loe edasi</p>
+          <h2 class="h-md">Hind, valik ja küsimused.</h2>
+        </div>
+        <a class="link-arrow" href={r('services', lang)}>{t.allServices} <Icon name="arrow" size={16} /></a>
+      </div>
+      <ul class="sol-links">
+        {
+          reading.map((x) => (
+            <li>
+              <a href={x.href}>
+                <span class="ibox sm">
+                  <Icon name="doc" size={15} />
+                </span>
+                <span>{x.t}</span>
+                <Icon name="arrow" size={14} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="faq-more">
+        <div>
+          <h2 class="h-md">Praegune leht vajab ülevaatust?</h2>
+          <p>Sisesta oma kodulehe või e-poe aadress ja e-post. Võtame ühe tööpäeva jooksul ühendust.</p>
+        </div>
+        <a class="btn btn-dark" href={audit}><span>{t.freeAudit}</span><Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+</V2>
+
+<style>
+  .wd-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wd-what {
+    margin: 0.9rem 0 1.1rem;
+  }
+  .wd-prose {
+    max-width: 60rem;
+  }
+  .wd-table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .wd-table table {
+    min-width: 640px;
+  }
+  @media (max-width: 960px) {
+    .wd-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
