@@ -30,9 +30,12 @@ const projs = ownProjs.length ? ownProjs : (sol.services.map((id) => projectsFor
 const quoteHref = `${r('contact', lang)}?t=${main.id}`;
 // Related: same primary service first, then solutions sharing any service.
 const score = (x: Solution) => (x.services[0] === sol.services[0] ? 2 : 0) + (x.services.some((id) => sol.services.includes(id)) ? 1 : 0);
-const related = SOLUTIONS.filter((x) => x.id !== sol.id && score(x) > 0)
-  .sort((a, b) => score(b) - score(a))
-  .slice(0, 6);
+// Hand-picked related ids (optional) go first.
+const pinned = (sol.related ?? []).map((id) => SOLUTIONS.find((x) => x.id === id)).filter((x): x is Solution => Boolean(x));
+const related = [
+  ...pinned,
+  ...SOLUTIONS.filter((x) => x.id !== sol.id && !pinned.includes(x) && score(x) > 0).sort((a, b) => score(b) - score(a)),
+].slice(0, 6);
 const L = {
   et: { svc: 'Seotud teenused', feat: 'Mida lahendus sisaldab', featH: 'Kõik vajalik, et see päriselt töötaks.', more: 'Sarnased lahendused', moreH: 'Vaata ka neid.' },
   en: { svc: 'Related services', feat: 'What’s included', featH: 'Everything it takes to actually work.', more: 'Similar solutions', moreH: 'Take a look at these too.' },
@@ -164,6 +167,26 @@ const jsonLd = [
             <ul class="deep-scope">
               {deep.example.scope.map((x) => <li>{x}</li>)}
             </ul>
+            {deep.estimate && (
+              <>
+                <h2 class="h-md deep-h">{deep.estimate.title}</h2>
+                <p>{deep.estimate.text}</p>
+                <table>
+                  <thead>
+                    <tr>{deep.estimate.head.map((h) => <th scope="col">{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {deep.estimate.rows.map((row) => (
+                      <tr>{row.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}</tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p><strong>{deep.estimate.total}</strong></p>
+                <p>{deep.estimate.price}</p>
+                <p class="x-fine">{deep.estimate.note}</p>
+                <p><a class="link-arrow" href={quoteHref}>{deep.estimate.cta} <Icon name="arrow" size={16} /></a></p>
+              </>
+            )}
             <h2 class="h-md deep-h">{lang === 'et' ? 'Millest hind sõltub' : 'What drives the price'}</h2>
             {deep.pricing.map((p) => <p>{p}</p>)}
           </div>

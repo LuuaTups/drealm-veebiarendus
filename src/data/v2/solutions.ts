@@ -19,6 +19,10 @@ export interface Solution {
   icon: IconName;
   /** v2 service ids; the first one is the primary service (grouping, hero mock, price) */
   services: string[];
+  /** optional: extra service ids whose service pages list this solution, without changing its own services or related scoring */
+  listedUnder?: string[];
+  /** optional: solution ids shown first under "Similar solutions" */
+  related?: string[];
   et: SolContent;
   en: SolContent;
 }
@@ -304,21 +308,23 @@ export const SOLUTIONS: Solution[] = [
     id: 'laohaldus',
     icon: 'stack',
     services: ['eritarkvara', 'platvormid'],
+    listedUnder: ['automatiseerimine'],
+    related: ['b2b', 'auto-epood'],
     et: {
       slug: 'laohaldussusteem',
       name: 'Laohaldussüsteem',
-      metaTitle: 'Laohaldussüsteem tellimistööna | drealm',
-      metaDescription: 'Laohaldussüsteem tellimistööna e-poele, hulgimüüjale ja tootjale: laoseis reaalajas, vöötkoodid, inventuur ja liides ERP-ga. Alates 6 000 €.',
-      h1: 'Laohaldussüsteem, mis jookseb sinu ladu, mitte vastupidi.',
-      lead: 'Laoseis on alati õige, tellimused jõuavad plukkijani ja inventuur ei võta nädalavahetust. Ehitame süsteemi sinu laoprotsessi järgi.',
+      metaTitle: 'Laohaldussüsteem tellimistööna, alates 6 000 € | drealm',
+      metaDescription: 'Laohaldussüsteem e-poele, hulgimüüjale ja tootjale: laoseis reaalajas, vöötkoodid, plukkimine, inventuur ja ERP liides. Alates 6 000 €. Küsi hinda.',
+      h1: 'Laohaldussüsteem, mis käib sinu lao järgi, mitte vastupidi.',
+      lead: 'Laoseis klapib, tellimused jõuavad ise plukkijani ja inventuur ei võta enam tervet nädalavahetust. Kirjelda oma ladu paari lausega ja ütleme, kas sulle sobib eritarkvara või valmislahendus.',
       intro: [
-        'Algul piisab Excelist ja paberist. Kui tellimusi ja tooteid on rohkem, hakkab laoseis kõikuma: e-pood müüb toote, mida laos enam pole, plukkija otsib kaupa valest riiulist ja inventuuril selguvad lahknevused, mille põhjust keegi ei tea.',
-        'Ehitame laohaldussüsteemi, mis on ühendatud sinu e-poe, ERP ja kulleritega. Iga kauba liikumine on kirjas, tellimus jõuab plukkimisnimekirja ise ja laoseis uueneb seal, kus seda vaja on. Kui valmistarkvara sinu protsessi ära teeb, ütleme seda kohe.',
+        'Alguses piisab Excelist ja paberist. Kui tellimusi ja tooteid tuleb juurde, hakkab laoseis kõikuma: e-pood müüb toote, mida laos enam pole, plukkija otsib kaupa valest riiulist ja inventuuril selguvad lahknevused, mille põhjust keegi ei tea.',
+        'Ehitame laohaldussüsteemi, mis on ühendatud sinu e-poe, ERP ja kulleritega. Iga kauba liikumine salvestub, tellimus jõuab plukkimisnimekirja ise ja laoseis uueneb kõikjal, kus seda vaja on. Kui valmistarkvara sinu protsessi ära teeb, ütleme seda kohe.',
       ],
       features: [
         { t: 'Laoseis reaalajas', d: 'Vastuvõtt, müük ja liikumised uuendavad seisu kohe.' },
         { t: 'Vöötkoodid', d: 'Kaup skaneeritakse vastu võttes, plukkides ja saates.' },
-        { t: 'Asukohad ja mitu ladu', d: 'Näed, millises riiulis või laos mis kaup on.' },
+        { t: 'Asukohad ja mitu ladu', d: 'Näed, mis kaup on millises riiulis ja laos.' },
         { t: 'Plukkimine ja saatmine', d: 'Tellimusest saab plukkimisnimekiri ja saatesilt.' },
         { t: 'Inventuur', d: 'Loendus telefonis, lahknevused kohe nähtavad.' },
         { t: 'E-poe ja ERP liides', d: 'Tooted, seis ja tellimused ei vaja topeltsisestust.' },
@@ -327,19 +333,19 @@ export const SOLUTIONS: Solution[] = [
         { q: 'Kas ERP laomoodul ei oleks lihtsam?', a: 'Vahel on. Kui sinu ERP laomoodul katab protsessi, siis tasub see ära kasutada ja me ütleme seda kohe. Eritarkvara tuleb mängu siis, kui protsess (näiteks seerianumbrid, rent, partiid või erilised plukkimisreeglid) valmislahendusse ei mahu.' },
         { q: 'Kas süsteem töötab telefonis?', a: 'Jah. Süsteem on veebipõhine ja töötab telefonis ja tahvelarvutis. Vöötkoodiskanneri valiku paneme paika kaardistuse käigus.' },
         { q: 'Kas saab ühendada e-poe ja raamatupidamisega?', a: 'Jah, kui süsteemil on liides või andmeid saab turvaliselt vahetada. Täpse nimekirja paneme kirja kaardistuse ajal.' },
-        { q: 'Mis laohaldussüsteem maksab?', a: 'Eritarkvara projektid algavad 6 000 eurost. Hind sõltub ladude, protsesside ja liidestuste arvust ning see fikseeritakse kirjalikult enne arenduse algust.' },
+        { q: 'Kui palju laohaldussüsteem maksab?', a: 'Eritarkvara projektid algavad 6 000 eurost. Hind sõltub ladude, protsesside ja liidestuste arvust ning see fikseeritakse kirjalikult enne arenduse algust. Saada päringuvormi kaudu lühike kirjeldus ja anname esialgse hinnangu.' },
       ],
     },
     en: {
       slug: 'warehouse-management-system',
       name: 'Warehouse management system',
-      metaTitle: 'Custom Warehouse Management System | drealm',
-      metaDescription: 'A custom warehouse management system (WMS) for e-shops, wholesalers and manufacturers: live stock, barcodes, stocktaking and ERP integration. From €6,000.',
-      h1: 'A warehouse system that runs your warehouse, not the other way round.',
-      lead: 'Stock is always right, orders reach the picker and stocktaking doesn’t eat a weekend. We build the system around your warehouse process.',
+      metaTitle: 'Custom Warehouse Management System from €6,000 | drealm',
+      metaDescription: 'Custom warehouse management system (WMS) for e-shops, wholesalers and manufacturers: live stock, barcodes, picking and ERP integration. From €6,000.',
+      h1: 'A warehouse system built around your warehouse, not the other way round.',
+      lead: 'Stock that adds up, orders that reach the picker by themselves and stocktaking that no longer eats a weekend. Describe your warehouse in a few lines and we’ll tell you whether custom software or an off-the-shelf tool fits.',
       intro: [
         'At first, Excel and paper are enough. As orders and products grow, stock levels start to drift: the shop sells an item that is no longer on the shelf, the picker looks in the wrong place and stocktaking reveals gaps nobody can explain.',
-        'We build a warehouse management system connected to your shop, ERP and couriers. Every movement of goods is recorded, an order reaches the pick list by itself and stock updates wherever it is needed. If off-the-shelf software already fits your process, we tell you so straight away.',
+        'We build a warehouse management system connected to your shop, ERP and couriers. Every movement of goods is recorded, an order reaches the pick list by itself and stock updates everywhere it is needed. If off-the-shelf software already fits your process, we tell you so straight away.',
       ],
       features: [
         { t: 'Live stock levels', d: 'Receiving, sales and moves update the count at once.' },
@@ -353,7 +359,7 @@ export const SOLUTIONS: Solution[] = [
         { q: 'Wouldn’t an ERP stock module be simpler?', a: 'Sometimes it would. If your ERP’s stock module covers the process, it is worth using and we will say so. Custom software makes sense when the process (serial numbers, rental, batches or unusual picking rules) doesn’t fit an off-the-shelf tool.' },
         { q: 'Does it work on a phone?', a: 'Yes. The system is web-based and works on phones and tablets. We settle the choice of barcode scanner during mapping.' },
         { q: 'Can it connect to our shop and accounting software?', a: 'Yes, if the other system has an API or data can be exchanged securely. We write down the exact list during mapping.' },
-        { q: 'How much does a warehouse management system cost?', a: 'Custom software projects start from €6,000. The price depends on the number of warehouses, processes and integrations, and it is fixed in writing before development starts.' },
+        { q: 'How much does a warehouse management system cost?', a: 'Custom software projects start from €6,000. The price depends on the number of warehouses, processes and integrations, and it is fixed in writing before development starts. Send a short description through the enquiry form and we’ll give you a first estimate.' },
       ],
     },
   },
@@ -1694,6 +1700,7 @@ export const SOLUTIONS: Solution[] = [
     id: 'auto-epood',
     icon: 'stack',
     services: ['automatiseerimine', 'platvormid'],
+    related: ['laohaldus'],
     et: {
       slug: 'e-poe-automatiseerimine',
       name: 'E-poe automatiseerimine',
@@ -2083,4 +2090,4 @@ export const SOLUTIONS: Solution[] = [
 ];
 
 export const solHref = (s: Solution, lang: Lang) => (lang === 'en' ? `/en/solutions/${s.en.slug}` : `/lahendused/${s.et.slug}`);
-export const solutionsFor = (serviceId: string) => SOLUTIONS.filter((s) => s.services.includes(serviceId));
+export const solutionsFor = (serviceId: string) => SOLUTIONS.filter((s) => s.services.includes(serviceId) || s.listedUnder?.includes(serviceId));
