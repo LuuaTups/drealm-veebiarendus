@@ -1,6 +1,6 @@
 // "Küsi hinda" landing variants for ads: /kontakt?t=<topic>. Swaps the quote page hero per topic.
 import { servicesFor } from './services';
-import { TOPICS_ET, type QuoteTopic } from './quote-topics';
+import { TOPICS_ET, TOPICS_EN, type QuoteTopic } from './quote-topics';
 
 /** All topics for a language: the hand-written ones plus one per service id. */
 export function quoteTopics(lang: 'et' | 'en'): Record<string, QuoteTopic> {
@@ -13,6 +13,6 @@ export function quoteTopics(lang: 'et' | 'en'): Record<string, QuoteTopic> {
       facts: [s.priceFrom && (lang === 'et' ? `Alates ${s.priceFrom}` : `From ${s.priceFrom}`), s.timeline].filter(Boolean) as string[],
     };
   }
-  return lang === 'et' ? { ...fromServices, ...TOPICS_ET } : fromServices;
+  return lang === 'et' ? { ...fromServices, ...TOPICS_ET } : { ...fromServices, ...TOPICS_EN };
 }
 

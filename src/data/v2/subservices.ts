@@ -354,7 +354,7 @@ export const SUBSERVICES: SubService[] = [
     id: 'kodulehe-tegemine',
     parent: 'veebilehed',
     icon: 'web',
-    auditTopic: { et: 'koduleht', en: 'veebilehed' },
+    auditTopic: { et: 'audit', en: 'audit' },
     et: {
       slug: 'kodulehe-tegemine',
       name: 'Kodulehe tegemine',
@@ -394,7 +394,7 @@ export const SUBSERVICES: SubService[] = [
     id: 'e-pood',
     parent: 'veebilehed',
     icon: 'stack',
-    auditTopic: { et: 'e-pood', en: 'veebilehed' },
+    auditTopic: { et: 'audit', en: 'audit' },
     et: {
       slug: 'e-poe-tegemine',
       name: 'E-poe tegemine',

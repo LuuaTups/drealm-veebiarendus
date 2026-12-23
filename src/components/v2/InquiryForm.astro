@@ -89,7 +89,7 @@ const T = {
 }[lang];
 ---
 
-<div class="inq" data-inq data-fail={T.fail} data-need={T.need}>
+<div class="inq" data-inq data-lang={lang} data-fail={T.fail} data-need={T.need}>
   <form class="inq-form" method="post" action="/api/contact.php" novalidate>
     <input type="hidden" name="lang" value={lang} />
     <input type="hidden" name="page" value={page} />
@@ -208,7 +208,7 @@ const T = {
 </div>
 
 <script>
-  import { TOPIC_SVC } from '../../data/v2/quote-topics';
+  import { TOPIC_SVC, TOPIC_TAG } from '../../data/v2/quote-topics';
   document.querySelectorAll<HTMLElement>('[data-inq]').forEach((root) => {
     const form = root.querySelector('form')!;
     const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
@@ -254,15 +254,19 @@ const T = {
     back.addEventListener('click', () => show(cur - 1));
     progress.forEach((p, k) => p.addEventListener('click', () => (k < cur || valid(cur)) && k <= cur + 1 && show(k)));
 
+    // ?t=<topic> from ads / audit buttons: preselect the service, and for tagged topics (e.g. audit) label the request
+    const t = new URLSearchParams(location.search).get('t');
+    const tag = (t && TOPIC_TAG[root.dataset.lang === 'en' ? 'en' : 'et'][t]) || '';
+    if (t) form.querySelector<HTMLInputElement>('input[name="page"]')!.value += `?t=${t.slice(0, 40)}`;
+
     const sync = () => {
-      const picked = [...form.querySelectorAll<HTMLInputElement>('input[name="svc"]:checked')].map((c) => c.value);
+      const picked = [...(tag ? [tag] : []), ...[...form.querySelectorAll<HTMLInputElement>('input[name="svc"]:checked')].map((c) => c.value)];
       (form.querySelector('[data-service]') as HTMLInputElement).value = picked.join(', ');
       sumSvcs.innerHTML = picked.length ? picked.map((p) => `<li>${p}</li>`).join('') : empty;
       const val = (n: string) => (form.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)?.value ?? '—');
       root.querySelector('[data-sum-budget]')!.textContent = val('budget');
       root.querySelector('[data-sum-when]')!.textContent = val('timeline');
     };
-    const t = new URLSearchParams(location.search).get('t');
     const pre = t && (TOPIC_SVC[t] ?? t);
     const preBox = pre && form.querySelector<HTMLInputElement>(`input[data-id="${CSS.escape(pre)}"]`);
     if (preBox) preBox.checked = true;

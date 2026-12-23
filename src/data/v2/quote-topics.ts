@@ -8,9 +8,18 @@ export interface QuoteTopic {
   h1: string;
   lead: string;
   facts: string[];
+  /** label prepended to the form's service field, so the e-mail subject shows what kind of request it is */
+  tag?: string;
 }
 
 export const TOPICS_ET: Record<string, QuoteTopic> = {
+  audit: {
+    svc: 'veebilehed',
+    h1: 'Tasuta 15-minutiline audit.',
+    lead: 'Lühike vestlus, kus vaatame üle sinu praeguse kodulehe või e-poe ja ütleme, mida tasuks parandada. Lisa vormi oma lehe aadress. Kohustusi pole.',
+    facts: ['15 minutit', 'Tasuta', 'Ilma kohustuseta'],
+    tag: 'Tasuta 15-min audit',
+  },
   eritarkvara: {
     svc: 'eritarkvara',
     h1: 'Kirjelda oma projekti.',
@@ -73,7 +82,24 @@ export const TOPICS_ET: Record<string, QuoteTopic> = {
   },
 };
 
+// English hand-written topics (/en/contact?t=<topic>); other EN topics come from service ids.
+export const TOPICS_EN: Record<string, QuoteTopic> = {
+  audit: {
+    svc: 'veebilehed',
+    h1: 'Free 15-minute audit.',
+    lead: 'A short call where we look at your current website or online store and tell you what is worth improving. Add your site address to the form. No obligation.',
+    facts: ['15 minutes', 'Free', 'No obligation'],
+    tag: 'Free 15-minute audit',
+  },
+};
+
 /** topic → service id, for preselecting the form */
 export const TOPIC_SVC: Record<string, string> = Object.fromEntries(
-  Object.entries(TOPICS_ET).map(([k, v]) => [k, v.svc]),
+  [...Object.entries(TOPICS_ET), ...Object.entries(TOPICS_EN)].map(([k, v]) => [k, v.svc]),
 );
+
+/** topic → request label per language (only topics that have one) */
+export const TOPIC_TAG: Record<'et' | 'en', Record<string, string>> = {
+  et: Object.fromEntries(Object.entries(TOPICS_ET).flatMap(([k, v]) => (v.tag ? [[k, v.tag]] : []))),
+  en: Object.fromEntries(Object.entries(TOPICS_EN).flatMap(([k, v]) => (v.tag ? [[k, v.tag]] : []))),
+};
