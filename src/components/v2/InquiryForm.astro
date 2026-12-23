@@ -51,11 +51,16 @@ const T = {
     auditUrl: 'Kodulehe või e-poe aadress',
     auditUrlPh: 'nt ettevote.ee',
     auditSend: 'Küsi tasuta auditit',
-    exH: 'Näide: nii näeb audit välja',
-    exSub: 'Meie enda leht drealm.ee, mõõdetud 23.12.2026 (Lighthouse, mobiil)',
-    exScores: [['SEO', '100'], ['Parimad praktikad', '100'], ['Ligipääsetavus', '97'], ['Kiirus', '72']],
-    exRows: [['Suurima sisu kuvamine (LCP)', '1,5 s'], ['Paigutuse nihe (CLS)', '0']],
-    exNote: 'Ka meie leht pole igal alal 100: kiirust (72) aeglustab peamiselt avalehe 3D-animatsioon. Auditis ütleme sulle samamoodi, mis sinu lehel aeglustab ja mida tasuks parandada.',
+    exH: 'Näide: meie enda lehe audit ja parandus',
+    exSub: 'drealm.ee, mõõdetud 23.12.2026 (Lighthouse, mobiil, 3 mõõtmise mediaan)',
+    exBig: ['Kiirus (jõudlus), enne → pärast', '72', '98'],
+    exRows: [
+      ['Blokeeritud põhilõim (TBT)', '1\u00a0101 ms → 49 ms'],
+      ['Kiirusindeks (Speed Index)', '5,4 s → 4,0 s'],
+      ['Suurima sisu kuvamine (LCP)', '1,57 s → 1,52 s', 'praktiliselt sama'],
+      ['SEO / paigutuse nihe (CLS)', '100 / 0', 'mõlemal korral'],
+    ],
+    exNote: 'Kuidas: avalehe 3D-animatsioon laeb nüüd alles pärast lehe avanemist, selle ajani on näha sama taust. Mõõtmine hõlmab lehe esmast avanemist, 3D ilmub umbes 2,5 s hiljem. Sinu lehel ütleme auditis samamoodi, mis aeglustab ja mida tasuks parandada.',
   },
   en: {
     h: 'What do you need?',
@@ -95,11 +100,16 @@ const T = {
     auditUrl: 'Website or online store address',
     auditUrlPh: 'e.g. company.com',
     auditSend: 'Request free audit',
-    exH: 'Example: what an audit looks like',
-    exSub: 'Our own site drealm.ee, measured 23.12.2026 (Lighthouse, mobile)',
-    exScores: [['SEO', '100'], ['Best practices', '100'], ['Accessibility', '97'], ['Performance', '72']],
-    exRows: [['Largest Contentful Paint (LCP)', '1.5 s'], ['Cumulative Layout Shift (CLS)', '0']],
-    exNote: 'Our site isn’t 100 everywhere either: performance (72) is held back mainly by the 3D animation on the home page. In the audit we tell you the same way what slows your site down and what is worth fixing.',
+    exH: 'Example: audit and fix on our own site',
+    exSub: 'drealm.ee, measured 23.12.2026 (Lighthouse, mobile, median of 3 runs)',
+    exBig: ['Performance, before → after', '72', '98'],
+    exRows: [
+      ['Total Blocking Time (TBT)', '1,101 ms → 49 ms'],
+      ['Speed Index', '5.4 s → 4.0 s'],
+      ['Largest Contentful Paint (LCP)', '1.57 s → 1.52 s', 'practically unchanged'],
+      ['SEO / layout shift (CLS)', '100 / 0', 'both times'],
+    ],
+    exNote: 'How: the 3D animation on the home page now loads only after the page has opened; until then the same background is shown. The measurement covers the initial page load; the 3D appears about 2.5 s later. In the audit we tell you the same way what slows your site down and what is worth fixing.',
   },
 }[lang];
 ---
@@ -198,8 +208,8 @@ const T = {
     <section class="sum-ex" data-audit-only hidden>
       <h3>{T.exH}</h3>
       <p>{T.exSub}</p>
-      <ul class="ex-scores">{T.exScores.map(([k, v]) => <li><b>{v}</b><span>{k}</span></li>)}</ul>
-      <dl class="sum-meta">{T.exRows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p class="ex-big"><b>{T.exBig[1]} → {T.exBig[2]}</b><span>{T.exBig[0]}</span></p>
+      <dl class="sum-meta ex-rows">{T.exRows.map(([k, v, n]) => <div><dt>{k}</dt><dd>{v}{n && <small>{n}</small>}</dd></div>)}</dl>
       <p>{T.exNote}</p>
     </section>
   </aside>
