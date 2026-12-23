@@ -51,6 +51,11 @@ const T = {
     auditUrl: 'Kodulehe või e-poe aadress',
     auditUrlPh: 'nt ettevote.ee',
     auditSend: 'Küsi tasuta auditit',
+    exH: 'Näide: nii näeb audit välja',
+    exSub: 'Meie enda leht drealm.ee, mõõdetud 23.12.2026 (Lighthouse, mobiil)',
+    exScores: [['SEO', '100'], ['Parimad praktikad', '100'], ['Ligipääsetavus', '97'], ['Kiirus', '72']],
+    exRows: [['Suurima sisu kuvamine (LCP)', '1,5 s'], ['Paigutuse nihe (CLS)', '0']],
+    exNote: 'Ka meie leht pole igal alal 100: kiirust (72) aeglustab peamiselt avalehe 3D-animatsioon. Auditis ütleme sulle samamoodi, mis sinu lehel aeglustab ja mida tasuks parandada.',
   },
   en: {
     h: 'What do you need?',
@@ -90,6 +95,11 @@ const T = {
     auditUrl: 'Website or online store address',
     auditUrlPh: 'e.g. company.com',
     auditSend: 'Request free audit',
+    exH: 'Example: what an audit looks like',
+    exSub: 'Our own site drealm.ee, measured 23.12.2026 (Lighthouse, mobile)',
+    exScores: [['SEO', '100'], ['Best practices', '100'], ['Accessibility', '97'], ['Performance', '72']],
+    exRows: [['Largest Contentful Paint (LCP)', '1.5 s'], ['Cumulative Layout Shift (CLS)', '0']],
+    exNote: 'Our site isn’t 100 everywhere either: performance (72) is held back mainly by the 3D animation on the home page. In the audit we tell you the same way what slows your site down and what is worth fixing.',
   },
 }[lang];
 ---
@@ -185,6 +195,13 @@ const T = {
       <div><dt>{T.sumWhen}</dt><dd data-sum-when>—</dd></div>
     </dl>
     <p class="sum-reply" data-no-audit><Icon name="bell" size={16} />{T.reply}</p>
+    <section class="sum-ex" data-audit-only hidden>
+      <h3>{T.exH}</h3>
+      <p>{T.exSub}</p>
+      <ul class="ex-scores">{T.exScores.map(([k, v]) => <li><b>{v}</b><span>{k}</span></li>)}</ul>
+      <dl class="sum-meta">{T.exRows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p>{T.exNote}</p>
+    </section>
   </aside>
 
   <div class="inq-done" hidden>
@@ -226,6 +243,7 @@ const T = {
       root.dataset.mode = 'audit';
       input('type').value = 'audit';
       root.querySelectorAll<HTMLElement>('[data-no-audit]').forEach((el) => (el.hidden = true));
+      root.querySelectorAll<HTMLElement>('[data-audit-only]').forEach((el) => (el.hidden = false));
       const url = root.querySelector<HTMLElement>('[data-url]')!;
       url.classList.remove('igroup');
       url.querySelector('span')!.textContent = root.dataset.auditUrl!;
