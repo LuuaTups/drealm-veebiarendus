@@ -1,0 +1,99 @@
+---
+// Compact price + time estimate for service pages. Data and price logic: data/v2/quickcalc.ts (+ calc-rules.ts).
+// Without JS: the default estimate ("from X"), the quote button and the audit link; the choices are hidden.
+// The quote button carries ?t=<topic>&q=<summary>; InquiryForm puts q into an empty message field.
+import Icon from '../mock/Icon.astro';
+import type { Lang } from '../../data/v2/services';
+import { quickCalc, type QcFamily } from '../../data/v2/quickcalc';
+
+interface Props {
+  family: QcFamily;
+  lang: Lang;
+  sub?: string;
+  /** hide the own-site speed line (e.g. when the page already shows it) */
+  noProof?: boolean;
+}
+const { family, lang, sub, noProof } = Astro.props;
+const c = quickCalc(family, lang, sub);
+const t = c.t;
+---
+
+<div class="price-card dark-card qc" id="hinnang" data-qc data-k={c.base} data-r={JSON.stringify(c.results)} data-contact={c.contact} data-sum={t.sumPrefix}>
+  <p class="chip on-dark">{t.h}</p>
+  <p class="qc-lead">{t.lead}</p>
+  <noscript><style>.qc-form { display: none; }</style></noscript>
+  <form class="qc-form" onsubmit="return false">
+    {
+      c.steps.map((s) => (
+        <fieldset class="qc-step">
+          <legend>{s.h}</legend>
+          <div class="inq-chips sm">
+            {s.opts.map((o) => (
+              <label class="ichip">
+                <input type={s.multi ? 'checkbox' : 'radio'} name={`qc-${s.id}`} value={o.v} checked={o.checked} data-k={o.k} data-s={o.sum ?? o.label} />
+                <span>{o.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+  </form>
+  <div class="qc-res" aria-live="polite" aria-atomic="true">
+    <p class="qc-label">{t.price}</p>
+    <p class="price-big sm" data-p>{c.initial.price}</p>
+    <p class="qc-time"><span>{t.time}:</span> <b data-t>{c.initial.time}</b></p>
+    <p class="price-note qc-note"><span data-n>{c.initial.note}</span> <span data-rush style="visibility:hidden">{t.rush}</span></p>
+  </div>
+  <slot />
+  <a class="btn btn-light" data-cta href={`${c.contact}?t=${c.initial.topic}`}><span>{t.cta}</span><Icon name="arrow" size={18} /></a>
+  <a class="qc-audit" href={c.audit}>{t.audit}</a>
+  {c.proof && !noProof && <p class="qc-proof">{t.proof}</p>}
+</div>
+
+<script>
+  import { pickPkg } from '../../data/v2/calc-rules';
+  document.querySelectorAll<HTMLElement>('[data-qc]').forEach((root) => {
+    const R = JSON.parse(root.dataset.r!);
+    const form = root.querySelector('form')!;
+    const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
+    const update = () => {
+      const on = [...form.querySelectorAll<HTMLInputElement>('input:checked')];
+      const keys = on.map((i) => i.value);
+      let base = root.dataset.k!;
+      on.forEach((i) => i.dataset.k && (base = i.dataset.k));
+      let k = base;
+      if (base === 'web') {
+        const p = pickPkg(keys);
+        k = p === 'platform' ? 'platformX' : p === 'siteBig' && keys.includes('pages:l') ? 'siteOpen' : p;
+      } else if (keys.includes('scope:many')) k += 'Many';
+      const res = R[k] || R[base];
+      $('[data-p]').textContent = res.price;
+      $('[data-t]').textContent = res.time;
+      $('[data-n]').textContent = res.note;
+      $('[data-rush]').style.visibility = keys.includes('when:asap') ? 'visible' : 'hidden';
+      const q = `${root.dataset.sum}: ${on.filter((i) => base === 'web' || !i.value.startsWith('pages:')).map((i) => i.dataset.s).join('; ')} → ${res.price}, ${res.time}`.slice(0, 300);
+      $('[data-cta]').setAttribute('href', `${root.dataset.contact}?t=${res.topic}&q=${encodeURIComponent(q)}`);
+    };
+    form.addEventListener('change', update);
+    update();
+  });
+</script>
+
+<style>
+  .qc-lead { margin: 0.6rem 0 1.2rem; color: var(--on-dark-2); font-size: 0.95rem; }
+  .qc-step { margin: 0 0 1rem; padding: 0; border: 0; min-width: 0; }
+  .qc-step legend { padding: 0; margin-bottom: 0.5rem; font-weight: 500; color: #fff; }
+  .qc .ichip span { min-height: 44px; }
+  .qc-res { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 220, 205, 0.12); }
+  .qc-label { margin: 0; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-2); }
+  .qc-res .price-big { margin: 0.3rem 0 0.6rem; min-height: 1em; }
+  .qc-time { margin: 0 0 0.5rem; }
+  .qc-time span { color: var(--on-dark-2); }
+  .qc-note { min-height: 4.8em; }
+  .qc :global(.price-incl) { margin: 1.2rem 0; }
+  .qc .btn { margin-top: 1.2rem; }
+  .qc-audit { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 0.4rem; color: var(--on-dark); text-underline-offset: 3px; }
+  .qc-audit:focus-visible { outline: 2px solid #ff9a68; outline-offset: 2px; border-radius: 8px; }
+  .qc-proof { margin: 0.8rem 0 0; font-size: 0.85rem; color: var(--on-dark-2); text-align: center; }
+</style>

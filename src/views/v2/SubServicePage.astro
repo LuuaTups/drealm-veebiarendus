@@ -6,6 +6,8 @@ import { priceOffer, GROUP_LABEL, byId, serviceHref, type Lang } from '../../dat
 import { subHref, subsOf, type SubService } from '../../data/v2/subservices';
 import { solHref, solutionsFor } from '../../data/v2/solutions';
 import { SITE_URL, UI, r } from '../../data/v2/ui';
+import QuickCalc from '../../components/v2/QuickCalc.astro';
+import { qcFamily } from '../../data/v2/quickcalc';
 
 interface Props {
   sub: SubService;
@@ -21,6 +23,7 @@ const url = new URL(subHref(sub, lang), SITE_URL).href;
 const quoteHref = `${r('contact', lang)}?t=${parent.id}`;
 const auditHref = sub.auditTopic ? `${r('contact', lang)}?t=${sub.auditTopic[lang]}` : null;
 const sols = solutionsFor(parent.id).slice(0, 9);
+const qc = qcFamily(parent.id);
 const L = {
   et: { incl: 'Mis sisaldub', more: 'Veel teenuses', all: 'Vaata kogu teenust', sol: 'Lahendused', solH: 'Konkreetsed lahendused valdkondade kaupa.' },
   en: { incl: 'What’s included', more: 'More in', all: 'See the full service', sol: 'Solutions', solH: 'Specific solutions by industry and use case.' },
@@ -111,8 +114,9 @@ const jsonLd = [
   </section>
 
   <section class="sv-sec">
-    <div class="wrap">
-      <div class="faq faq-wide">
+    <div class:list={['wrap', { 'pf-grid': qc }]}>
+      {qc && <QuickCalc family={qc} lang={lang} sub={sub.id} />}
+      <div class:list={['faq', { 'faq-wide': !qc }]}>
         <p class="chip">{t.faq}</p>
         {
           c.faqs.map((f, i) => (

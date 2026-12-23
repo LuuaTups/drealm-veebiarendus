@@ -275,6 +275,11 @@ const T = {
       root.querySelector('[data-sum-budget]')!.textContent = val('budget');
       root.querySelector('[data-sum-when]')!.textContent = val('timeline');
     };
+    // ?q=<summary> from the service-page QuickCalc: prefill the message, but never over what the visitor typed
+    // (or what the browser restored). Plain value, capped at 300 chars.
+    const q = !audit && new URLSearchParams(location.search).get('q');
+    const msg = form.querySelector<HTMLTextAreaElement>('[name="message"]')!;
+    if (q && !msg.value.trim()) msg.value = q.slice(0, 300) + '\n\n';
     const pre = !audit && t && (TOPIC_SVC[t] ?? t);
     const preBox = pre && form.querySelector<HTMLInputElement>(`input[data-id="${CSS.escape(pre)}"]`);
     if (preBox) preBox.checked = true;

@@ -6,6 +6,7 @@ import Icon from '../../components/mock/Icon.astro';
 import { priceOffer } from '../../data/v2/services';
 import { SITE_URL, UI, r } from '../../data/v2/ui';
 import { auditHref } from '../../data/v2/packages';
+import QuickCalc from '../../components/v2/QuickCalc.astro';
 import { WEBDEV_HREF, webdevCards, webdevFaq, webdevMeta, webdevServices } from '../../data/v2/webdev';
 
 const lang = 'et' as const;
@@ -122,7 +123,7 @@ const jsonLd = [
           ))
         }
       </ul>
-      <p class="pk-more">Kodulehe esialgse hinna saad ise välja arvutada: <a href={r('calc', lang)}>kodulehe hinna kalkulaator</a>.</p>
+      <p class="pk-more">Kiire hinnang oma projektile: <a href="#hinnang">30-sekundiline kalkulaator</a> allpool või põhjalikum <a href={r('calc', lang)}>kodulehe hinna kalkulaator</a>.</p>
     </div>
   </section>
 
@@ -233,8 +234,9 @@ const jsonLd = [
   </section>
 
   <section class="sv-sec" id="kkk">
-    <div class="wrap">
-      <div class="faq faq-wide">
+    <div class="wrap pf-grid">
+      <QuickCalc family="webdev" lang={lang} noProof />
+      <div class="faq">
         <p class="chip">{t.faq}</p>
         {
           faqs.map((f, i) => (

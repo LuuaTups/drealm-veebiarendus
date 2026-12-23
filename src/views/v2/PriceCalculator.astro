@@ -6,6 +6,7 @@ import V2 from '../../layouts/V2.astro';
 import Icon from '../../components/mock/Icon.astro';
 import type { Lang } from '../../data/v2/services';
 import { ROUTES, SITE_URL, UI, r } from '../../data/v2/ui';
+import { CALC_Q } from '../../data/v2/calc-questions';
 
 interface Props {
   lang: Lang;
@@ -21,38 +22,7 @@ const C = {
     chip: 'Kodulehe hinna kalkulaator',
     h1: 'Kui palju sinu koduleht maksaks?',
     lead: 'Vasta viiele küsimusele. Näed kohe, millist lahendust vajad, millest hind algab ja mis sinu puhul hinda mõjutab. Täpse fikseeritud hinna saad meilt ühe tööpäeva jooksul.',
-    q: [
-      { id: 'type', h: 'Mida vajad?', multi: false, opts: [
-        ['site', 'Ettevõtte koduleht', 'Teenused, tööd, kontakt'],
-        ['landing', 'Maandumisleht', 'Üks leht ühe pakkumise jaoks'],
-        ['shop', 'E-pood', 'Tooted, ostukorv, maksed'],
-        ['platform', 'Veebiplatvorm', 'Portaal, rendi- või tellimiskeskkond'],
-      ] },
-      { id: 'pages', h: 'Mitu lehte?', multi: false, opts: [
-        ['s', 'Kuni 6', 'Avaleht, teenused, meist, kontakt'],
-        ['m', '7–15', 'Iga teenus eraldi lehel'],
-        ['l', 'Üle 15', 'Palju teenuseid, piirkondi või projekte'],
-      ] },
-      { id: 'langs', h: 'Mitu keelt?', multi: false, opts: [
-        ['1', 'Üks', 'Näiteks ainult eesti'],
-        ['2', 'Kaks', 'Näiteks eesti ja inglise'],
-        ['3', 'Kolm või rohkem', 'Lisaks vene, soome vms'],
-      ] },
-      { id: 'content', h: 'Kas tekstid ja pildid on olemas?', multi: false, opts: [
-        ['ready', 'Jah, olemas', 'Anname valmis materjali'],
-        ['text', 'Tekstidega on vaja abi', 'Pildid on, tekste pole'],
-        ['all', 'Kõigega on vaja abi', 'Tekstid ja visuaalid'],
-      ] },
-      { id: 'extras', h: 'Mida veel vajad?', multi: true, opts: [
-        ['booking-embed', 'Broneerimine olemasolevast süsteemist', 'Nt Fresha, Booksy, majutuse broneerimismootor'],
-        ['booking-own', 'Oma broneerimine koos maksetega', 'Kalender, hinnad ja makse sinu lehel'],
-        ['accounts', 'Kliendikonto või portaal', 'Sisselogimine, tellimused, dokumendid'],
-        ['calc', 'Hinnakalkulaator või konfiguraator', 'Klient arvutab hinna ise'],
-        ['integration', 'Liidestus CRM-i või raamatupidamisega', 'Andmed liiguvad ise'],
-        ['automation', 'Päringute automatiseerimine', 'Päringud CRM-i, vastuste mustandid'],
-        ['blog', 'Blogi või uudised', 'Sisu, mida lisad ise'],
-      ] },
-    ],
+    q: CALC_Q.et,
     pkg: {
       site: ['Ettevõtte koduleht', 'alates 900 €', 'Kuni 6 lehega ettevõtte koduleht algab 900 eurost. Valmis tavaliselt 2–4 nädalaga.', 'koduleht'],
       siteBig: ['Ettevõtte koduleht', 'alates 900 €', 'Baashind 900 € katab kuni 6 lehte. Sinu valikud lisavad tööd, nii et hind on sellest kõrgem. Eestis jääb väikese ja keskmise ettevõtte kodulehe hind sageli vahemikku 900–4000 €.', 'koduleht'],
@@ -108,38 +78,7 @@ const C = {
     chip: 'Website cost calculator',
     h1: 'How much would your website cost?',
     lead: 'Answer five questions. You’ll see right away what kind of solution you need, where the price starts and what affects it in your case. We send an exact fixed price within one working day.',
-    q: [
-      { id: 'type', h: 'What do you need?', multi: false, opts: [
-        ['site', 'Business website', 'Services, work, contact'],
-        ['landing', 'Landing page', 'One page for one offer'],
-        ['shop', 'Online store', 'Products, cart, payments'],
-        ['platform', 'Web platform', 'Portal, rental or ordering system'],
-      ] },
-      { id: 'pages', h: 'How many pages?', multi: false, opts: [
-        ['s', 'Up to 6', 'Home, services, about, contact'],
-        ['m', '7–15', 'Each service on its own page'],
-        ['l', 'Over 15', 'Many services, areas or projects'],
-      ] },
-      { id: 'langs', h: 'How many languages?', multi: false, opts: [
-        ['1', 'One', 'For example English only'],
-        ['2', 'Two', 'For example English and Estonian'],
-        ['3', 'Three or more', 'More languages on top'],
-      ] },
-      { id: 'content', h: 'Do you have texts and images?', multi: false, opts: [
-        ['ready', 'Yes, ready', 'We provide the material'],
-        ['text', 'Need help with texts', 'We have images, no texts'],
-        ['all', 'Need help with everything', 'Texts and visuals'],
-      ] },
-      { id: 'extras', h: 'What else do you need?', multi: true, opts: [
-        ['booking-embed', 'Booking from an existing system', 'E.g. Fresha, Booksy, a hotel booking engine'],
-        ['booking-own', 'Own booking with payments', 'Calendar, rates and payment on your site'],
-        ['accounts', 'Client accounts or a portal', 'Log-in, orders, documents'],
-        ['calc', 'Price calculator or configurator', 'Clients work out the price themselves'],
-        ['integration', 'Integration with CRM or accounting', 'Data moves by itself'],
-        ['automation', 'Enquiry automation', 'Enquiries into the CRM, draft replies'],
-        ['blog', 'Blog or news', 'Content you add yourself'],
-      ] },
-    ],
+    q: CALC_Q.en,
     pkg: {
       site: ['Business website', 'from €900', 'A business website of up to 6 pages starts from €900. Usually ready in 2–4 weeks.', 'koduleht'],
       siteBig: ['Business website', 'from €900', 'The €900 base covers up to 6 pages. Your choices add work, so the price will be higher. Small and medium business websites in Estonia often cost €900–4,000.', 'koduleht'],
@@ -287,6 +226,7 @@ const data = { pkg: C.pkg, factors: C.factors, autoLine: C.autoLine, noFactors: 
 
   <script type="application/json" id="calc-data" set:html={JSON.stringify(data)} />
   <script>
+    import { FACTOR_KEYS, pickPkg } from '../../data/v2/calc-rules';
     const root = document.querySelector<HTMLElement>('[data-calc]');
     const raw = document.getElementById('calc-data');
     if (root && raw) {
@@ -296,16 +236,10 @@ const data = { pkg: C.pkg, factors: C.factors, autoLine: C.autoLine, noFactors: 
       const val = (n: string) => (form.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)?.value || '');
       const extras = () => [...form.querySelectorAll<HTMLInputElement>('input[name="extras"]:checked')].map((i) => i.value);
       const update = () => {
-        const type = val('type');
         const ex = extras();
-        const platform = type === 'platform' || ex.includes('booking-own') || ex.includes('accounts');
-        const keys: string[] = [];
-        if (val('pages') !== 's') keys.push(`pages:${val('pages')}`);
-        if (val('langs') !== '1') keys.push(`langs:${val('langs')}`);
-        if (val('content') !== 'ready') keys.push(`content:${val('content')}`);
-        ex.forEach((e) => keys.push(`extras:${e}`));
-        const factors = keys.map((k) => D.factors[k]).filter(Boolean);
-        const pkg = platform ? D.pkg.platform : type === 'shop' ? D.pkg.shop : factors.length ? D.pkg.siteBig : D.pkg.site;
+        const keys = [`type:${val('type')}`, `pages:${val('pages')}`, `langs:${val('langs')}`, `content:${val('content')}`, ...ex.map((e) => `extras:${e}`)];
+        const factors = keys.filter((k) => FACTOR_KEYS.includes(k)).map((k) => D.factors[k]);
+        const pkg = D.pkg[pickPkg(keys)];
         $('[data-pkg]').textContent = pkg[0];
         $('[data-price]').textContent = pkg[1];
         $('[data-note]').textContent = pkg[2];
