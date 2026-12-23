@@ -2,6 +2,8 @@
 import V2 from '../../layouts/V2.astro';
 import Icon from '../../components/mock/Icon.astro';
 import ProjectCard from '../../components/v2/ProjectCard.astro';
+import Packages from '../../components/v2/Packages.astro';
+import { packageFaq } from '../../data/v2/packages';
 import { servicesFor, serviceHref, type Lang } from '../../data/v2/services';
 import { PROJECTS } from '../../data/v2/projects';
 import { SOLUTIONS, solHref } from '../../data/v2/solutions';
@@ -109,9 +111,17 @@ const c = {
     endP: 'A few lines is enough. We reply within one working day.',
   },
 }[lang];
+// The only FAQPage on the homepage (layout adds just Organization + WebSite).
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: packageFaq(lang).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
 ---
 
-<V2 lang={lang} title={c.title} description={c.description} alternates={{ et: ROUTES.home.et, en: ROUTES.home.en }}>
+<V2 lang={lang} title={c.title} description={c.description} alternates={{ et: ROUTES.home.et, en: ROUTES.home.en }} jsonLd={jsonLd}>
   <section class="stage">
     <div class="stage-card">
       <canvas class="stage-gl" data-gl aria-hidden="true"></canvas>
@@ -199,6 +209,8 @@ const c = {
       </ul>
     </div>
   </section>
+
+  <Packages lang={lang} />
 
   <section class="x-sec x-end">
     <div class="wrap">

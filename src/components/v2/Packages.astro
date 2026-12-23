@@ -1,0 +1,82 @@
+---
+// Three service packages + proof + audit CTA + short FAQ. Data from services.ts via packages.ts.
+// The FAQPage JSON-LD for these questions is added by the page that renders this (see Home.astro).
+import Icon from '../mock/Icon.astro';
+import type { Lang } from '../../data/v2/services';
+import { UI } from '../../data/v2/ui';
+import { auditHref, customSoftware, packageFaq, packagesFor } from '../../data/v2/packages';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const packs = packagesFor(lang);
+const cs = customSoftware(lang);
+const faq = packageFaq(lang);
+const c = {
+  et: {
+    chip: 'Paketid ja hinnad',
+    h: 'Kolm levinumat algust.',
+    more: 'Suurem süsteem?',
+    proof: 'Meie enda lehe tulemus: Lighthouse’i mobiilne kiirus 72 → 98 (3 mõõtmise mediaan, 23.12.2026).',
+    proofNote: 'drealm.ee enda leht, mitte kliendijuhtum.',
+  },
+  en: {
+    chip: 'Packages and prices',
+    h: 'Three common starting points.',
+    more: 'Bigger system?',
+    proof: 'Our own site’s result: Lighthouse mobile speed 72 → 98 (median of 3 runs, 23 Dec 2026).',
+    proofNote: 'drealm.ee’s own site, not a client case.',
+  },
+}[lang];
+---
+
+<section class="x-sec x-tight" id={lang === 'en' ? 'packages' : 'paketid'} aria-labelledby="pk-h">
+  <div class="wrap">
+    <p class="chip">{c.chip}</p>
+    <h2 id="pk-h" class="x-h">{c.h}</h2>
+    <ul class="pk-grid">
+      {
+        packs.map((p) => (
+          <li class="pk-card">
+            <h3>{p.name}</h3>
+            <p class="pk-price">{p.price}</p>
+            <p class="pk-note">{p.note}</p>
+            <ul class="pk-incl">
+              {p.includes.map((d) => (
+                <li>
+                  <Icon name="check" size={16} />
+                  <span><b>{d.t}</b> {d.d}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="pk-time"><span>{t.timeline}</span> {p.timeline}</p>
+            <a class="link-arrow" href={p.href}>{t.seeMore} <Icon name="arrow" size={15} /></a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="pk-more">{c.more} <a href={cs.href}>{cs.name} {cs.price}</a></p>
+
+    <div class="pk-band dark-card">
+      <p class="pk-proof">{c.proof} <small>{c.proofNote}</small></p>
+      <a class="btn btn-light" href={auditHref(lang)}><span>{t.freeAudit}</span><Icon name="arrow" size={18} /></a>
+    </div>
+
+    <div class="faq faq-wide pk-faq">
+      <p class="chip">{t.faq}</p>
+      {
+        faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>
+              {f.q}
+              <span class="faq-ic"><Icon name="plus" size={16} /></span>
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

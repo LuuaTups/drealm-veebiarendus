@@ -4904,3 +4904,25 @@ dd {
 .ex-rows div { font-size: 0.86rem; }
 .ex-rows dd { white-space: nowrap; }
 .ex-rows dd small { display: block; font-size: 0.78rem; color: var(--on-dark-2); }
+
+/* Homepage: service packages (Packages.astro) */
+.pk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pk-card { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 30px); border-radius: var(--r-l); background: var(--card); border: 1px solid var(--line); }
+.pk-card h3 { margin: 0; font-size: 1.35rem; letter-spacing: -0.03em; }
+.pk-price { margin: 0.7rem 0 0.4rem; font-size: clamp(2rem, 3.2vw, 2.6rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.05; }
+.pk-note { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+.pk-incl { list-style: none; margin: 1.2rem 0; padding: 1.1rem 0 0; border-top: 1px solid var(--line); display: grid; gap: 0.7rem; font-size: 0.93rem; color: var(--ink-2); }
+.pk-incl li { display: flex; gap: 0.55rem; align-items: baseline; }
+.pk-incl .icon { color: var(--r-500); transform: translateY(2px); }
+.pk-incl b { color: var(--ink); font-weight: 500; }
+.pk-time { margin: auto 0 1rem; font-weight: 500; }
+.pk-time span { display: block; font-size: 0.8rem; font-weight: 400; color: var(--ink-2); }
+.pk-card .link-arrow { align-self: flex-start; }
+.pk-more { margin: 1.2rem 0 0; }
+.pk-more a { font-weight: 500; }
+.pk-band { margin: clamp(1.6rem, 3vw, 2.4rem) 0; padding: clamp(22px, 3vw, 32px); display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; flex-wrap: wrap; }
+.pk-proof { margin: 0; max-width: 40rem; }
+.pk-proof small { display: block; margin-top: 0.3rem; font-size: 0.85rem; color: var(--on-dark-2); }
+.pk-faq { margin-top: 0; }
+@media (max-width: 960px) { .pk-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .pk-band .btn { width: 100%; } }
