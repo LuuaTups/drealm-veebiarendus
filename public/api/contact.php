@@ -51,14 +51,14 @@ $lead = [
     'source' => field('source', 200),
 ];
 
-// Free website review request: only URL + email are asked
+// Free audit / website review request (AuditForm, /kontakt?t=audit): only URL + email are asked, both required
 if (field('type', 20) === 'audit') {
     $url = $lead['url'];
-    if ($url === '') reply(false);
+    if ($url === '' || !filter_var($lead['email'], FILTER_VALIDATE_EMAIL)) reply(false);
     if (!preg_match('~^https?://~i', $url)) $url = 'https://' . $url;
-    $lead['service'] = 'Tasuta kodulehe ülevaade';
-    $lead['name'] = $lead['name'] ?: 'Ülevaate soov';
-    $lead['message'] = "Palun tee tasuta ülevaade: $url";
+    $lead['service'] = $lead['service'] ?: 'Tasuta kodulehe ülevaade';
+    $lead['name'] = $lead['name'] ?: strstr($lead['email'], '@', true);
+    $lead['message'] = "Palun tee tasuta audit: $url" . ($lead['message'] !== '' ? "\n\n" . $lead['message'] : '');
 }
 
 // No required fields: accept anything that carries at least one real detail (an empty form is just noise)
@@ -93,7 +93,7 @@ foreach ($labels as $k => $label) {
     $rows .= '<tr><td style="padding:8px 16px 8px 0;color:#8a7468;font-size:13px;white-space:nowrap;vertical-align:top">' . $label . '</td>'
         . '<td style="padding:8px 0;color:#1b0200;font-size:15px">' . $v . '</td></tr>';
 }
-$title = $isAudit ? 'Tasuta kodulehe ülevaate soov' : 'Uus hinnapäring';
+$title = $isAudit ? 'Tasuta auditi soov' : 'Uus päring';
 $html = '<div style="background:#ebe5db;padding:24px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif">'
     . '<div style="max-width:620px;margin:0 auto;background:#fbf8f4;border-radius:16px;overflow:hidden">'
     . '<div style="background:#1b0200;color:#fff4ee;padding:22px 28px"><div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#ff9a68">drealm.ee</div>'
@@ -101,10 +101,10 @@ $html = '<div style="background:#ebe5db;padding:24px;font-family:-apple-system,S
     . '<div style="padding:24px 28px">'
     . '<p style="margin:0 0 18px;padding:14px 16px;background:#f3ece2;border-left:3px solid #a21e02;border-radius:8px;white-space:pre-wrap;font-size:15px;line-height:1.55;color:#1b0200">' . $esc($lead['message']) . '</p>'
     . "<table style=\"border-collapse:collapse\">$rows</table>"
-    . (!$hasEmail ? '' : '<p style="margin:22px 0 0"><a href="mailto:' . $esc($lead['email']) . '?subject=' . rawurlencode('Re: ' . ($isAudit ? 'kodulehe ülevaade' : 'sinu päring drealmile')) . '" style="display:inline-block;background:#1b0200;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-size:14px">Vasta ' . $esc($lead['name'] ?: 'kliendile') . '</a></p>')
+    . (!$hasEmail ? '' : '<p style="margin:22px 0 0"><a href="mailto:' . $esc($lead['email']) . '?subject=' . rawurlencode('Re: ' . ($isAudit ? 'tasuta audit' : 'sinu päring drealmile')) . '" style="display:inline-block;background:#1b0200;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-size:14px">Vasta ' . $esc($lead['name'] ?: 'kliendile') . '</a></p>')
     . '</div></div></div>';
 
-$subject = ($isAudit ? 'Ülevaate soov: ' . $lead['url'] : 'Hinnapäring: ' . ($lead['service'] ?: 'üldine') . ' – ' . ($lead['name'] ?: ($lead['email'] ?: ($lead['phone'] ?: 'nimeta'))));
+$subject = ($isAudit ? 'Tasuta audit: ' . $lead['url'] . ' – ' . $lead['email'] : 'Hinnapäring: ' . ($lead['service'] ?: 'üldine') . ' – ' . ($lead['name'] ?: ($lead['email'] ?: ($lead['phone'] ?: 'nimeta'))));
 $headers = [
     'MIME-Version' => '1.0',
     'Content-Type' => 'text/html; charset=UTF-8',

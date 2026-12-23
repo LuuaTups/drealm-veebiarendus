@@ -4616,6 +4616,24 @@ dd {
 [data-inq] {
   scroll-margin-top: 100px;
 }
+[data-inq] [hidden] {
+  display: none !important;
+}
+.inq-more > summary {
+  width: fit-content;
+  height: 44px;
+  padding: 0;
+  list-style: none;
+}
+.inq-more > summary::-webkit-details-marker {
+  display: none;
+}
+.inq-more[open] > summary .icon {
+  transform: rotate(45deg);
+}
+.inq-more[open] {
+  margin-bottom: 1rem;
+}
 [data-inq] .invalid {
   border-color: #e0795a !important;
   box-shadow: 0 0 0 3px rgba(224, 121, 90, 0.25);
