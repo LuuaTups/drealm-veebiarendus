@@ -1,7 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { readdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 // Real lastmod only where we know it (blog posts: pubDate). A build-time date on every URL is noise Google ignores.
 const postDates = {};
@@ -24,5 +25,15 @@ export default defineConfig({
       filter: (page) => !page.includes('/404') && !noindexPaths.has(new URL(page).pathname),
       serialize: (item) => (postDates[item.url] ? { ...item, lastmod: postDates[item.url] } : item),
     }),
+    // /sitemap.xml = copy of the index @astrojs/sitemap just wrote (must stay after sitemap() so it runs second)
+    {
+      name: 'sitemap-xml-alias',
+      hooks: {
+        'astro:build:done': ({ dir, logger }) => {
+          copyFileSync(fileURLToPath(new URL('sitemap-index.xml', dir)), fileURLToPath(new URL('sitemap.xml', dir)));
+          logger.info('`sitemap.xml` copied from `sitemap-index.xml`');
+        },
+      },
+    },
   ],
 });

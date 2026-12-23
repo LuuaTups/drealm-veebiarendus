@@ -517,8 +517,8 @@ export const SUBSERVICES: SubService[] = [
     et: {
       slug: 'kinnisvaraarenduse-koduleht',
       name: 'Kinnisvaraarenduse koduleht',
-      metaTitle: 'Kinnisvaraarenduse koduleht ja korterivalik | drealm',
-      metaDescription: 'Uusarenduse koduleht interaktiivse korterivaliku, plaanide, staatuste ja päringutega. Müüb ruutmeetreid ka siis, kui müügimeeskond magab.',
+      metaTitle: 'Kinnisvaraarenduse koduleht korterivalikuga | drealm',
+      metaDescription: 'Kinnisvaraarenduse koduleht interaktiivse korterivalikuga: plaanid, hinnad ja staatused ühest kohast, päringud koos korteri infoga. Alates 4 000 €.',
       h1: 'Arenduse koduleht, mis müüb ka öösel.',
       lead: 'Interaktiivne korterivalik, plaanid, hinnad ja staatused ühes kohas, nii et ostja leiab sobiva korteri ise.',
       body: [
@@ -675,8 +675,8 @@ export const SUBSERVICES: SubService[] = [
     et: {
       slug: 'kohalik-seo',
       name: 'Kohalik SEO ja Google’i kaardid',
-      metaTitle: 'Kohalik SEO ja Google’i ettevõtteprofiil | drealm',
-      metaDescription: 'Kohalik SEO: Google’i ettevõtteprofiil, kaardiotsing, arvustused ja piirkonna lehed, et lähedal olevad kliendid leiaksid sind esimesena.',
+      metaTitle: 'Kohalik SEO: Google’i kaardid ja ettevõtteprofiil | drealm',
+      metaDescription: 'Kohalik SEO, et „teenus + linn“ otsingus leitaks sind: ettevõtteprofiil korda, arvustuste kogumine, piirkonna lehed ja igakuine raport kõnedest.',
       h1: 'Lähedal olevad kliendid leiavad sind esimesena.',
       lead: 'Google’i ettevõtteprofiil, kaardiotsing ja arvustused korda, et „sinu teenus + linn“ otsingus oleksid sina.',
       body: [

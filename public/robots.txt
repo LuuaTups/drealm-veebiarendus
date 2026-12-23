@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://drealm.ee/sitemap-index.xml
+Sitemap: https://drealm.ee/sitemap.xml

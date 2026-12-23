@@ -11,6 +11,8 @@ const blog = defineCollection({
     /** 2–3 sentence direct answer shown at the top (and quotable by AI search) */
     summary: z.string().optional(),
     description: z.string(),
+    /** meta description when it should differ from description (which is also the visible lead under H1) */
+    seoDescription: z.string().optional(),
     pubDate: z.coerce.date(),
     translationKey: z.string(),
     service: z.string(),

@@ -1,7 +1,8 @@
 ---
 title: "Facebooki ja Instagrami reklaamid väikeettevõttele: kust alustada"
-seoTitle: "Facebooki ja Instagrami reklaam: hind ja kust alustada (2026)"
+seoTitle: "Meta reklaam: Facebooki reklaami hind ja kust alustada"
 description: "Kuidas alustada Meta reklaamidega nii, et need tooksid päringuid, mitte laike: eesmärk, eelarve, reklaamid, mõõtmine ja ausad numbrid."
+seoDescription: "Meta reklaam väikeettevõttele: millest koosneb Facebooki ja Instagrami reklaami hind, kui suurt eelarvet vajad ja kuidas saada päringuid, mitte laike."
 summary: "Meta reklaamidega tasub alustada sellest, et arvutad välja, kui palju võib üks päring või ost maksta, valid ühe selge eesmärgi ja seadistad enne esimest reklaami mõõtmise. Proovi mitut reklaamivarianti sama sõnumiga ja hinda tulemust kord kuus päringute järgi, mitte laikide järgi."
 pubDate: 2026-10-06
 translationKey: "meta-ads"

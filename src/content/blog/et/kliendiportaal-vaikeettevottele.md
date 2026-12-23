@@ -1,7 +1,8 @@
 ---
 title: "Kliendiportaal väikeettevõttele: mida see teeb ja kust alustada"
-seoTitle: "Kliendiportaal väikeettevõttele: mida see teeb"
+seoTitle: "Kliendiportaal väikeettevõttele: mis see on ja kust alustada"
 description: "Mis on kliendiportaal, millal see väikeettevõttele kasu toob, mida esimene versioon peab sisaldama, millest sõltub hind ja kuidas alustada väikselt."
+seoDescription: "Kliendiportaal laseb kliendil ise näha dokumente, arveid ja projekti seisu, ilma et peaks küsima. Millal see tasub, millest sõltub hind, kust alustada."
 summary: "Kliendiportaal on veebikeskkond, kuhu klient logib sisse ja näeb oma dokumente, tellimusi, arveid või projekti seisu ilma, et peaks küsima. Väikeettevõttele toob see kasu, kui kliendid küsivad pidevalt sama infot ja failid liiguvad e-kirjadega. Alusta ühest kõige sagedasemast küsimusest, ehita selle ümber lihtne esimene versioon ja laienda hiljem."
 pubDate: 2026-10-08
 translationKey: "client-portal"

@@ -1759,8 +1759,8 @@ export const SOLUTIONS: Solution[] = [
     et: {
       slug: 'aruandluse-automatiseerimine',
       name: 'Aruandluse automatiseerimine',
-      metaTitle: 'Aruandluse ja juhtimisülevaadete automatiseerimine | drealm',
-      metaDescription: 'Automaatsed aruanded ja juhtimisülevaated: müük, turundus ja finants ühes vaates, uuenevad ise. AI kokkuvõte olulisematest muutustest iga nädal.',
+      metaTitle: 'Aruandluse automatiseerimine: aruanne valmib ise | drealm',
+      metaDescription: 'Aruandluse automatiseerimine: raamatupidamine, CRM, e-pood ja reklaam ühes ülevaates, mis uueneb ise, ning iga nädal AI kokkuvõte. Alates 800 €.',
       h1: 'Esmaspäeva hommikul on aruanne juba valmis.',
       lead: 'Müük, turundus ja finants ühes ülevaates, mis uueneb ise, koos AI kokkuvõttega olulisematest muutustest.',
       intro: [

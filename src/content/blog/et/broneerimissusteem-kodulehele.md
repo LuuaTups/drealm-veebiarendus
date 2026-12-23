@@ -1,7 +1,8 @@
 ---
 title: "Broneerimissüsteem kodulehele: millest hind sõltub ja millal see tasub ära"
-seoTitle: "Broneerimissüsteem kodulehele: hind ja tasuvus"
+seoTitle: "Broneerimissüsteem kodulehele: hind, valmis või tellitud?"
 description: "Millest sõltub broneerimissüsteemi hind, millal piisab valmis tööriistast, millal tasub teha oma lahendus ja kuidas hinnata, kas see end ära tasub."
+seoDescription: "Broneerimissüsteem kodulehele: millal piisab valmis tööriistast, millal tasub oma lahendus, millest sõltub hind ja kuidas arvutada, kas see end ära tasub."
 summary: "Broneerimissüsteemi hind sõltub eelkõige broneerimisreeglite keerukusest, ettemaksust, töötajate ja ressursside arvust ning liidestest kalendri, kassa või raamatupidamisega. Lihtsa ajaplaneerimise jaoks piisab sageli valmis tööriistast. Oma lahendus tasub ära siis, kui reeglid on erilised, broneeringuid on palju ja käsitöö võtab igapäevaselt aega."
 pubDate: 2026-10-08
 translationKey: "booking-system"
