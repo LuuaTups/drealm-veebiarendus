@@ -19,6 +19,8 @@ export interface SubService {
   id: string;
   parent: string;
   icon: IconName;
+  /** Show a light "free 15-minute audit" button; value is the /kontakt ?t= topic per language (see quote-topics.ts / quote.ts). */
+  auditTopic?: { et: string; en: string };
   et: SubContent;
   en: SubContent;
 }
@@ -352,11 +354,12 @@ export const SUBSERVICES: SubService[] = [
     id: 'kodulehe-tegemine',
     parent: 'veebilehed',
     icon: 'web',
+    auditTopic: { et: 'koduleht', en: 'veebilehed' },
     et: {
       slug: 'kodulehe-tegemine',
       name: 'Kodulehe tegemine',
-      metaTitle: 'Kodulehe tegemine ettevõttele | drealm',
-      metaDescription: 'Kodulehe tegemine väike- ja keskmisele ettevõttele: oma disain, kiire telefonis, SEO sisse ehitatud, sisu muudad ise. Fikseeritud hind alates 900 €.',
+      metaTitle: 'Kodulehe tegemine ettevõttele alates 900 € | drealm',
+      metaDescription: 'Kodulehe tegemine väike- ja keskmisele ettevõttele: oma disain, kiire mobiilis, SEO sees, sisu muudad ise. Kuni 6 lehte alates 900 €, valmis 2–4 nädalaga.',
       h1: 'Kodulehe tegemine, mis toob päringuid.',
       lead: 'Ettevõtte koduleht, mis selgitab 5 sekundiga, mida pakud, laeb telefonis hetkega ja viib külastaja päringuni.',
       body: [
@@ -372,8 +375,8 @@ export const SUBSERVICES: SubService[] = [
     en: {
       slug: 'business-websites',
       name: 'Business websites',
-      metaTitle: 'Business Website Design | drealm',
-      metaDescription: 'Websites for small and medium businesses: custom design, fast on mobile, SEO built in, you edit the content. Fixed price from €900.',
+      metaTitle: 'Business Website Design in Estonia from €900 | drealm',
+      metaDescription: 'Business websites for small and medium companies: custom design, fast on mobile, SEO built in, easy to edit. Up to 6 pages from €900, ready in 2–4 weeks.',
       h1: 'A business website that brings in enquiries.',
       lead: 'A company website that explains what you offer in 5 seconds, loads instantly on mobile and leads visitors to get in touch.',
       body: [
@@ -391,11 +394,12 @@ export const SUBSERVICES: SubService[] = [
     id: 'e-pood',
     parent: 'veebilehed',
     icon: 'stack',
+    auditTopic: { et: 'e-pood', en: 'veebilehed' },
     et: {
       slug: 'e-poe-tegemine',
       name: 'E-poe tegemine',
-      metaTitle: 'E-poe tegemine | drealm',
-      metaDescription: 'E-poe tegemine Shopify, WooCommerce või eraldi lahendusena: Eesti pangalingid, pakiautomaadid, kiire ostukorv ja tooted, mida haldad ise.',
+      metaTitle: 'E-poe tegemine: Shopify, WooCommerce või eraldi | drealm',
+      metaDescription: 'E-poe tegemine Shopify, WooCommerce või eraldi lahendusena: pangalingid, kaardimaksed, pakiautomaadid ja tooted, mida haldad ise. Küsi pakkumist.',
       h1: 'E-pood, kus ostmine on lihtne.',
       lead: 'Ehitame e-poe, mis näeb välja nagu sinu bränd, laeb kiiresti ja kus ostukorvist maksmiseni jõuab mõne klõpsuga.',
       body: [
@@ -411,8 +415,8 @@ export const SUBSERVICES: SubService[] = [
     en: {
       slug: 'online-stores',
       name: 'Online stores',
-      metaTitle: 'Online Store Development | drealm',
-      metaDescription: 'Online stores on Shopify, WooCommerce or custom: Estonian bank links, parcel lockers, a fast checkout and products you manage yourself.',
+      metaTitle: 'Online Store Development: Shopify & WooCommerce | drealm',
+      metaDescription: 'Online store development on Shopify, WooCommerce or custom: Estonian bank links, card payments, parcel lockers and products you manage yourself.',
       h1: 'An online store where buying is easy.',
       lead: 'We build an online store that looks like your brand, loads fast and gets shoppers from cart to payment in a few clicks.',
       body: [

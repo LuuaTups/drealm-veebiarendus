@@ -19,6 +19,7 @@ const siblings = subsOf(sub.parent).filter((x) => x.id !== sub.id);
 const alternates = { et: subHref(sub, 'et'), en: subHref(sub, 'en') };
 const url = new URL(subHref(sub, lang), SITE_URL).href;
 const quoteHref = `${r('contact', lang)}?t=${parent.id}`;
+const auditHref = sub.auditTopic ? `${r('contact', lang)}?t=${sub.auditTopic[lang]}` : null;
 const sols = solutionsFor(parent.id).slice(0, 9);
 const L = {
   et: { incl: 'Mis sisaldub', more: 'Veel teenuses', all: 'Vaata kogu teenust', sol: 'Lahendused', solH: 'Konkreetsed lahendused valdkondade kaupa.' },
@@ -71,6 +72,7 @@ const jsonLd = [
           <div class="sv-ctas">
             <a class="cta-glow" href={quoteHref}><span class="box"><Icon name="arrow" size={16} /></span>{t.askPrice}</a>
             <a class="btn-glass" href={serviceHref(parent, lang)}><span>{parent.name}</span><Icon name="arrow" size={16} /></a>
+            {auditHref && <a class="btn-glass" href={auditHref}><span>{t.freeAudit}</span><Icon name="arrow" size={16} /></a>}
           </div>
           <dl class="sv-facts">
             <div><dt>{t.price}</dt><dd>{parent.priceFrom ? `${t.from} ${parent.priceFrom}` : t.onRequest}</dd></div>

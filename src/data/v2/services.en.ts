@@ -59,8 +59,8 @@ export const SERVICES_EN: Service[] = [
     icon: 'web',
     short: 'Websites and online stores that bring enquiries.',
     pain: 'Our website is from 2015 and I don’t dare send the link to anyone.',
-    metaTitle: 'Website Design & Development | drealm',
-    metaDescription: 'Websites and online stores that look as good as your service: custom design, fast on mobile, ready for Google. Fixed price.',
+    metaTitle: 'Websites & Online Stores for Businesses | drealm',
+    metaDescription: 'Websites, online stores and landing pages in one place: custom design, fast on mobile and ready for Google. Business websites from €900.',
     h1: 'A website you are proud to share.',
     lead: 'We design and build your website or online store around your brand, not a template. It loads fast on mobile, Google can find it, and you can edit the content yourself.',
     forWho: [

@@ -92,8 +92,8 @@ export const SERVICES: Service[] = [
     icon: 'web',
     short: 'Kodulehed ja e-poed, mis toovad päringuid.',
     pain: 'Meie koduleht on 2015. aastast ja ma ei julge linki kellelegi saata.',
-    metaTitle: 'Kodulehe tegemine | drealm',
-    metaDescription: 'Teeme kodulehti ja e-poode, mis näevad välja sama head kui sinu teenus: oma disain, kiire telefonis, Google’i jaoks korras. Fikseeritud hind.',
+    metaTitle: 'Veebilehed ja e-poed ettevõttele | drealm',
+    metaDescription: 'Veebilehed ja e-poed ühest kohast: ettevõtte koduleht, e-pood või maandumisleht oma disainiga, kiire telefonis ja Google’i jaoks korras. Alates 900 €.',
     h1: 'Koduleht, mida julged kõigile saata.',
     lead: 'Disainime ja ehitame kodulehe või e-poe sinu brändi järgi, mitte valmis malli pealt. Leht on telefonis kiire, Google leiab selle üles ja sisu saad ise muuta.',
     forWho: [
