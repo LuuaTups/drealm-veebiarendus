@@ -143,7 +143,10 @@ function cardTexture(kind: Kind, base: string): { tex: CanvasTexture; aspect: nu
   return { tex, aspect: w / h };
 }
 
-export function mountHeroScene(canvas: HTMLCanvasElement) {
+// Card textures are plain 2D-canvas work; build them once and share them between scenes.
+let textureCache: ({ k: Kind } & ReturnType<typeof cardTexture>)[] | null = null;
+
+export function mountHeroScene(canvas: HTMLCanvasElement, onReady?: () => void) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   const small = innerWidth < 760 || (navigator as Navigator & { hardwareConcurrency?: number }).hardwareConcurrency! <= 4;
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 2));
@@ -154,7 +157,7 @@ export function mountHeroScene(canvas: HTMLCanvasElement) {
   camera.position.set(0, 0, 8);
 
   const kinds: Kind[] = ['browser', 'browser', 'phone', 'chart', 'chat', 'ad', 'browser', 'phone'];
-  const textures = kinds.flatMap((k) => PALETTE.slice(0, 4).map((col) => ({ k, ...cardTexture(k, col) })));
+  const textures = (textureCache ??= kinds.flatMap((k) => PALETTE.slice(0, 4).map((col) => ({ k, ...cardTexture(k, col) }))));
 
   const DEPTH = 56;
   const cards: { mesh: Mesh; speed: number; spin: number }[] = [];
@@ -198,6 +201,7 @@ export function mountHeroScene(canvas: HTMLCanvasElement) {
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
 
   const clock = new Clock();
+  let ready = false;
   const tick = () => {
     const dt = Math.min(clock.getDelta(), 0.05);
     if (visible) {
@@ -217,6 +221,10 @@ export function mountHeroScene(canvas: HTMLCanvasElement) {
       camera.position.y = -mouse.y * 0.6;
       camera.lookAt(0, 0, -20);
       renderer.render(scene, camera);
+      if (!ready) {
+        ready = true;
+        onReady?.();
+      }
     }
     requestAnimationFrame(tick);
   };

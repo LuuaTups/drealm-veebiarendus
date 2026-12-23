@@ -413,6 +413,11 @@ h4 {
   width: 100%;
   height: 100%;
   z-index: -2;
+  transition: opacity 1.2s ease;
+}
+/* 3D loads late: hidden until its first frame, then fades in over the gradient placeholder */
+[data-gl]:not(.gl-on) {
+  opacity: 0 !important;
 }
 .stage-shade {
   position: absolute;

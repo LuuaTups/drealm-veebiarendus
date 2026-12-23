@@ -334,10 +334,44 @@ const website = {
       addEventListener('keydown', (e) => e.key === 'Escape' && (setDd(false), nav.classList.remove('open')));
 
       // 3D scenes
-      const canvases = document.querySelectorAll<HTMLCanvasElement>('[data-gl]');
-      if (canvases.length) {
-        const load = () => import('../scripts/hero-scene').then((m) => canvases.forEach((c) => m.mountHeroScene(c)));
-        'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 300);
+      // The CSS gradient on the card is the placeholder; three.js is fetched only after the page
+      // has loaded and gone idle (~2.5 s), or on the first interaction, whichever comes first.
+      // Each canvas mounts once it is near the viewport, then fades in. Skipped for reduced
+      // motion, Save-Data and low-end devices (the gradient stays).
+      const canvases = [...document.querySelectorAll<HTMLCanvasElement>('[data-gl]')];
+      const nav3 = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+      const skip3d =
+        matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        (nav3.hardwareConcurrency || 8) <= 2 ||
+        (nav3.deviceMemory ?? 8) <= 2 ||
+        !!nav3.connection?.saveData;
+      if (canvases.length && !skip3d) {
+        const events = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel'];
+        let started = false;
+        const start = () => {
+          if (started) return;
+          started = true;
+          events.forEach((ev) => removeEventListener(ev, start));
+          import('../scripts/hero-scene').then((m) => {
+            const io = new IntersectionObserver(
+              (entries) =>
+                entries.forEach((e) => {
+                  if (!e.isIntersecting) return;
+                  io.unobserve(e.target);
+                  const c = e.target as HTMLCanvasElement;
+                  // yield between mounts so each one is its own (shorter) task
+                  setTimeout(() => m.mountHeroScene(c, () => c.classList.add('gl-on')), 0);
+                }),
+              { rootMargin: '200px 0px' },
+            );
+            canvases.forEach((c) => io.observe(c));
+          });
+        };
+        events.forEach((ev) => addEventListener(ev, start, { passive: true, once: true }));
+        const idle = () =>
+          'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 200);
+        const afterLoad = () => setTimeout(idle, 2500);
+        document.readyState === 'complete' ? afterLoad() : addEventListener('load', afterLoad, { once: true });
       }
 
       // Cursor-following glow on cards
