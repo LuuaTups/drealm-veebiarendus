@@ -14,7 +14,7 @@ Kõik siin toodud summad on ligikaudsed ja kirjeldavad tavapärast turuolukorda,
 ## Neli võimalust ja nende ligikaudsed hinnad
 
 **1. Ise tehtud leht (Wix, Squarespace, Webflow jms)**
-Kuutasu jääb enamasti vahemikku 10–40 € ning sinna lisandub sinu enda aeg. Lihtsa lehe jaoks on see täiesti mõistlik valik, eriti kui alles katsetad ärimõtet. Varjatud hind peitub mujal: kujundus jääb sageli malli moodi, kiirus ja tehniline SEO on piiratud ning platvormilt lahkumine on hiljem tülikas.
+Kuutasu jääb enamasti vahemikku 10–40 € ning sinna lisandub sinu enda aeg. Lihtsa lehe jaoks on see täiesti mõistlik valik, eriti kui alles katsetad ärimõtet. Varjatud hind peitub mujal: kujundus jääb sageli malli moodi, kiirus ja tehniline SEO on piiratud ning platvormilt lahkumine on hiljem tülikas. Koguhinna võrdluse kolme aasta peale leiad postitusest [Wix koduleht või tellitud koduleht](/blogi/wix-voi-tellitud-koduleht).
 
 **2. Vabakutseline**
 Lihtne leht maksab tavaliselt umbes 300–1500 €. Hea vabakutseline võib olla suurepärane valik, kuid kvaliteet kõigub palju. Tasub uurida, kes lehte hiljem hooldab, kellele kuuluvad domeen ja ligipääsud ning mis saab siis, kui see inimene enam kättesaadav pole.
@@ -34,7 +34,7 @@ Hinda ei mõjuta niivõrd lehtede arv kuivõrd see, kui palju mõtlemist ja koha
 - **Struktuur ja sisu.** Kas tekstid ja fotod on olemas või tuleb need luua? Sisu puudumine on üks levinumaid põhjuseid, miks projekt venib.
 - **Disain.** Valmis mall on odavam, kohandatud disain kallim, kuid see eristab sind konkurentidest.
 - **Keeled.** Iga lisakeel tähendab tõlget, eraldi aadresse ja metaandmeid ning testimist.
-- **Funktsionaalsus.** Broneerimine, e-pood, kliendikonto, kalkulaator või liidestus raamatupidamis- ja CRM-süsteemiga lisavad tööd.
+- **Funktsionaalsus.** [Broneerimissüsteem](/blogi/broneerimissusteem-kodulehele), e-pood, kliendikonto, kalkulaator või liidestus raamatupidamis- ja CRM-süsteemiga lisavad tööd.
 - **Haldus.** Kas soovid sisu ise muuta? Sisuhaldus tuleb seadistada ja sisu struktuur läbi mõelda.
 - **Tehniline SEO ja kiirus.** Korralik pealkirjade struktuur, metaandmed, struktureeritud andmed, sisekaart ja kiire laadimine ei teki iseenesest.
 

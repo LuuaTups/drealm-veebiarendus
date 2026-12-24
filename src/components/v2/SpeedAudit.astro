@@ -1,0 +1,70 @@
+---
+// Reusable "Free 5-minute speed & SEO audit" request block: URL + email → /api/contact.php (type=audit).
+// Reuses AuditForm (honeypot 'website', 'ts' set by the shared [data-audit] script in V2.astro, fetch JSON).
+// Static HTML + one Service/Offer (0 EUR) JSON-LD; no own JS. Same offer as /tasuta-kodulehe-audit (5-minute video).
+import AuditForm from '../AuditForm.astro';
+import Icon from '../mock/Icon.astro';
+import type { Lang } from '../../data/v2/services';
+import { SITE_URL, r } from '../../data/v2/ui';
+
+interface Props {
+  lang: Lang;
+  /** show the own-site Lighthouse proof line (off where the page already shows the Results block with it) */
+  proof?: boolean;
+  /** optional page-specific heading/lead (default: generic audit text) */
+  h?: string;
+  p?: string;
+}
+const { lang, proof = true, h, p } = Astro.props;
+
+const C = {
+  et: {
+    id: 'kiirusaudit',
+    chip: 'Tasuta audit',
+    name: 'Tasuta 5-minutiline kiiruse- ja SEO-audit',
+    service: '5-minutiline kiiruse- ja SEO-audit',
+    p: 'Saada kodulehe aadress ja e-post. Vaatame üle, kui kiiresti leht telefonis laeb ja kuidas see Google’is leitav on, ning saadame 5-minutilise video sellest, mida parandada esimesena. Tasuta ja ilma kohustuseta.',
+    proof: 'Meie enda leht drealm.ee: Lighthouse’i mobiilne kiirus 72 → 98 (3 mõõtmise mediaan, 23.12.2026).',
+    more: 'Mida auditis vaatame',
+  },
+  en: {
+    id: 'speed-audit',
+    chip: 'Free audit',
+    name: 'Free 5-minute speed & SEO audit',
+    service: 'Free 5-minute speed & SEO audit',
+    p: 'Send your website address and email. We check how fast the site loads on a phone and how findable it is on Google, and send you a 5-minute video on what to fix first. Free, no strings attached.',
+    proof: 'Our own site drealm.ee: Lighthouse mobile performance 72 → 98 (median of 3 runs, 23.12.2026).',
+    more: 'What the audit covers',
+  },
+}[lang];
+
+// clean page path (build output is file-based: /index.html, /teenused/seo.html)
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: C.name,
+  serviceType: C.service,
+  description: C.p,
+  provider: { '@id': `${SITE_URL}/#org` },
+  url: new URL(r('audit', lang), SITE_URL).href,
+  inLanguage: lang,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', url: new URL(`${path}#${C.id}`, SITE_URL).href },
+};
+---
+
+<section class="sv-sec sa" id={C.id} aria-labelledby={`${C.id}-h`}>
+  <div class="wrap">
+    <div class="sa-card">
+      <div class="sa-copy">
+        <p class="chip on-dark">{C.chip}</p>
+        <h2 class="h-md" id={`${C.id}-h`}>{h ?? C.name}</h2>
+        <p>{p ?? C.p}</p>
+        {proof && <p class="sa-proof"><Icon name="check" size={16} />{C.proof}</p>}
+        <a class="sa-more" href={r('audit', lang)}>{C.more} <Icon name="arrow" size={14} /></a>
+      </div>
+      <AuditForm dark lang={lang} page={`${path}#${C.id}`} service={C.service} />
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</section>

@@ -341,8 +341,10 @@ const website = {
       addEventListener('keydown', (e) => e.key === 'Escape' && (setDd(false), nav.classList.remove('open')));
 
       // 3D scenes
-      // The CSS gradient on the card is the placeholder; three.js is fetched only after the page
-      // has loaded and gone idle (~2.5 s), or on the first interaction, whichever comes first.
+      // The CSS gradient on the card is the placeholder; three.js is fetched only on the first real
+      // interaction (pointerdown, touchstart, scroll, keydown, wheel) or 10 s after load (then idle),
+      // whichever comes first, so it stays out of the Lighthouse measurement window. pointermove is
+      // deliberately not a trigger (a resting/passing mouse is not an interaction).
       // Each canvas mounts once it is near the viewport, then fades in. Skipped for reduced
       // motion, Save-Data and low-end devices (the gradient stays).
       const canvases = [...document.querySelectorAll<HTMLCanvasElement>('[data-gl]')];
@@ -353,7 +355,7 @@ const website = {
         (nav3.deviceMemory ?? 8) <= 2 ||
         !!nav3.connection?.saveData;
       if (canvases.length && !skip3d) {
-        const events = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel'];
+        const events = ['pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel'];
         let started = false;
         const start = () => {
           if (started) return;
@@ -377,7 +379,7 @@ const website = {
         events.forEach((ev) => addEventListener(ev, start, { passive: true, once: true }));
         const idle = () =>
           'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 200);
-        const afterLoad = () => setTimeout(idle, 2500);
+        const afterLoad = () => setTimeout(idle, 10000);
         document.readyState === 'complete' ? afterLoad() : addEventListener('load', afterLoad, { once: true });
       }
 

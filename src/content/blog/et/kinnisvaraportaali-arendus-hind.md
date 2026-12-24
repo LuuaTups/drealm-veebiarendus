@@ -39,7 +39,7 @@ Kinnisvaraportaali hind ei sõltu lehtede arvust, vaid loogikast. Kõige rohkem 
 
 **5. Objektide arv.** Kümme objekti ja kümme tuhat objekti on tehniliselt erinevad ülesanded. Otsing, pildid ja kaart peavad olema ehitatud nii, et kiirus ei kao, kui portaal kasvab.
 
-Lihtsa, ühe büroo objekte näitava portaali saab teha mõne nädalaga. Avatud portaal paljude kuulutajate, maksete ja liidestega on mitme kuu projekt. Meie platvormid algavad 4 000 €-st ning täpse hinna saad pärast lühikest kaardistust, kui on selge, mida esimene versioon peab tegema.
+Kui müüd ühte uusarendust, mitte ei ehita portaali paljudele kuulutajatele, piisab sageli [kinnisvaraarenduse kodulehest](/teenused/platvormid/kinnisvaraarenduse-koduleht). Lihtsa, ühe büroo objekte näitava portaali saab teha mõne nädalaga. Avatud portaal paljude kuulutajate, maksete ja liidestega on mitme kuu projekt. Meie platvormid algavad 4 000 €-st ning täpse hinna saad pärast lühikest kaardistust, kui on selge, mida esimene versioon peab tegema.
 
 ## Kuidas alustada õigesti
 

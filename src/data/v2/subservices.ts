@@ -447,7 +447,7 @@ export const SUBSERVICES: SubService[] = [
       ],
       includes: ['Disain ja tekstid ühe eesmärgi ümber', 'Päringu- või broneerimisvorm', 'Mõõtmine ja konversioonid', 'Kiire laadimine', 'A/B-testi võimalus'],
       faqs: [
-        { q: 'Kui kiiresti maandumisleht valmib?', a: 'Tavaliselt 1–2 nädalaga, kui sõnum ja pakkumine on paigas.' },
+        { q: 'Kui kiiresti maandumisleht valmib?', a: 'Tavaliselt 2–4 nädalaga, kui sõnum ja pakkumine on paigas.' },
         { q: 'Kas see töötab koos Meta reklaamidega?', a: 'Jah, see on kõige levinum kasutus. Saame teha nii lehe kui reklaamid.' },
       ],
     },
@@ -464,7 +464,7 @@ export const SUBSERVICES: SubService[] = [
       ],
       includes: ['Design and copy around one goal', 'Enquiry or booking form', 'Tracking and conversions', 'Fast loading', 'A/B testing option'],
       faqs: [
-        { q: 'How fast is a landing page ready?', a: 'Usually in 1–2 weeks once the message and offer are clear.' },
+        { q: 'How fast is a landing page ready?', a: 'Usually in 2–4 weeks once the message and offer are clear.' },
         { q: 'Does it work with Meta ads?', a: 'Yes, that is the most common use. We can build both the page and the ads.' },
       ],
     },

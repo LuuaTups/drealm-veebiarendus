@@ -64,4 +64,4 @@ Kliendid harjuvad uue tellimisviisiga kiiresti, kui see on lihtsam kui e-kirja s
 
 Kui tellimusi kirjutatakse ümber, kliendid küsivad pidevalt samu asju ja hinnakirjad elavad failides, on B2B tellimiskeskkond tõenäoliselt juba ära tasunud. Olulisim on liides laotarkvaraga, et tellimused liiguksid ilma käsitööta.
 
-Vaata lähemalt meie [B2B tellimiskeskkonna lahendust](/lahendused/b2b-tellimiskeskkond), [ettevõtte töösüsteemi arendust](/teenused/eritarkvara/ettevotte-toosusteem) ja seda, kuidas [automatiseerime e-poe tellimusi](/lahendused/e-poe-automatiseerimine). Kui tahad teada, mis see sinu puhul maksaks, [küsi hinda](/kontakt?t=platvormid).
+Vaata lähemalt meie [B2B tellimiskeskkonna lahendust](/lahendused/b2b-tellimiskeskkond), [ettevõtte töösüsteemi arendust](/teenused/eritarkvara/ettevotte-toosusteem) ja seda, kuidas [automatiseerime e-poe tellimusi](/lahendused/e-poe-automatiseerimine). Kui kliendid vajavad lisaks tellimustele ühte kohta arvete ja dokumentide jaoks, loe, mida teeb [kliendiportaal väikeettevõttele](/blogi/kliendiportaal-vaikeettevottele). Kui tahad teada, mis see sinu puhul maksaks, [küsi hinda](/kontakt?t=platvormid).

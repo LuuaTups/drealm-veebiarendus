@@ -76,7 +76,7 @@ Sel juhul on mõistlik alustada valmis tööriistast ja panna sellele kodulehel 
 
 Broneerimissüsteemi hind sõltub sellest, mida broneeritakse, kui keerulised on reeglid, kas on ettemaks ja millega süsteem peab ühenduma. Lihtsa ajaplaneerimise jaoks piisab sageli valmis tööriistast. Oma lahendus tasub ära siis, kui reeglid on erilised, broneeringuid on palju ja käsitöö võtab iga päev aega.
 
-Vaata lähemalt meie [broneerimissüsteemi teenust](/teenused/platvormid/broneerimissusteem) ning lahendusi [ilusalongile](/lahendused/ilusalongi-koduleht), [kliinikule](/lahendused/kliiniku-koduleht), [restoranile](/lahendused/restorani-koduleht) ja [majutusettevõttele](/lahendused/majutusettevotte-koduleht). Kui tahad teada, mis sobib sinu ettevõttele, [küsi hinda](/kontakt?t=broneerimine).
+Vaata lähemalt meie [broneerimissüsteemi teenust](/teenused/platvormid/broneerimissusteem) ning lahendusi [ilusalongile](/lahendused/ilusalongi-koduleht), [kliinikule](/lahendused/kliiniku-koduleht), [restoranile](/lahendused/restorani-koduleht) ja [majutusettevõttele](/lahendused/majutusettevotte-koduleht). Kui klient peab nägema ka oma varasemaid broneeringuid, arveid või dokumente, loe, mida teeb [kliendiportaal väikeettevõttele](/blogi/kliendiportaal-vaikeettevottele). Kui tahad teada, mis sobib sinu ettevõttele, [küsi hinda](/kontakt?t=broneerimine).
 
 ## Allikad
 

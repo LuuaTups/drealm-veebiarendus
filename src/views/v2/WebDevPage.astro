@@ -7,6 +7,10 @@ import { priceOffer } from '../../data/v2/services';
 import { SITE_URL, UI, r } from '../../data/v2/ui';
 import { auditHref } from '../../data/v2/packages';
 import QuickCalc from '../../components/v2/QuickCalc.astro';
+import { WIX_HREF } from '../../data/v2/wix';
+import Results from '../../components/v2/Results.astro';
+import SpeedAudit from '../../components/v2/SpeedAudit.astro';
+import { resultsFor } from '../../data/v2/results';
 import { WEBDEV_HREF, webdevCards, webdevFaq, webdevMeta, webdevServices } from '../../data/v2/webdev';
 
 const lang = 'et' as const;
@@ -30,6 +34,7 @@ const reading = [
   { href: r('calc', lang), t: 'Kodulehe hinna kalkulaator' },
   { href: '/blogi/kuidas-valida-veebiarendajat', t: 'Kuidas valida veebiarendajat: 10 küsimust enne lepingut' },
   { href: '/blogi/kodulehe-hind', t: 'Kui palju maksab koduleht 2026. aastal?' },
+  { href: WIX_HREF, t: 'Wix koduleht või tellitud koduleht?' },
   { href: '/blogi/eritarkvara-hind', t: 'Tarkvaraarenduse hind ja tunnihind Eestis' },
   { href: r('faq', lang), t: 'Korduma kippuvad küsimused' },
 ];
@@ -223,13 +228,7 @@ const jsonLd = [
         }
       </div>
 
-      <div class="pk-band dark-card">
-        <p class="pk-proof">
-          Meie enda leht drealm.ee: Lighthouse’i mobiilne kiirus 72 → 98 (3 mõõtmise mediaan, 23.12.2026).
-          <small>drealm.ee enda leht, mitte kliendijuhtum.</small>
-        </p>
-        <a class="btn btn-light" href={audit}><span>{t.freeAudit}</span><Icon name="arrow" size={18} /></a>
-      </div>
+      <Results b={resultsFor('webdev', lang)!} cta={{ href: audit, t: t.freeAudit }} bare />
     </div>
   </section>
 
@@ -255,6 +254,8 @@ const jsonLd = [
     </div>
   </section>
 
+  <SpeedAudit lang={lang} proof={false} />
+
   <section class="sv-sec sv-last">
     <div class="wrap">
       <div class="sec-head">
@@ -279,13 +280,6 @@ const jsonLd = [
           ))
         }
       </ul>
-      <div class="faq-more">
-        <div>
-          <h2 class="h-md">Praegune leht vajab ülevaatust?</h2>
-          <p>Sisesta oma kodulehe või e-poe aadress ja e-post. Võtame ühe tööpäeva jooksul ühendust.</p>
-        </div>
-        <a class="btn btn-dark" href={audit}><span>{t.freeAudit}</span><Icon name="arrow" size={18} /></a>
-      </div>
     </div>
   </section>
 </V2>

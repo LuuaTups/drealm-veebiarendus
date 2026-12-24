@@ -54,7 +54,7 @@ Soovi korral saab sama toodet pakkuda nii müügiks kui rendiks ühel platvormil
 
 ## Millal piisab tavalisest e-poest
 
-Kui esemeid on vähe, renditsüklid on pikad ja kõik broneeringud käivad niikuinii läbi sinu, võib lihtne broneerimisvorm piisata. Kui aga esemeid ja broneeringuid on palju, kliendid broneerivad ise ja mõni topeltbroneering on juba juhtunud, siis on eraldi rendiplatvorm parem investeering kui järjekordne pistikprogramm.
+Kui esemeid on vähe, renditsüklid on pikad ja kõik broneeringud käivad niikuinii läbi sinu, võib lihtne broneerimisvorm piisata (vaata, [millest sõltub broneerimissüsteemi hind](/blogi/broneerimissusteem-kodulehele)). Kui aga esemeid ja broneeringuid on palju, kliendid broneerivad ise ja mõni topeltbroneering on juba juhtunud, siis on eraldi rendiplatvorm parem investeering kui järjekordne pistikprogramm.
 
 ## Kokkuvõte
 

@@ -1,0 +1,83 @@
+---
+// Compact "Results" block for service pages. Data and sourcing rules: data/v2/results.ts. Static HTML, no JS.
+import Icon from '../mock/Icon.astro';
+import type { ResBlock } from '../../data/v2/results';
+
+interface Props {
+  b: ResBlock;
+  /** optional button under the cards (e.g. free audit) */
+  cta?: { href: string; t: string };
+  /** render without the surrounding section (when placed inside an existing section) */
+  bare?: boolean;
+}
+const { b, cta, bare } = Astro.props;
+const Tag = bare ? 'div' : 'section';
+---
+
+<Tag class:list={[bare ? 'res-bare' : 'sv-sec', 'res']} id={bare ? undefined : 'tulemused'}>
+  <div class:list={[{ wrap: !bare }]}>
+    <div class="sec-head">
+      <div>
+        <p class="chip">{b.chip}</p>
+        <h2 class="h-md">{b.h}</h2>
+      </div>
+      <p>{b.p}</p>
+    </div>
+    {
+      b.cards.length > 0 && (
+        <div class:list={['res-grid', { one: b.cards.length === 1 }]}>
+          {b.cards.map((c) => (
+            <article class="res-card">
+              <p class="res-tag">{c.tag}</p>
+              <h3>{c.h}</h3>
+              <p class="res-sub">{c.sub}</p>
+              {c.big && (
+                <p class="res-big">
+                  <b>{c.big.v}</b>
+                  <span>{c.big.k}</span>
+                </p>
+              )}
+              <dl class="res-rows">
+                {c.rows.map((x) => (
+                  <div>
+                    <dt>{x.k}</dt>
+                    <dd>
+                      {x.v}
+                      {x.n && <small>{x.n}</small>}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              {c.note && <p class="res-note">{c.note}</p>}
+              {c.src && (
+                <a class="link-arrow res-src" href={c.src.href}>
+                  {c.src.t} <Icon name="arrow" size={14} />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      )
+    }
+    {
+      b.steps && (
+        <ol class="res-steps">
+          {b.steps.map((s, i) => (
+            <li>
+              <span class="step-dot">{i + 1}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+    {
+      cta && (
+        <p class="res-cta">
+          <a class="btn btn-dark" href={cta.href}><span>{cta.t}</span><Icon name="arrow" size={18} /></a>
+        </p>
+      )
+    }
+  </div>
+</Tag>

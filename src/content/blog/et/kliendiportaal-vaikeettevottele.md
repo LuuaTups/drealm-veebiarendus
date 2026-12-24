@@ -90,7 +90,7 @@ Kliendid hakkavad portaali kasutama siis, kui see on lihtsam kui e-kirja saatmin
 
 Kliendiportaal annab kliendile ühe koha, kus näha oma dokumente, tellimusi, arveid või projekti seisu. Väikeettevõttele toob see kasu, kui kliendid küsivad pidevalt sama infot ja failid liiguvad e-kirjadega. Alusta kõige sagedasemast vajadusest, hoia esimene versioon lihtne ja ühenda see olemasolevate süsteemidega.
 
-Vaata lähemalt meie [kliendiportaali arendust](/teenused/eritarkvara/kliendiportaali-arendus), [veebirakenduse teenust](/teenused/platvormid/veebirakendus) ning ärikliendile mõeldud [B2B tellimiskeskkonna lahendust](/lahendused/b2b-tellimiskeskkond). Loe ka, [millal B2B tellimiskeskkond Excelist ette jõuab](/blogi/b2b-tellimiskeskkond-vs-excel). Kui tahad teada, kuidas see sinu ettevõttes töötaks, [küsi hinda](/kontakt?t=platvorm).
+Vaata lähemalt meie [kliendiportaali arendust](/teenused/eritarkvara/kliendiportaali-arendus), [veebirakenduse teenust](/teenused/platvormid/veebirakendus) ning ärikliendile mõeldud [B2B tellimiskeskkonna lahendust](/lahendused/b2b-tellimiskeskkond). Loe ka, [millal B2B tellimiskeskkond Excelist ette jõuab](/blogi/b2b-tellimiskeskkond-vs-excel). Kui kliendid küsivad peamiselt üldist infot, mitte oma andmeid, võib piisata ka [AI klienditeenindajast](/teenused/ettevotte-ai/ai-klienditeenindaja). Kui tahad teada, kuidas see sinu ettevõttes töötaks, [küsi hinda](/kontakt?t=platvorm).
 
 ## Allikad
 

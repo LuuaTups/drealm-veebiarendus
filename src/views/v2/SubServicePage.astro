@@ -8,6 +8,8 @@ import { solHref, solutionsFor } from '../../data/v2/solutions';
 import { SITE_URL, UI, r } from '../../data/v2/ui';
 import QuickCalc from '../../components/v2/QuickCalc.astro';
 import { qcFamily } from '../../data/v2/quickcalc';
+import { WIX_HREF } from '../../data/v2/wix';
+import { EPOE_SPEED_HREF } from '../../data/v2/epoe-kiirus';
 
 interface Props {
   sub: SubService;
@@ -93,6 +95,8 @@ const jsonLd = [
     <div class="wrap sub-layout">
       <div class="prose sub-prose">
         {c.body.map((p) => <p>{p}</p>)}
+        {lang === 'et' && sub.id === 'kodulehe-tegemine' && <p>Kaalud, kas teha leht ise Wixiga või tellida? Vaata <a href={WIX_HREF}>Wixi ja tellitud kodulehe ausat võrdlust</a>.</p>}
+        {lang === 'et' && sub.id === 'e-pood' && <p>Sul on pood juba olemas, aga see on telefonis aeglane? Enne ümberehitamist vaata, mida annab <a href={EPOE_SPEED_HREF}>e-poe kiiruse optimeerimine</a>.</p>}
       </div>
       <aside class="incl-card" data-glow>
         <p class="chip">{L.incl}</p>

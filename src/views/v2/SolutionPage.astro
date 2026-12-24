@@ -8,6 +8,7 @@ import { SITE_URL, UI, r } from '../../data/v2/ui';
 import { projectsForSolution, projectsForService } from '../../data/v2/projects';
 import { demoFor } from '../../data/v2/demos';
 import { SOL_DEEP } from '../../data/v2/solutions-deep';
+import { EPOE_SPEED_HREF } from '../../data/v2/epoe-kiirus';
 import ProjectCard from '../../components/v2/ProjectCard.astro';
 
 interface Props {
@@ -109,6 +110,7 @@ const jsonLd = [
       <div class="prose sub-prose">
         {c.intro.map((p) => <p>{p}</p>)}
         {deep?.body.map((p) => <p>{p}</p>)}
+        {lang === 'et' && sol.id === 'seo-epood' && <p>Kiirus on SEO töö üks osa. Kui pood on telefonis aeglane, vaata lähemalt, kuidas käib <a href={EPOE_SPEED_HREF}>e-poe kiiruse optimeerimine</a>.</p>}
       </div>
       <aside class="incl-card" data-glow>
         <p class="chip">{L.svc}</p>

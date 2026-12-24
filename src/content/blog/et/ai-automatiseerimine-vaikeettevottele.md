@@ -26,7 +26,7 @@ Sama oluline on teada, millega mitte alustada. Esialgu tasub kõrvale jätta tö
 
 Siin on mõned tüüpilised ülesanded, mida väikeettevõtted AI abil lihtsamaks teevad:
 
-- **Päringute sorteerimine.** Kodulehe vormi või e-posti kaudu tulnud päringud liigitatakse automaatselt (hinnapäring, kaebus, koostööpakkumine) ja suunatakse õigele inimesele koos lühikokkuvõttega.
+- **Päringute sorteerimine.** Kodulehe vormi või e-posti kaudu tulnud päringud liigitatakse automaatselt (hinnapäring, kaebus, koostööpakkumine) ja suunatakse õigele inimesele koos lühikokkuvõttega. Näide: [müügipäringute automatiseerimine](/lahendused/muugiparingute-automatiseerimine).
 - **Vastuste mustandid.** Korduvatele küsimustele (tarneajad, lahtiolekuajad, hinnad) koostab AI vastuse mustandi, mille inimene üle vaatab ja ära saadab.
 - **Andmete väljavõtmine dokumentidest.** Arvetelt, tellimustelt või lepingutelt loetakse välja kuupäevad, summad ja nimed ning kantakse tabelisse või raamatupidamisprogrammi.
 - **Koosolekute ja kõnede kokkuvõtted.** Salvestusest või märkmetest tehakse kokkuvõte ja tegevuste nimekiri.

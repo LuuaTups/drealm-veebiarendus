@@ -12,7 +12,7 @@ Enamik ettevõtteid ei alusta eritarkvarast ja ei peagi. Raamatupidamine, e-post
 
 ## Mis on valmistarkvara ja mis on eritarkvara?
 
-Valmistarkvara on valmis toode, mida müüakse korraga paljudele ettevõtetele, tavaliselt kuutasuga: raamatupidamisprogramm, CRM, broneerimissüsteem või e-poe platvorm. Sina kohandad oma töö toote järgi. Eritarkvara on vastupidi: see ehitatakse ühele ettevõttele ja kohandub selle ettevõtte tööviisiga.
+Valmistarkvara on valmis toode, mida müüakse korraga paljudele ettevõtetele, tavaliselt kuutasuga: raamatupidamisprogramm, CRM, [broneerimissüsteem](/blogi/broneerimissusteem-kodulehele) või e-poe platvorm. Sina kohandad oma töö toote järgi. Eritarkvara on vastupidi: see ehitatakse ühele ettevõttele ja kohandub selle ettevõtte tööviisiga.
 
 ## Valmistarkvara puudused
 

@@ -21,6 +21,8 @@ export const GET: APIRoute = async () => {
     '## Services',
     ...SERVICES.map((s) => `- [${s.name}](${u(serviceHref(s, 'et'))}): ${s.short}${s.priceFrom ? ` Alates ${s.priceFrom}.` : ''}`),
     `- [Veebiarendus](${u('/teenused/veebiarendus')}): hub for websites, web platforms, custom software and AI automation: prices, timelines, how to choose.`,
+    `- [Wix koduleht või tellitud koduleht](${u('/teenused/veebilehed/wix-alternatiiv')}): honest comparison of Wix and a custom website (ownership, design, speed, SEO, help), 3-year cost, website from 900 €.`,
+    `- [E-poe kiiruse optimeerimine](${u('/teenused/veebilehed/e-poe-kiiruse-optimeerimine')}): online store speed work for Shopify, WooCommerce and custom stores (images, scripts, apps, hosting, Core Web Vitals); price after a free audit.`,
     '',
     '## Service details',
     ...SERVICES.flatMap((s) => subsOf(s.id).map((x) => `- [${x.et.name}](${u(subHref(x, 'et'))}): ${x.et.metaDescription}`)),

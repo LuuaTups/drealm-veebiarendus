@@ -67,6 +67,7 @@ E-poes on vale vastus kallim kui tavalisel kodulehel. Kui bot ütleb, et toode o
 - **Müügitingimused.** Tarne, tagastus, vahetus ja garantii lihtsas keeles.
 - **KKK.** Pane kirja küsimused, mida klienditeenindus kõige sagedamini saab.
 - **Ühendus e-poega.** Tellimuse seisu ja laoseisu jaoks peab bot pääsema ligi e-poe andmetele. Levinud platvormidel, nagu Shopify ja WooCommerce, on see võimalik.
+- **Poe kiirus.** Vestlusaken on kolmanda osapoole skript, mis laeb igal lehel. Laadi see nii, et see ei blokeeri tootelehe avanemist. Mida veel kontrollida, oleme kirja pannud lehel [e-poe kiiruse optimeerimine](/teenused/veebilehed/e-poe-kiiruse-optimeerimine).
 
 ## Kust alustada
 

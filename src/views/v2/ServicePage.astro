@@ -9,8 +9,12 @@ import { solHref, solutionsFor } from '../../data/v2/solutions';
 import { projectsForService } from '../../data/v2/projects';
 import ProjectCard from '../../components/v2/ProjectCard.astro';
 import { WEBDEV_HREF } from '../../data/v2/webdev';
+import { WIX_HREF } from '../../data/v2/wix';
 import QuickCalc from '../../components/v2/QuickCalc.astro';
 import { qcFamily } from '../../data/v2/quickcalc';
+import Results from '../../components/v2/Results.astro';
+import SpeedAudit from '../../components/v2/SpeedAudit.astro';
+import { resultsFor } from '../../data/v2/results';
 
 interface Props {
   s: Service;
@@ -27,6 +31,9 @@ const subs = subsOf(s.id);
 const qc = qcFamily(s.id);
 const sols = solutionsFor(s.id);
 const projs = projectsForService(s.id);
+const res = resultsFor(s.id, lang);
+// free speed & SEO audit block: only where an existing site's speed/SEO is the topic
+const speedAudit = ['veebilehed', 'seo'].includes(s.id);
 const SOLL = { et: { chip: 'Lahendused', h: 'Konkreetsed lahendused, kus see teenus on keskne.' }, en: { chip: 'Solutions', h: 'Specific solutions built around this service.' } }[lang];
 const EXL = { et: { chip: 'Näited', h: 'Süsteemid, mida saame ehitada.', note: 'Need on näited võimalikest lahendustest, mitte kliendilood. Päris tööd on allpool.' }, en: { chip: 'Examples', h: 'Systems we can build.', note: 'These are examples of possible solutions, not client stories. Real work is further down.' } }[lang];
 // ET-only hub page that ties the web/software services together
@@ -235,11 +242,13 @@ const jsonLd = [
     </div>
   </section>
 
+  {res && <Results b={res} />}
+
   <section class="sv-sec">
     <div class="wrap pf-grid">
       {
         qc ? (
-          <QuickCalc family={qc} lang={lang}>
+          <QuickCalc family={qc} lang={lang} noProof={res?.own}>
             <ul class="price-incl">
             {t.incl.map((i) => (
               <li>
@@ -315,6 +324,8 @@ const jsonLd = [
     )
   }
 
+  {speedAudit && <SpeedAudit lang={lang} proof={!res?.own && !qc} />}
+
   <section class="sv-sec sv-last">
     <div class="wrap">
       <div class="sec-head">
@@ -345,6 +356,7 @@ const jsonLd = [
         webdevLink && (
           <p class="pk-more">
             Kodulehed, platvormid, eritarkvara ja automatiseerimine ühel lehel: <a href={WEBDEV_HREF}>veebiarendus ettevõttele</a>.
+            {s.id === 'veebilehed' && <> Kaalud Wixi? Vaata <a href={WIX_HREF}>Wixi ja tellitud kodulehe võrdlust</a>.</>}
           </p>
         )
       }

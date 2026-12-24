@@ -42,7 +42,7 @@ Hea reklaam räägib kliendi probleemist, mitte ettevõttest. Tee alguses kolm k
 Facebooki ja Instagrami reklaamil pole kindlat hinnakirja. Kogukulu koosneb kolmest osast:
 
 1. **Reklaamieelarve, mis läheb Metale.** Selle määrad ise päeva- või kogueelarvena ja Meta ei kuluta sellest rohkem. Hind näitamise ja kliki kohta kujuneb oksjonil. See sõltub sihtrühmast, konkurentidest, aastaajast ja sellest, kui hästi reklaam inimesi kõnetab.
-2. **Reklaamide tegemine:** pildid, videod ja tekstid. Seda saad teha ise, aga hea visuaal mõjutab otseselt seda, kui palju üks tulemus maksab.
+2. **Reklaamide tegemine:** pildid, [videoreklaamid](/teenused/ai-videoreklaamid) ja tekstid. Seda saad teha ise, aga hea visuaal mõjutab otseselt seda, kui palju üks tulemus maksab.
 3. **Seadistus, haldus ja mõõtmine:** sinu enda aeg või agentuuri tasu.
 
 Facebook ja Instagram ei maksa eraldi. Mõlemat reklaami hallatakse samas Meta reklaamihalduris ja sama eelarvega. Meta jaotab raha nende vahel ise või paned paigutused käsitsi paika.

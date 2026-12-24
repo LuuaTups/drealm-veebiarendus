@@ -27,7 +27,7 @@ Teised levinud põhjused:
 
 **1. Kaardista kõik olulised aadressid.** Võta Search Console’ist (Tulemused → Lehed) ja analüütikast nimekiri lehtedest, mis toovad külastajaid. Lisa lehed, millele viitavad teised saidid. See on sinu „ei tohi kaduda“ nimekiri.
 
-**2. Leia igale vanale aadressile uus vaste.** Iga oluline vana leht peab saama uue lehe, mis vastab samale küsimusele. Mitte avaleht, vaid võimalikult sarnase sisuga leht.
+**2. Leia igale vanale aadressile uus vaste.** Iga oluline vana leht peab saama uue lehe, mis vastab samale küsimusele. Mitte avaleht, vaid võimalikult sarnase sisuga leht. Nii tegime näiteks [Diivaniparadiisi e-poe kolimisel](/tood/diivaniparadiis-e-pood-noom), kus tõime vanast poest üle rohkem kui 900 toodet ja suunasime kõik vanad aadressid uutele.
 
 **3. Seadista 301-suunamised.** 301 ütleb Google’ile: „see leht kolis püsivalt siia“. Nii kandub suur osa vana lehe väärtusest uuele üle. Kontrolli, et suunamised oleksid otse, mitte ahelas (A → B → C).
 
@@ -41,7 +41,7 @@ Teised levinud põhjused:
 - `robots.txt` ei blokeeri olulisi lehti;
 - `noindex` pole kuskil kogemata peal;
 - mitmekeelse lehe puhul on hreflang-sildid korras;
-- leht laeb kiiresti ka telefonis.
+- leht laeb kiiresti ka telefonis (e-poe puhul vaata, [mida e-poe kiiruse juures kontrollida](/teenused/veebilehed/e-poe-kiiruse-optimeerimine)).
 
 ## Käivitamise päeval
 

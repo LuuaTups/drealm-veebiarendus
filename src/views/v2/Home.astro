@@ -3,6 +3,7 @@ import V2 from '../../layouts/V2.astro';
 import Icon from '../../components/mock/Icon.astro';
 import ProjectCard from '../../components/v2/ProjectCard.astro';
 import Packages from '../../components/v2/Packages.astro';
+import SpeedAudit from '../../components/v2/SpeedAudit.astro';
 import { packageFaq } from '../../data/v2/packages';
 import { servicesFor, serviceHref, type Lang } from '../../data/v2/services';
 import { PROJECTS } from '../../data/v2/projects';
@@ -24,6 +25,19 @@ const brief = `${r('contact', lang)}?t=eritarkvara`;
 const featured = ['rebelle', 'diivaniparadiis', 'faceai', 'outreach'].map((id) => PROJECTS.find((p) => p.id === id)!);
 const moreIds = ['veebilehed', 'seo', 'meta', 'reklaampildid', 'video', 'koolitused'];
 const more = moreIds.map((id) => services.find((s) => s.id === id)!);
+// ET only: pages that rank 8–20 in Search Console, linked with the query they rank for
+const popular =
+  lang === 'et'
+    ? [
+        { href: sub('kohalik-seo'), t: 'Kohalik SEO ja Google’i kaardid', icon: 'search' },
+        { href: sub('arenduse-koduleht'), t: 'Kinnisvaraarenduse koduleht', icon: 'web' },
+        { href: '/blogi/broneerimissusteem-kodulehele', t: 'Broneerimissüsteem kodulehele: hind ja valik', icon: 'doc' },
+        { href: '/blogi/wix-voi-tellitud-koduleht', t: 'Wix koduleht või tellitud koduleht?', icon: 'doc' },
+        { href: '/blogi/kliendiportaal-vaikeettevottele', t: 'Kliendiportaal väikeettevõttele', icon: 'doc' },
+        { href: sub('klienditeenindaja'), t: 'AI klienditeenindaja', icon: 'chat' },
+        { href: sub('chatgpt'), t: 'ChatGPT koolitus ettevõttele', icon: 'learn' },
+      ]
+    : [];
 
 const c = {
   et: {
@@ -207,10 +221,32 @@ const jsonLd = [
       <ul class="x-more">
         {more.map((s) => <li><a href={serviceHref(s, lang)}><b>{s.name}</b><span>{s.short}</span></a></li>)}
       </ul>
+      {
+        popular.length > 0 && (
+          <>
+            <h3 class="x-pop-h">Populaarsed teemad</h3>
+            <ul class="sol-links">
+              {popular.map((x) => (
+                <li>
+                  <a href={x.href}>
+                    <span class="ibox sm">
+                      <Icon name={x.icon} size={15} />
+                    </span>
+                    <span>{x.t}</span>
+                    <Icon name="arrow" size={14} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
     </div>
   </section>
 
   <Packages lang={lang} />
+
+  <SpeedAudit lang={lang} proof={false} />
 
   <section class="x-sec x-end">
     <div class="wrap">

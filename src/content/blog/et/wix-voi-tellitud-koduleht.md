@@ -24,7 +24,7 @@ Sellisel juhul on mõnekümne euro suurune kuutasu ja oma aeg mõistlik investee
 
 - **Uued kliendid otsivad sind Google’ist.** Siis loevad kiirus, struktuur ja tehniline SEO. Lehetegijatel on need piiratud ja sageli aeglasemad.
 - **Leht peab müüma.** Hea koduleht juhatab külastaja selge teekonnaga päringuni. Mall on tehtud „kõigile“, sinu kliendi teekonda see ei tunne.
-- **Vajad midagi erilist:** hinnakalkulaatorit, broneerimist, korterivalikut, kliendiportaali või liidest mõne süsteemiga.
+- **Vajad midagi erilist:** hinnakalkulaatorit, [broneerimissüsteemi](/blogi/broneerimissusteem-kodulehele), korterivalikut, [kliendiportaali](/blogi/kliendiportaal-vaikeettevottele) või liidest mõne süsteemiga.
 - **Bränd peab eristuma.** Kui konkurentidel on sama mall, näeb su leht välja nagu nende oma.
 - **Sinu aeg on kallis.** Kui tund sinu tööd maksab rohkem kui tund arendaja tööd, tasub teha seda, mida oskad kõige paremini.
 
@@ -50,6 +50,8 @@ Sellisel juhul on mõnekümne euro suurune kuutasu ja oma aeg mõistlik investee
 | **Tehniline SEO** | Põhiseaded olemas, sügavamaid muudatusi ei saa teha | Täielik kontroll |
 | **Erilahendused** | Rakenduste poest, piiratud | Kalkulaator, broneerimine, liidestused |
 | **Omand** | Lehte ei saa teise kohta kaasa võtta | Kood, sisu ja domeen kuuluvad sulle |
+
+Kui kaalud tellitud lehte, oleme sama võrdluse koos meie kodulehe hinna ja ajakavaga kokku pannud lehele [Wix koduleht või tellitud koduleht](/teenused/veebilehed/wix-alternatiiv).
 
 ## Kui palju Wix koduleht tegelikult maksab
 

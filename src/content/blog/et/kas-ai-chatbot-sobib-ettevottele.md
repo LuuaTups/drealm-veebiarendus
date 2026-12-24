@@ -43,7 +43,7 @@ Kõige suurem hirm on, et AI ütleb kliendile midagi valet. Selle vastu aitavad 
 1. **Pane kirja 20 kõige sagedasemat küsimust** ja nende vastused. Sageli piisab sellest, et katta suurem osa päringutest.
 2. **Alusta ühest kanalist,** tavaliselt kodulehest.
 3. **Mõõda:** mitu vestlust oli, mitu läks inimesele edasi ja mitu päringut tuli.
-4. **Laienda,** kui tulemus on hea: Messenger, e-post või sisemine abiline töötajatele.
+4. **Laienda,** kui tulemus on hea: Messenger, e-post või sisemine abiline töötajatele, näiteks [AI assistent personalitööle](/lahendused/ai-assistent-personalitoole).
 
 ## Kokkuvõte
 
