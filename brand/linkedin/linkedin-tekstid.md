@@ -21,7 +21,7 @@ Drealm is a web development studio from Estonia. We design and build custom webs
 
 Every project is designed around your business, not a template. Sites load fast on mobile, have technical SEO and analytics set up from the start, and are easy to update yourself. When a standard website isn't enough, we build the platform behind it and connect it to the tools you already use, such as your CRM or accounting software.
 
-You work directly with the people building your project. Prices are fixed and agreed in writing before work starts, and everything we build, from code to content and domain, belongs to you. Business websites start from €900 and custom web platforms from €2,500.
+You work directly with the people building your project. Prices are fixed and agreed in writing before work starts, and everything we build, from code to content and domain, belongs to you. Business websites start from €900 and custom web platforms from €4,000.
 
 Alongside development, we help clients get found and grow with SEO, Google and Meta ads, and practical AI automation.
 

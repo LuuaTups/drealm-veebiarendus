@@ -20,6 +20,14 @@ export const TOPICS_ET: Record<string, QuoteTopic> = {
     facts: ['15 minutit', 'Tasuta', 'Ilma kohustuseta'],
     tag: 'Tasuta 15-min audit',
   },
+  // /teenused/veebilehed/kiirusparandus: price after the free audit (see landings/kiirusparandus.ts)
+  kiirusparandus: {
+    svc: 'veebilehed',
+    h1: 'Küsi kiirusparanduse hinda.',
+    lead: 'Lisa vormi oma kodulehe aadress ja platvorm (WordPress, Shopify, Wix või muu). Pärast tasuta auditit vastame ühe tööpäeva jooksul kirjaliku hinnaga.',
+    facts: ['Hind pärast tasuta auditit', 'Tavaliselt 1 nädalaga', 'Raport enne ja pärast'],
+    tag: 'Kiirusparandus',
+  },
   eritarkvara: {
     svc: 'eritarkvara',
     h1: 'Kirjelda oma projekti.',

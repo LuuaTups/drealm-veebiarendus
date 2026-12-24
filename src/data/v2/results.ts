@@ -193,6 +193,26 @@ export function resultsFor(id: string, lang: Lang): ResBlock | undefined {
             own: true,
           }
         : { ...own(), cards: [OWN[lang], DIIVAN(lang)] };
+    // ET-only landing pages (data/v2/landings/*.ts): same figures as above, only the intro text differs
+    case 'kiirusparandus':
+      return {
+        ...own(),
+        p: 'Näitame ainult numbreid, mida saab kontrollida. Kliendilehtede kiirusnumbreid me veel avaldanud ei ole, seega on siin meie enda lehe mõõtmine enne ja pärast parandust. Sinu lehe tulemus sõltub platvormist ja sellest, mis seda aeglustab, ja selle näed oma raportist.',
+      };
+    case 'haldus':
+      return {
+        ...own(),
+        p: 'Hoolduse kohta pole meil avaldatud kliendinumbreid, seega näitame oma lehe näidet: üks parandus olemasolevale lehele, mõõdetud enne ja pärast.',
+      };
+    case 'sotsiaal':
+      return { chip: H.chip, h: H.method[0], p: H.method[1], cards: [], steps: methodSteps('meta', lang) };
+    case 'liidestamine':
+      return cases([DIIVAN(lang), N8N(lang)]);
+    case 'wordpress':
+      return {
+        ...cases([DIIVAN(lang)]),
+        p: 'Ainult numbrid, mis on kirjas tehtud tööde kirjeldustes. Diivaniparadiisi vana pood ei olnud WordPressis, aga kolimine käis samamoodi: tooted üle, vanad aadressid uutele.',
+      };
     case 'meta':
     case 'video':
       return { chip: H.chip, h: H.method[0], p: H.method[1], cards: [], steps: methodSteps(id, lang) };

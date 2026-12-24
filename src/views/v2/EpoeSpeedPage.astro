@@ -10,6 +10,7 @@ import { resultsFor } from '../../data/v2/results';
 import QuickCalc from '../../components/v2/QuickCalc.astro';
 import Results from '../../components/v2/Results.astro';
 import SpeedAudit from '../../components/v2/SpeedAudit.astro';
+import { KIIRUSPARANDUS_HREF } from '../../data/v2/landings/kiirusparandus';
 import { EPOE_SPEED_HREF, checks, epoeSpeedFaq, epoeSpeedLinks, epoeSpeedMeta, platforms, rebuildWhen, speedSteps, vitals, whySpeed } from '../../data/v2/epoe-kiirus';
 
 const lang = 'et' as const;
@@ -24,6 +25,7 @@ const name = 'E-poe kiirus';
 const from = (p?: string) => `${UI.et.from.toLowerCase()} ${p}`;
 
 const reading = [
+  { href: KIIRUSPARANDUS_HREF, t: 'Kiirusparandus kodulehele: hind pärast tasuta auditit' },
   { href: L.shopHref, t: L.shopName },
   { href: L.seoShopHref, t: L.seoShopName },
   { href: L.seoHref, t: `${L.seoName} teenus` },
@@ -220,6 +222,7 @@ const jsonLd = [
           <p class="pk-note">
             Kui pood tuleb ümber ehitada: uus e-pood on pakkumise järgi, ettevõtte koduleht {from(L.web.priceFrom)} ja platvormid {from(L.plat.priceFrom)}. Vaata lähemalt <a href={L.shopHref}>e-poe tegemine</a>.
           </p>
+          <p class="pk-note">Pole e-pood, vaid ettevõtte koduleht? Selle jaoks on fikseeritud hinnaga <a href={KIIRUSPARANDUS_HREF}>kiirusparandus</a>.</p>
         </div>
       </div>
     </div>

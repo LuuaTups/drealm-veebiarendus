@@ -1,0 +1,312 @@
+---
+// Shared Estonian SEO landing page: hero, data blocks (cards, columns, table, prose, steps), Results, QuickCalc or
+// price card + FAQ (one FAQPage), SpeedAudit, further reading. Same building blocks as WixPage / EpoeSpeedPage.
+// Content and sourcing rules: data/v2/landing.ts and data/v2/landings/*.ts.
+import V2 from '../../layouts/V2.astro';
+import Icon from '../../components/mock/Icon.astro';
+import { SITE_URL, UI, r } from '../../data/v2/ui';
+import { byId, serviceHref, type Service } from '../../data/v2/services';
+import { resultsFor } from '../../data/v2/results';
+import QuickCalc from '../../components/v2/QuickCalc.astro';
+import Results from '../../components/v2/Results.astro';
+import SpeedAudit from '../../components/v2/SpeedAudit.astro';
+import type { Landing } from '../../data/v2/landing';
+
+interface Props {
+  l: Landing;
+}
+const { l } = Astro.props;
+const lang = 'et' as const;
+const t = UI[lang];
+const url = new URL(l.href, SITE_URL).href;
+const parent = l.parent ? (byId(l.parent, lang) as Service) : undefined;
+const parentHref = parent ? serviceHref(parent, lang) : undefined;
+const res = resultsFor(l.id, lang);
+const abs = (p: string) => new URL(p, SITE_URL).href;
+
+const crumbs = [
+  { name: t.home, item: abs(r('home', lang)) },
+  { name: t.services, item: abs(r('services', lang)) },
+  ...(parent && parentHref ? [{ name: parent.name, item: abs(parentHref) }] : []),
+  { name: l.crumb, item: url },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: l.h1,
+    serviceType: l.serviceType,
+    description: l.description,
+    url,
+    inLanguage: lang,
+    areaServed: { '@type': 'Country', name: 'Estonia' },
+    provider: { '@id': `${SITE_URL}/#org` },
+    ...(l.offer
+      ? {
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'EUR',
+            url,
+            ...(l.offer.max
+              ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: l.offer.min, maxPrice: l.offer.max, priceCurrency: 'EUR' } }
+              : { price: String(l.offer.min), priceSpecification: { '@type': 'PriceSpecification', minPrice: l.offer.min, priceCurrency: 'EUR' } }),
+          },
+        }
+      : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: l.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })),
+  },
+];
+---
+
+<V2 lang={lang} title={l.title} description={l.description} alternates={{ et: l.href }} jsonLd={jsonLd}>
+  <section class="stage">
+    <div class="stage-card page-card">
+      <canvas class="stage-gl sv-gl" data-gl aria-hidden="true"></canvas>
+      <div class="sv-shade" aria-hidden="true"></div>
+      <div class="page-hero">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href={r('home', lang)}>{t.home}</a><span>/</span><a href={r('services', lang)}>{t.services}</a><span>/</span>
+          {parent && <><a href={parentHref}>{parent.name}</a><span>/</span></>}
+          <span aria-current="page">{l.crumb}</span>
+        </nav>
+        <p class="chip on-dark">{l.chip}</p>
+        <h1 class="sv-h1">{l.h1}</h1>
+        <p class="sv-lead" set:html={l.lead} />
+        <div class="sv-ctas">
+          <a class="cta-glow" href={l.ctas[0].href}><span class="box"><Icon name="arrow" size={16} /></span>{l.ctas[0].t}</a>
+          <a class="btn-glass" href={l.ctas[1].href}><span>{l.ctas[1].t}</span><Icon name="arrow" size={16} /></a>
+        </div>
+        <ul class="stage-tags left">
+          {l.tags.map((x) => <li><a href={x.href}>{x.t}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {
+    l.blocks.map((b) => (
+      <section class="sv-sec" id={b.id}>
+        <div class="wrap">
+          {b.kind === 'steps' ? (
+            <div class="steps-card">
+              <div class="steps-head">
+                <p class="chip">{b.chip}</p>
+                <p class="steps-time"><Icon name="doc" size={16} />{b.time}</p>
+              </div>
+              <ol class="steps-row">
+                {b.steps.map((st, i) => (
+                  <li>
+                    <span class="step-dot">{i + 1}</span>
+                    <h3>{st.t}</h3>
+                    <p>{st.d}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : b.kind === 'table' || b.kind === 'prose' ? (
+            <div class="prose lp-prose">
+              <p class="chip">{b.chip}</p>
+              <h2>{b.h}</h2>
+              {b.p && <p set:html={b.p} />}
+              {b.kind === 'prose' && b.body.map((x) => <p set:html={x} />)}
+              {b.kind === 'table' && (
+                <div class="lp-table">
+                  <table>
+                    <thead>
+                      <tr><th scope="col">{b.head[0]}</th><th scope="col">{b.head[1]}</th></tr>
+                    </thead>
+                    <tbody>
+                      {b.rows.map((x) => (
+                        <tr>
+                          <th scope="row">{x.k}{x.n && <><br /><small>{x.n}</small></>}</th>
+                          <td>{x.d}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          ) : (
+            <>
+              <div class="sec-head">
+                <div>
+                  <p class="chip">{b.chip}</p>
+                  <h2 class="grad h-md">{b.h}</h2>
+                </div>
+                {b.p && <p set:html={b.p} />}
+              </div>
+              {b.kind === 'cards' ? (
+                <div class="del-grid">
+                  {b.items.map((d) => (
+                    <div class="del-card" data-glow>
+                      {d.icon && (
+                        <span class="ibox">
+                          <Icon name={d.icon} size={20} />
+                        </span>
+                      )}
+                      <h3>{d.t}</h3>
+                      <p set:html={d.d} />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div class:list={['lp-cols', { three: b.cols.length === 3 }]}>
+                  {b.cols.map((c) => (
+                    <div class="pk-card">
+                      <h3>{c.h}</h3>
+                      {c.p && <p set:html={c.p} />}
+                      {c.items && (
+                        <ul class="lp-list">
+                          {c.items.map((x) => (
+                            <li>
+                              <span class="tick">
+                                <Icon name="check" size={14} />
+                              </span>
+                              {x}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {c.note && <p class="pk-note" set:html={c.note} />}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </section>
+    ))
+  }
+
+  {res && <Results b={res} cta={l.resultsCta} />}
+
+  <section class="sv-sec" id="kkk">
+    <div class="wrap pf-grid">
+      {
+        l.qc ? (
+          <QuickCalc family={l.qc.family} lang={lang} sub={l.qc.sub} noProof={res?.own} />
+        ) : (
+          l.price && (
+            <div class="price-card dark-card lp-price">
+              <p class="chip on-dark">{l.price.chip}</p>
+              <p class="price-big sm">{l.price.big}</p>
+              <p class="qc-time"><span>Ajakava:</span> <b>{l.price.time}</b></p>
+              <p class="price-note" set:html={l.price.note} />
+              <a class="btn btn-light" href={l.price.cta.href}><span>{l.price.cta.t}</span><Icon name="arrow" size={18} /></a>
+            </div>
+          )
+        )
+      }
+      <div class="faq">
+        <p class="chip">{t.faq}</p>
+        {
+          l.faq.map((f, i) => (
+            <details open={i === 0}>
+              <summary>
+                {f.q}
+                <span class="faq-ic">
+                  <Icon name="plus" size={16} />
+                </span>
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <SpeedAudit lang={lang} proof={!res?.own} h={l.audit.h} p={l.audit.p} />
+
+  <section class="sv-sec sv-last">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="chip">Loe edasi</p>
+          <h2 class="h-md">{l.reading.h}</h2>
+        </div>
+        <a class="link-arrow" href={l.reading.more.href}>{l.reading.more.t} <Icon name="arrow" size={16} /></a>
+      </div>
+      <ul class="sol-links">
+        {
+          l.reading.items.map((x) => (
+            <li>
+              <a href={x.href}>
+                <span class="ibox sm">
+                  <Icon name="doc" size={15} />
+                </span>
+                <span>{x.t}</span>
+                <Icon name="arrow" size={14} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</V2>
+
+<style>
+  .lp-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .lp-cols.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lp-cols .pk-card > p {
+    margin-top: 0.6rem;
+  }
+  .lp-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .lp-list li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .lp-prose {
+    max-width: 60rem;
+  }
+  .lp-table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .lp-table table {
+    min-width: 480px;
+  }
+  .lp-table small {
+    font-weight: 400;
+    opacity: 0.7;
+  }
+  .lp-price .price-note {
+    margin: 0.4rem 0 1.2rem;
+  }
+  .lp-price :global(a:not(.btn)) {
+    color: inherit;
+    text-decoration: underline;
+  }
+  @media (max-width: 960px) {
+    .lp-cols,
+    .lp-cols.three {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

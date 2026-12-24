@@ -10,6 +10,7 @@ import { PROJECTS } from '../../data/v2/projects';
 import { SOLUTIONS, solHref } from '../../data/v2/solutions';
 import { ROUTES, UI, r } from '../../data/v2/ui';
 import { SUBSERVICES, subHref } from '../../data/v2/subservices';
+import { KIIRUSPARANDUS_HREF } from '../../data/v2/landings/kiirusparandus';
 
 interface Props {
   lang: Lang;
@@ -29,6 +30,7 @@ const more = moreIds.map((id) => services.find((s) => s.id === id)!);
 const popular =
   lang === 'et'
     ? [
+        { href: KIIRUSPARANDUS_HREF, t: 'Kodulehe kiiruse parandus', icon: 'rank' },
         { href: sub('kohalik-seo'), t: 'Kohalik SEO ja Google’i kaardid', icon: 'search' },
         { href: sub('arenduse-koduleht'), t: 'Kinnisvaraarenduse koduleht', icon: 'web' },
         { href: '/blogi/broneerimissusteem-kodulehele', t: 'Broneerimissüsteem kodulehele: hind ja valik', icon: 'doc' },
