@@ -11,6 +11,7 @@ import ProjectCard from '../../components/v2/ProjectCard.astro';
 import { WEBDEV_HREF } from '../../data/v2/webdev';
 import { WIX_HREF } from '../../data/v2/wix';
 import { KIIRUSPARANDUS_HREF } from '../../data/v2/landings/kiirusparandus';
+import { SVC_LINKS } from '../../data/v2/landings/links';
 import QuickCalc from '../../components/v2/QuickCalc.astro';
 import { qcFamily } from '../../data/v2/quickcalc';
 import Results from '../../components/v2/Results.astro';
@@ -361,6 +362,7 @@ const jsonLd = [
           </p>
         )
       }
+      {lang === 'et' && SVC_LINKS[s.id] && <p class="pk-more" set:html={SVC_LINKS[s.id]} />}
     </div>
   </section>
 </V2>

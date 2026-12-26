@@ -62,7 +62,7 @@ Meie eritarkvara arendus algab 6 000 eurost ja veebiplatvormid 4 000 eurost. Tä
 
 Tarkvaraarenduse hinna määrab keerukus, mitte ekraanide arv: reeglid, rollid, liidestused, andmed ja kindlusnõuded. Hea pakkumine algab protsessi kaardistusest ja väikesest esimesest versioonist.
 
-Loe, [millal eritarkvara üldse ära tasub](/blogi/eritarkvara-voi-valmistarkvara), ja vaata meie [eritarkvara arenduse teenust](/teenused/eritarkvara). Kui soovid hinnangut oma olukorrale, [kirjelda projekti](/kontakt?t=eritarkvara).
+Loe, [millal eritarkvara üldse ära tasub](/blogi/eritarkvara-voi-valmistarkvara), ja vaata meie [eritarkvara arenduse teenust](/teenused/eritarkvara). Kui suurem osa tööst on olemasolevate programmide ühendamine, vaata [süsteemide liidestamist](/teenused/eritarkvara/susteemide-liidestamine). Kui soovid hinnangut oma olukorrale, [kirjelda projekti](/kontakt?t=eritarkvara).
 
 ## Allikad
 

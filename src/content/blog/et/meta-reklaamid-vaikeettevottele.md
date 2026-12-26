@@ -75,7 +75,7 @@ Boost on lihtsustatud reklaam ühest postitusest. See sobib nähtavuse kasvatami
 
 ## Kokkuvõtteks
 
-Meta reklaamid töötavad väikeettevõttele hästi, kui eesmärk on selge, mõõtmine paigas ja tulemust hinnatakse päringute järgi. Kui soovid, et teeksime reklaamid ja mõõtmise sinu eest, [küsi pakkumist](/kontakt?t=meta) või vaata lähemalt [Facebooki reklaamid](/teenused/meta-reklaamid/facebooki-reklaamid) ja [Instagrami reklaamid](/teenused/meta-reklaamid/instagrami-reklaamid).
+Meta reklaamid töötavad väikeettevõttele hästi, kui eesmärk on selge, mõõtmine paigas ja tulemust hinnatakse päringute järgi. Kui soovid, et teeksime reklaamid ja mõõtmise sinu eest, [küsi pakkumist](/kontakt?t=meta) või vaata lähemalt [Facebooki reklaamid](/teenused/meta-reklaamid/facebooki-reklaamid) ja [Instagrami reklaamid](/teenused/meta-reklaamid/instagrami-reklaamid). Kuidas reklaam, kujundused, video ja mõõtmine kokku käivad, loe lehelt [sotsiaalmeedia reklaam ettevõttele](/teenused/sotsiaalmeedia-reklaam).
 
 ## Allikad
 

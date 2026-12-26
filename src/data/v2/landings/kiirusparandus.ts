@@ -19,7 +19,7 @@ export const KIIRUSPARANDUS: Landing = {
   parent: 'veebilehed',
   crumb: 'Kiirusparandus',
   title: 'Kodulehe kiiruse parandus nädalaga | drealm',
-  description: 'Kiirusparandus olemasolevale kodulehele: pildid, skriptid, vahemälu ja fondid korda, Core Web Vitalsi raport enne ja pärast. Hind pärast tasuta auditit, tavaliselt valmis nädalaga.',
+  description: 'Kiirusparandus olemasolevale kodulehele: pildid, skriptid, vahemälu ja fondid korda, raport enne ja pärast. Hind pärast tasuta auditit.',
   h1: 'Kodulehe kiiruse parandus ilma ümberehituseta',
   chip: 'Kiirusparandus · WordPress, Shopify, Wix ja teised',
   lead: 'Su koduleht jääb samaks, see lihtsalt laeb kiiremini. Korrastame pildid, skriptid, vahemälu ja fondid ning mõõdame lehe enne ja pärast. Hind pärast tasuta auditit, tavaliselt valmis 1 nädalaga.',
@@ -71,7 +71,7 @@ export const KIIRUSPARANDUS: Landing = {
       h: 'WordPress, Shopify, Wix või midagi muud.',
       p: 'Põhimõtted on samad, aga see, mida saab muuta, sõltub platvormist. Auditis ütleme ette, kui palju sinu platvormil võimalik on.',
       cols: [
-        { h: 'WordPress', p: 'Kiirus sõltub teemast, pluginatest, majutusest ja vahemälust. Siin on muuta kõige rohkem: pluginad, mis laevad oma koodi igale lehele, vahemälu seaded, pildid ja fondid.' },
+        { h: 'WordPress', p: 'Kiirus sõltub teemast, pluginatest, majutusest ja vahemälust. Siin on muuta kõige rohkem: pluginad, mis laevad oma koodi igale lehele, vahemälu seaded, pildid ja fondid. Vaata ka, <a href="/teenused/veebilehed/wordpressi-koduleht">mida WordPressi kodulehega teha</a>.' },
         { h: 'Shopify', p: 'Server ja vahemälu on Shopify hallata, seega keskendume teemale, rakendustele, piltidele ja skriptidele. E-poe puhul vaata ka <a href="' + EPOE_SPEED_HREF + '">e-poe kiiruse optimeerimist</a>.' },
         { h: 'Wix, Squarespace ja teised', p: 'Serverit ja koodi saab muuta vähe. Korrastame pildid, fondid, lisarakendused ja kolmanda osapoole koodid. Kui platvorm ise jääb piiriks, ütleme seda ausalt (vaata ka <a href="' + WIX_HREF + '">Wixi ja tellitud kodulehe võrdlust</a>).' },
       ],

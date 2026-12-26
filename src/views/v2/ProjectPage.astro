@@ -111,6 +111,42 @@ const jsonLd = [
         <h2>{c.solutionH}</h2>
         {c.solution.map((x) => <p>{x}</p>)}
         {
+          c.deep?.stack?.length && (
+            <>
+              <h2>{c.deep.stackH ?? L.tech}</h2>
+              <ul class="proj-stack">
+                {c.deep.stack.map((x) => (
+                  <li>
+                    <b>{x.t}</b>: {x.d}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+        {
+          c.deep?.result?.length && (
+            <>
+              <h2>{c.deep.resultH}</h2>
+              {c.deep.result.map((x) => <p>{x}</p>)}
+            </>
+          )
+        }
+        {
+          c.deep?.links?.length && (
+            <>
+              <h2>{c.deep.linksH}</h2>
+              <ul class="proj-stack">
+                {c.deep.links.map((x) => (
+                  <li>
+                    <a href={x.href}>{x.t}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+        {
           p.gallery?.length && (
             <div class="proj-gallery">
               {p.gallery.map((g) => (
@@ -203,3 +239,11 @@ const jsonLd = [
     </div>
   </section>
 </V2>
+
+<style>
+  .proj-stack {
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+</style>

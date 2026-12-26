@@ -36,7 +36,7 @@ Hinda ei mõjuta niivõrd lehtede arv kuivõrd see, kui palju mõtlemist ja koha
 - **Keeled.** Iga lisakeel tähendab tõlget, eraldi aadresse ja metaandmeid ning testimist.
 - **Funktsionaalsus.** [Broneerimissüsteem](/blogi/broneerimissusteem-kodulehele), e-pood, kliendikonto, kalkulaator või liidestus raamatupidamis- ja CRM-süsteemiga lisavad tööd.
 - **Haldus.** Kas soovid sisu ise muuta? Sisuhaldus tuleb seadistada ja sisu struktuur läbi mõelda.
-- **Tehniline SEO ja kiirus.** Korralik pealkirjade struktuur, metaandmed, struktureeritud andmed, sisekaart ja kiire laadimine ei teki iseenesest.
+- **Tehniline SEO ja kiirus.** Korralik pealkirjade struktuur, metaandmed, struktureeritud andmed, sisekaart ja kiire laadimine ei teki iseenesest. Kui leht on juba olemas ja probleem on ainult kodulehe kiirus, piisab sageli [kiirusparandusest](/teenused/veebilehed/kiirusparandus) ilma uue lehe tegemiseta.
 
 ## Püsikulud, mida sageli unustatakse
 
@@ -47,7 +47,7 @@ Koduleht pole ühekordne kulu. Arvesta ka järgmisega (summad ligikaudsed):
 - **Hooldus:** WordPressi ja pistikprogrammide uuendamine, varukoopiad ja turvalisus maksavad sageli 30–150 € kuus. Staatilisel lehel on seda tööd oluliselt vähem.
 - **Sisu uuendamine ja edasiarendus:** uued lehed, kampaaniad ja muudatused tunnihinnaga või paketina.
 
-Meie ehitame lehed staatilistena ja majutame need Eesti serveris. See on üks põhjus, miks hoolduskulu jääb väikeseks: pole andmebaasi ega pistikprogramme, mida pidevalt paigata.
+Meie ehitame lehed staatilistena ja majutame need Eesti serveris. See on üks põhjus, miks hoolduskulu jääb väikeseks: pole andmebaasi ega pistikprogramme, mida pidevalt paigata. Kes mida pärast avamist teeb, loe lehelt [kodulehe haldus ja hooldus](/teenused/veebilehed/kodulehe-haldus).
 
 ## Ohumärgid pakkumises
 

@@ -2,7 +2,8 @@
 // Facts only from faq.ts ("Majutus, hooldus ja tehnika"), services.ts (veebilehed), webdev.ts and subservices.ts:
 //   own admin or we make the changes · hosting (Zone suggested) and domain in the client's name · domain, SSL and
 //   Google tools set up · technical SEO in every site, ongoing SEO separate · on platforms and custom software,
-//   updates and backups are ours · old WordPress sites can be updated or migrated.
+//   updates and backups are ours · old WordPress sites can be updated or migrated · our sites are static, no database
+//   or plugins to patch (blog/kodulehe-hind.md).
 // THERE IS NO MAINTENANCE PACKAGE OR PRICE IN THE DATA: none is shown or implied. Website price 900 € from services.ts.
 import type { Landing } from '../landing';
 import { KIIRUSPARANDUS_HREF } from './kiirusparandus';
@@ -58,7 +59,7 @@ export const KODULEHE_HALDUS: Landing = {
       rows: [
         { k: 'Majutus', d: 'Soovitame Eesti majutust, näiteks Zone. Kui sul on juba majutus olemas, saame kasutada seda. Majutus on sinu nimel.' },
         { k: 'Domeen ja turvasertifikaat', d: 'Seadistame domeeni, turvasertifikaadi ja Google’i tööriistad. Domeen on sinu nimel.' },
-        { k: 'Uuendused ja varukoopiad', d: 'Veebiplatvormide ja eritarkvara puhul jäävad uuendused ja varukoopiad meie hooleks.' },
+        { k: 'Uuendused ja varukoopiad', d: 'Meie kodulehed on staatilised: pole andmebaasi ega pistikprogramme, mida pidevalt paigata, seega on hooldustööd vähe. Veebiplatvormide ja eritarkvara puhul jäävad uuendused ja varukoopiad meie hooleks.' },
         { k: 'Tehniline SEO', d: 'Kiirus, struktuur, pealkirjad, struktureeritud andmed ja sitemap on iga lehe sees. Pidev SEO töö, näiteks sisu ja kohalik nähtavus, on eraldi teenus.' },
         { k: 'Telefon', d: 'Kõik lehed tehakse esmalt telefoni jaoks, sest suurem osa külastajaid tuleb mobiilist.' },
       ],
@@ -103,7 +104,7 @@ export const KODULEHE_HALDUS: Landing = {
       { href: KIIRUSPARANDUS_HREF, t: 'Kodulehe kiiruse parandus' },
       { href: '/teenused/seo', t: 'SEO teenus' },
       { href: '/blogi/kodulehe-hind', t: 'Kui palju maksab koduleht?' },
-      { href: '/kkk', t: 'Korduma kippuvad küsimused' },
+      { href: '/teenused/veebilehed/wordpressi-koduleht', t: 'WordPressi koduleht: kiiremaks, uueks või kolida' },
     ],
   },
 };

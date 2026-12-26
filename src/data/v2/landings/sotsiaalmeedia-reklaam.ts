@@ -13,7 +13,7 @@ export const SOTSIAALMEEDIA_REKLAAM: Landing = {
   href: SOTSIAAL_HREF,
   crumb: 'Sotsiaalmeedia reklaam',
   title: 'Sotsiaalmeedia reklaam ettevõttele | drealm',
-  description: 'Sotsiaalmeedia reklaam ettevõttele ühest kohast: Facebooki ja Instagrami reklaamid, kujundused kõigis formaatides, AI videod ja mõõtmine. Töötame kuupõhiselt.',
+  description: 'Sotsiaalmeedia reklaam ettevõttele ühest kohast: Facebooki ja Instagrami reklaamid, kujundused kõigis formaatides, AI videod ja mõõtmine. Kuupõhiselt.',
   h1: 'Sotsiaalmeedia reklaam ettevõttele',
   chip: 'Turundus · Facebook ja Instagram',
   lead: 'Hea sotsiaalmeedia reklaam koosneb neljast osast: õige sihtimine, kujundus, mis peatab kerimise, video ja mõõtmine, mis näitab, mis tõi päringuid. Teeme need kõik ühes kohas ning esimesed reklaamid on üleval 1–2 nädalaga.',

@@ -14,6 +14,17 @@ interface ProjContent {
   solutionH: string;
   solution: string[];
   features: { t: string; d: string }[];
+  /** Optional longer case-study sections (ProjectPage). Only facts already stated in this file (or drealm-CONTEXT.md):
+   *  stack = what each listed technology does in this project, result = outcome restated from challenge/solution,
+   *  links = related service / landing / blog pages on our own site. */
+  deep?: {
+    stackH?: string;
+    stack?: { t: string; d: string }[];
+    resultH?: string;
+    result?: string[];
+    linksH?: string;
+    links?: { href: string; t: string }[];
+  };
 }
 
 export interface Project {
@@ -77,6 +88,28 @@ export const PROJECTS: Project[] = [
         { t: 'SEO sisu', d: 'Kategooria-, brändi- ja sündmuste lehed ning blogi.' },
         { t: 'Haldus', d: 'Tellimused, kliendid, koodid ja statistika.' },
       ],
+      deep: {
+        stackH: 'Tehnoloogia',
+        stack: [
+          { t: 'Next.js ja MariaDB', d: 'Platvormi veebirakendus ja andmebaas: kataloog, saadavus, tellimused, kliendid ja haldus ühes süsteemis.' },
+          { t: 'Montonio', d: 'Maksed pangalinkide ja kaartidega, tagastused ja pakiautomaadid.' },
+          { t: 'Smartpost', d: 'Pakiautomaatide tarne, saatesildid tehakse otse halduses.' },
+          { t: 'next-intl', d: 'Kolm keelt: eesti, vene ja inglise.' },
+          { t: 'Zone', d: 'Majutus Eestis.' },
+        ],
+        resultH: 'Tulemus',
+        result: [
+          'Platvorm töötab aadressil rebellerent.ee. Saadavusmootor arvestab tagastuse ning puhastuse ja hoolduse aja ise, nii et sama kleiti ei saa samaks ajaks kaks inimest broneerida. Vanal WordPressi ja WooCommerce’i lehel seda polnud, sest need on tehtud müügiks, mitte rendiks.',
+          'Tagatisraha ja tasuta proovimine on süsteemi sisse ehitatud. Tellimused, tooted, kliendid, päringud, sooduskoodid, arvustused ja statistika on ühes halduses.',
+          'Vana poe tooted imporditi automaatselt ja kõik vanad aadressid suunati uutele, et Google’i nähtavus ei kaoks. Lisaks said kategooria-, brändi- ja sündmuste lehed ning blogi. Liiklus- ega müüginumbreid me selle projekti kohta ei avalda.',
+        ],
+        linksH: 'Seotud',
+        links: [
+          { href: '/teenused/veebilehed/wordpressi-koduleht', t: 'WordPressi koduleht: kiiremaks, uueks või kolida' },
+          { href: '/blogi/rendiplatvormi-tegemine', t: 'Rendiplatvormi tegemine' },
+          { href: '/teenused/eritarkvara/vana-tarkvara-uuendamine', t: 'Vana tarkvara uuendamine' },
+        ],
+      },
     },
     en: {
       slug: 'rebelle-dress-rental-platform',
@@ -141,6 +174,28 @@ export const PROJECTS: Project[] = [
         { t: 'Kolm keelt', d: 'Eesti, inglise ja vene keel.' },
         { t: 'SEO kolimine', d: 'Üle 900 toote ja vanad aadressid ümber suunatud.' },
       ],
+      deep: {
+        stackH: 'Tehnoloogia',
+        stack: [
+          { t: 'Laravel, Filament ja Livewire', d: 'Pood ja haldus. Halduses muudavad töötajad ise kampaaniaid, tasuta transporti, bännereid ja tekste.' },
+          { t: 'MariaDB', d: 'Poe andmebaas.' },
+          { t: 'NOOM API', d: 'Tooted, hinnad, laoseis ja tarneajad tulevad NOOM-i ärisüsteemist ning tellimused lähevad tagasi NOOM-i.' },
+          { t: 'Montonio, Inbank ja ESTO', d: 'Maksed pangalingi, kaardi, Apple ja Google Payga, järelmaks (ka 0%) ja kolmes osas maksmine.' },
+        ],
+        resultH: 'Tulemus',
+        result: [
+          'Pood läks live’i umbes neli nädalat pärast töö algust ja töötab aadressil paradiis.ee.',
+          'Üle 900 toote koos piltidega toodi vanast poest üle ning kõik vanad aadressid suunati uutele, et Google’i nähtavus ei kaoks.',
+          'Töötajad jätkavad oma tavapärases süsteemis: laoseis, hinnad ja tellimused liiguvad poe ja NOOM-i vahel ise. Kampaaniad, tasuta transport, bännerid ja tekstid on töötajate endi käes, mitte enam välise arendaja kaudu.',
+          'Ostja leiab lehelt asjad, mida ta muidu poes küsiks: tooteliigipõhised filtrid (laius, kohtade arv, magamisfunktsioon), tarneajad, poodide lehed ja toa sisustamise tööriist, mis näitab ainult mööblit, mis tuppa mahub. Müüginumbreid me selle projekti kohta ei avalda.',
+        ],
+        linksH: 'Seotud',
+        links: [
+          { href: '/teenused/eritarkvara/susteemide-liidestamine', t: 'Süsteemide liidestamine ettevõttele' },
+          { href: '/teenused/eritarkvara/e-poe-ja-erp-liidestus', t: 'E-poe ja ERP liidestus' },
+          { href: '/blogi/uus-koduleht-ilma-seo-kaotuseta', t: 'Uus koduleht ilma SEO kaotuseta' },
+        ],
+      },
     },
     en: {
       slug: 'diivaniparadiis-furniture-store-noom',
@@ -573,6 +628,28 @@ export const PROJECTS: Project[] = [
         { t: 'CRM-i kanded', d: 'Kõik liigub ise õigesse kohta.' },
         { t: 'Oma n8n server', d: 'Andmed kontrolli all, kuutasudeta.' },
       ],
+      deep: {
+        stackH: 'Tehnoloogia',
+        stack: [
+          { t: 'n8n', d: 'Töövoogude mootor. Jookseb meie oma serveris, mitte võõral platvormil.' },
+          { t: 'OpenAI ja Claude', d: 'Ettevõtte taustauuring ja unikaalne avalause igale kirjale.' },
+          { t: 'SMTP', d: 'Kolmeosalise kirjajada ajastatud saatmine.' },
+          { t: 'CRM', d: 'Vastused kantakse CRM-i ja positiivsed märgitakse kohe inimesele.' },
+          { t: 'Docker ja PostgreSQL', d: 'Oma n8n serveri käitamine ja andmed, nii et need jäävad kontrolli alla ja kuutasusid võõrastele platvormidele pole.' },
+        ],
+        resultH: 'Tulemus',
+        result: [
+          'Enne: 25–30 isiklikku müügikirja päevas, iga kiri 10–15 minutit uurimist ja kirjutamist. Pärast: üle 300 isikliku kirja päevas ilma käsitsi sisestamiseta.',
+          'Iga kiri on endiselt isiklik, sest AI uurib enne ettevõtte tausta. Vastused tuvastatakse ise ja positiivsed jõuavad kohe inimeseni, nii et müügiinimese aeg läheb vestlustele, mitte sisestamisele.',
+          'Samas serveris jooksevad ka väiksemad töövood: päringute liigitus, aruanded, andmete sünkroniseerimine süsteemide vahel ja teavitused. Vastuste ega müügi numbreid me selle projekti kohta ei avalda.',
+        ],
+        linksH: 'Seotud',
+        links: [
+          { href: '/teenused/ai-automatiseerimine/e-kirjade-automatiseerimine', t: 'E-kirjade automatiseerimine' },
+          { href: '/teenused/eritarkvara/susteemide-liidestamine', t: 'Süsteemide liidestamine ettevõttele' },
+          { href: '/blogi/ai-automatiseerimine-vaikeettevottele', t: 'AI automatiseerimine väikeettevõttele' },
+        ],
+      },
     },
     en: {
       slug: 'n8n-automations',
@@ -695,6 +772,13 @@ export const PROJECTS: Project[] = [
         { t: 'Kümned lehed', d: 'E-poed ja kohalike ettevõtete lehed.' },
         { t: 'Edasi kiiremale tehnoloogiale', d: 'Vähem hooldust, parem turvalisus.' },
       ],
+      deep: {
+        linksH: 'Seotud',
+        links: [
+          { href: '/teenused/veebilehed/wordpressi-koduleht', t: 'WordPressi koduleht: kiiremaks, uueks või kolida' },
+          { href: '/teenused/veebilehed/kiirusparandus', t: 'Kodulehe kiiruse parandus' },
+        ],
+      },
     },
     en: {
       slug: 'wordpress-woocommerce-stores',

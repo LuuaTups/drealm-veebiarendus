@@ -68,7 +68,7 @@ Domeeni vahetus on kõige riskantsem variant, sest muutuvad kõik aadressid korr
 
 Uue kodulehe käivitamine ei pea tähendama Google’i nähtavuse kaotamist. Kaardista olulised aadressid, suuna igaüks 301-ga uuele vastele, kanna väärtuslik sisu üle, kontrolli tehnilisi seadeid ja jälgi esimesed 30 päeva Search Console’is.
 
-Kui teeme uue lehe, teeme selle töö alati ära. Kui uue lehe teeb keegi teine, saame aidata ainult kolimise SEO-poolega. Vaata meie lahendust [kodulehe kolimine ilma SEO kaotuseta](/lahendused/kodulehe-kolimine-ilma-seo-kaotuseta) või [kodulehe uuendamise](/teenused/veebilehed/kodulehe-uuendamine) teenust. Kui oled vahetust plaanimas, [küsi hinda](/kontakt?t=seo).
+Kui teeme uue lehe, teeme selle töö alati ära. Kui uue lehe teeb keegi teine, saame aidata ainult kolimise SEO-poolega. Vaata meie lahendust [kodulehe kolimine ilma SEO kaotuseta](/lahendused/kodulehe-kolimine-ilma-seo-kaotuseta) või [kodulehe uuendamise](/teenused/veebilehed/kodulehe-uuendamine) teenust. Kolid WordPressist? Vaata, [mida WordPressi kodulehega teha](/teenused/veebilehed/wordpressi-koduleht). Kui oled vahetust plaanimas, [küsi hinda](/kontakt?t=seo).
 
 ## Allikad
 
