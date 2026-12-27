@@ -1,0 +1,412 @@
+---
+// Standalone demo page (no V2 layout): what a trades firm gets for 400 €.
+// Fictional firm. noindex + excluded from sitemap via src/data/v2/noindex.json.
+const services = [
+  { id: 'ummistus', name: 'Toru ummistuse likvideerimine', desc: 'Valamu, WC või põrandatrapp – survepesu ja trossiga.', price: 'alates 59 €', dur: '1 h' },
+  { id: 'kraan', name: 'Segisti või kraani vahetus', desc: 'Vana eemaldamine, uue paigaldus ja lekkekontroll.', price: 'alates 45 €', dur: '1 h' },
+  { id: 'boiler', name: 'Boileri paigaldus või vahetus', desc: 'Kuni 150 l boiler koos ühenduste ja kaitseklapiga.', price: 'alates 129 €', dur: '2–3 h' },
+  { id: 'kute', name: 'Küttesüsteemi hooldus', desc: 'Radiaatorite õhutamine, rõhu kontroll, filtrite puhastus.', price: 'alates 79 €', dur: '1,5 h' },
+  { id: 'wc', name: 'WC-poti paigaldus', desc: 'Põranda- või seinapealne pott, tihendid ja ühendus.', price: 'alates 89 €', dur: '2 h' },
+  { id: 'avarii', name: 'Avariiväljakutse 24/7', desc: 'Lekked ja torukahjud – kohal Tallinnas 60 minutiga.', price: 'alates 99 €', dur: 'kiire' },
+];
+const products = [
+  { id: 'p1', name: 'Köögisegisti Nord', note: 'Väljatõmmatav dušš, kroom', price: 69, icon: 'tap' },
+  { id: 'p2', name: 'Dušiotsik Vihm 25 cm', note: 'Roostevaba teras, lubjakaitse', price: 39, icon: 'shower' },
+  { id: 'p3', name: 'Veefilter Puhas 10"', note: 'Mehaaniline, 20 mikronit', price: 24, icon: 'filter' },
+  { id: 'p4', name: 'Tihendite komplekt', note: '120 tk, levinumad mõõdud', price: 12, icon: 'ring' },
+  { id: 'p5', name: 'Termostaatpea RA', note: 'Radiaatorile, 5 astet', price: 19, icon: 'thermo' },
+  { id: 'p6', name: 'Painduv ühendusvoolik', note: '½" × 50 cm, 2 tk', price: 9, icon: 'hose' },
+];
+const eur = (n: number) => `${n} €`;
+---
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meister Toru OÜ – torutööd ja küte | Näidisleht Drealm</title>
+<meta name="description" content="Näidisleht: väljamõeldud torufirma Meister Toru OÜ koduleht koos teenuste hinnakirja, väikese e-poe ja online-broneeringuga. Sellise lehe teeb Drealm 400 € eest.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0b2e4a">
+<link rel="canonical" href="https://drealm.ee/demo/meister">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style is:inline>
+:root{--navy:#0b2e4a;--navy2:#123f63;--teal:#0f766e;--teal-l:#e6f4f2;--amber:#f5a524;--ink:#14212e;--mute:#4a5b6b;--line:#dbe3ea;--bg:#f6f8fa;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+p{margin:0 0 1em}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sec{padding:56px 0}
+.alt{background:var(--bg)}
+.lead{color:var(--mute);max-width:60ch}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:10px;z-index:99}
+.skip:focus{left:10px}
+.demo{background:#fff4dc;color:#5a3b00;font-size:.9rem;text-align:center;padding:8px 16px;border-bottom:1px solid #f0d9a6}
+.demo a{color:#5a3b00;font-weight:600}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+header .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;margin-right:auto}
+.logo svg{flex:none}
+.nav{display:none;gap:20px}
+.nav a{color:#dbe8f3;text-decoration:none;font-size:.95rem}
+.nav a:hover{color:#fff}
+@media (min-width:800px){.nav{display:flex}}
+.cart{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;background:var(--navy2);color:#fff;border:0;font:inherit;cursor:pointer}
+.cart b{background:var(--amber);color:var(--ink);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:.8rem;padding:0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-a{background:var(--amber);color:var(--ink)}
+.btn-a:hover{background:#ffb83f}
+.btn-o{border-color:rgba(255,255,255,.6);color:#fff;background:transparent}
+.btn-o:hover{background:rgba(255,255,255,.1)}
+.btn-t{background:var(--teal);color:#fff}
+.btn-t:hover{background:#0c625b}
+.btn-g{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,#0e4a6e 60%,var(--teal) 130%);color:#fff;padding:48px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+@media (min-width:860px){.hero .wrap{grid-template-columns:1.2fr .8fr}.hero{padding:80px 0}}
+.hero h1{font-size:clamp(2rem,7vw,3.2rem);letter-spacing:-.02em}
+.hero p{color:#d3e3ef;font-size:1.1rem;max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.badges{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;padding:0;list-style:none;color:#cfe0ec;font-size:.93rem}
+.badges li::before{content:"✓ ";color:var(--amber);font-weight:700}
+.hero-art{max-width:340px;width:100%;margin:0 auto;aspect-ratio:1}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column}
+.card h3{font-size:1.08rem}
+.card p{color:var(--mute);font-size:.95rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font-weight:800;color:var(--navy);font-size:1.15rem}
+.dur{font-size:.85rem;color:var(--mute);background:var(--bg);border-radius:999px;padding:2px 10px}
+.svc-ic{width:44px;height:44px;border-radius:12px;background:var(--teal-l);display:grid;place-items:center;margin-bottom:12px}
+.prod .pic{aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,#eef3f7,#dfe9f0);display:grid;place-items:center;margin-bottom:14px}
+.prod .btn{min-height:46px;padding:0 16px;font-size:.95rem}
+.prod .btn.ok{background:var(--teal);color:#fff}
+.note{font-size:.9rem;color:var(--mute);background:var(--teal-l);border-left:4px solid var(--teal);padding:10px 14px;border-radius:8px}
+/* booking */
+.book{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(11,46,74,.08);max-width:760px}
+@media (min-width:600px){.book{padding:28px}}
+.steps{display:flex;gap:6px;margin:0 0 20px;padding:0;list-style:none}
+.steps li{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps li.on{background:var(--teal)}
+.step h3{font-size:1.15rem}
+.step h3:focus{outline:none}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-bottom:20px}
+.opts.days{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.opts.times{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.opt{min-height:52px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer;line-height:1.3}
+.opt:hover{border-color:#9fb4c4}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-l)}
+.opt small{display:block;color:var(--mute)}
+.days .opt,.times .opt{text-align:center}
+.opt[disabled]{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.nav-b{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+label{display:block;font-weight:600;margin:0 0 6px}
+input{width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font:inherit;margin-bottom:6px}
+input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(15,118,110,.25)}
+.err{color:#b42318;font-size:.9rem;min-height:1.4em;margin:0 0 10px}
+.sum{background:var(--bg);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.sum dt{font-size:.85rem;color:var(--mute)}
+.sum dd{margin:0 0 8px;font-weight:600}
+.done-ic{width:56px;height:56px;border-radius:50%;background:var(--teal);display:grid;place-items:center;margin-bottom:14px}
+[hidden]{display:none!important}
+/* reviews */
+.rev{margin:0}
+.rev blockquote{margin:0 0 14px;flex:1}
+.stars{color:#b26b00;letter-spacing:2px;margin-bottom:8px}
+.rev figcaption{font-size:.9rem;color:var(--mute)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#5a3b00;background:#fff4dc;border-radius:6px;padding:2px 8px;margin-left:6px}
+/* contact */
+.contact{display:grid;gap:16px}
+@media (min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.contact dl{margin:0}
+.contact dt{font-weight:700;margin-top:10px}
+.contact dd{margin:0;color:var(--mute)}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:8px 0;border-bottom:1px solid var(--line)}
+.hours td+td{text-align:right;font-weight:600}
+.band{background:var(--navy);color:#fff;padding:44px 0;text-align:center}
+.band h2{font-size:clamp(1.4rem,4.5vw,2rem)}
+.band p{color:#cfe0ec}
+footer{background:#081f33;color:#a9bccc;font-size:.9rem;padding:28px 0}
+footer a{color:#dbe8f3}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:.95rem;transition:transform .25s;z-index:50;max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#sisu">Liigu sisu juurde</a>
+<div class="demo" role="note"><strong>Näidisleht</strong> – väljamõeldud näidisettevõte, mille tegi <a href="https://drealm.ee">Drealm</a>. Hinnad, kontaktid ja arvustused ei ole päris.</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Meister Toru OÜ – avalehele">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#f5a524"/><path d="M9 12h10a4 4 0 0 1 4 4v9" stroke="#0b2e4a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="23" cy="25" r="2.5" fill="#0b2e4a"/></svg>
+      Meister Toru
+    </a>
+    <nav class="nav" aria-label="Peamenüü">
+      <a href="#teenused">Teenused</a><a href="#pood">Pood</a><a href="#broneeri">Broneeri</a><a href="#kontakt">Kontakt</a>
+    </nav>
+    <button class="cart" type="button" id="cartBtn" aria-label="Ostukorv, 0 toodet">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></svg>
+      <b id="cartN">0</b>
+    </button>
+  </div>
+</header>
+
+<main id="sisu">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Torumees kohal juba täna</h1>
+      <p>Lekked, ummistused, boilerid ja küte Tallinnas ja Harjumaal. Kindel hind enne töö algust ja 2-aastane garantii.</p>
+      <div class="cta">
+        <a class="btn btn-a" href="tel:+37255550000">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          Helista +372 5555 0000
+        </a>
+        <a class="btn btn-o" href="#broneeri">Broneeri aeg</a>
+      </div>
+      <ul class="badges">
+        <li>Avarii 24/7</li><li>Kindel hind</li><li>2 a garantii</li>
+      </ul>
+    </div>
+    <svg class="hero-art" viewBox="0 0 320 320" aria-hidden="true">
+      <circle cx="160" cy="160" r="150" fill="#ffffff" fill-opacity=".07"/>
+      <circle cx="160" cy="160" r="110" fill="#ffffff" fill-opacity=".07"/>
+      <path d="M40 120h120a40 40 0 0 1 40 40v110" stroke="#cfe0ec" stroke-width="26" fill="none" stroke-linecap="round"/>
+      <path d="M40 120h120a40 40 0 0 1 40 40v110" stroke="#0e4a6e" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="2 22"/>
+      <rect x="88" y="98" width="30" height="44" rx="6" fill="#f5a524"/>
+      <rect x="178" y="200" width="44" height="30" rx="6" fill="#f5a524"/>
+      <path d="M200 280c-10 0-16-8-16-16 0-10 16-28 16-28s16 18 16 28c0 8-6 16-16 16z" fill="#7dd3c8"/>
+      <g transform="rotate(-35 245 95)"><rect x="200" y="85" width="90" height="20" rx="10" fill="#f5a524"/><path d="M280 72h22v46h-22a14 14 0 0 1 0-23 14 14 0 0 1 0-23z" fill="#cfe0ec"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="sec" id="teenused" aria-labelledby="h-teenused">
+  <div class="wrap">
+    <h2 id="h-teenused">Teenused ja hinnad</h2>
+    <p class="lead">Hind sisaldab väljasõitu Tallinnas. Materjalid lisanduvad vastavalt kokkuleppele – ütleme hinna alati enne töö algust.</p>
+    <div class="grid">
+      {services.map((s) => (
+        <article class="card">
+          <div class="svc-ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{s.id === 'avarii' ? <path d="M12 3 2 20h20L12 3zm0 6v5m0 3v.5"/> : s.id === 'kute' ? <path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z"/> : <path d="M4 8h9a4 4 0 0 1 4 4v8M4 5v6"/>}</svg></div>
+          <h3>{s.name}</h3>
+          <p>{s.desc}</p>
+          <div class="row"><span class="price">{s.price}</span><span class="dur">{s.dur}</span></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="pood" aria-labelledby="h-pood">
+  <div class="wrap">
+    <h2 id="h-pood">E-pood</h2>
+    <p class="lead">Kvaliteetsed varuosad, mida ise kasutame. Telli koju või lase meistril kohe paigaldada.</p>
+    <div class="grid">
+      {products.map((p) => (
+        <article class="card prod">
+          <div class="pic">
+            <svg width="96" height="72" viewBox="0 0 96 72" aria-hidden="true" fill="none" stroke="#123f63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              {p.icon === 'tap' && <path d="M30 62h36M48 62V34m0 0h-6V20a14 14 0 0 1 28 0v6M70 26v6" />}
+              {p.icon === 'shower' && <><path d="M24 14h32a6 6 0 0 1 6 6v6M44 26h36" /><path d="M48 38v6m10-6v8m10-8v6m-30-6v6" stroke="#0f766e" /></>}
+              {p.icon === 'filter' && <><rect x="34" y="10" width="28" height="52" rx="6" /><path d="M20 18h14m28 0h14M42 26v28m12-28v28" stroke="#0f766e" /></>}
+              {p.icon === 'ring' && <><circle cx="36" cy="36" r="18" /><circle cx="36" cy="36" r="8" /><circle cx="66" cy="40" r="12" stroke="#0f766e" /><circle cx="66" cy="40" r="5" stroke="#0f766e" /></>}
+              {p.icon === 'thermo' && <><rect x="30" y="14" width="36" height="44" rx="14" /><path d="M48 24v14" stroke="#0f766e" /><path d="M38 58v6h20v-6" /></>}
+              {p.icon === 'hose' && <path d="M14 22h10c20 0 10 30 30 30s16-30 30-30" />}
+            </svg>
+          </div>
+          <h3>{p.name}</h3>
+          <p>{p.note}</p>
+          <div class="row">
+            <span class="price">{eur(p.price)}</span>
+            <button class="btn btn-t add" type="button" data-name={p.name} data-price={p.price}>Lisa ostukorvi<span class="vh">: {p.name}</span></button>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="note" style="margin-top:20px">Näidisleht: ostukorv töötab, kuid tellimust ega makset ei tehta.</p>
+  </div>
+</section>
+
+<section class="sec" id="broneeri" aria-labelledby="h-broneeri">
+  <div class="wrap">
+    <h2 id="h-broneeri">Broneeri aeg</h2>
+    <p class="lead">Vali teenus ja sobiv aeg – kinnitame broneeringu SMS-iga. Aega broneerida võtab alla minuti.</p>
+    <div class="book" id="book">
+      <ol class="steps" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
+      <p class="vh" id="stepLive" aria-live="polite"></p>
+
+      <div class="step" data-step="1">
+        <h3 tabindex="-1">1. Vali teenus</h3>
+        <div class="opts" id="optSvc" role="group" aria-label="Teenus">
+          {services.map((s) => (
+            <button class="opt" type="button" aria-pressed="false" data-v={s.name}>{s.name}<small>{s.price}</small></button>
+          ))}
+        </div>
+        <div class="nav-b"><span></span><button class="btn btn-t" type="button" data-next disabled>Edasi</button></div>
+      </div>
+
+      <div class="step" data-step="2" hidden>
+        <h3 tabindex="-1">2. Vali kuupäev</h3>
+        <div class="opts days" id="optDay" role="group" aria-label="Kuupäev"></div>
+        <div class="nav-b"><button class="btn btn-g" type="button" data-back>Tagasi</button><button class="btn btn-t" type="button" data-next disabled>Edasi</button></div>
+      </div>
+
+      <div class="step" data-step="3" hidden>
+        <h3 tabindex="-1">3. Vali kellaaeg</h3>
+        <div class="opts times" id="optTime" role="group" aria-label="Kellaaeg"></div>
+        <div class="nav-b"><button class="btn btn-g" type="button" data-back>Tagasi</button><button class="btn btn-t" type="button" data-next disabled>Edasi</button></div>
+      </div>
+
+      <form class="step" data-step="4" id="bForm" hidden novalidate>
+        <h3 tabindex="-1">4. Sinu andmed</h3>
+        <label for="bName">Nimi</label>
+        <input id="bName" name="name" autocomplete="name" required aria-describedby="eName">
+        <p class="err" id="eName"></p>
+        <label for="bPhone">Telefon</label>
+        <input id="bPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+372 5xxx xxxx" required aria-describedby="ePhone">
+        <p class="err" id="ePhone"></p>
+        <div class="nav-b"><button class="btn btn-g" type="button" data-back>Tagasi</button><button class="btn btn-a" type="submit">Kinnita broneering</button></div>
+      </form>
+
+      <div class="step" data-step="5" hidden>
+        <div class="done-ic"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></div>
+        <h3 tabindex="-1">Aitäh! Broneering on vastu võetud</h3>
+        <dl class="sum" id="sum"></dl>
+        <p class="note">See on näidisleht – broneeringut ei saadetud kuhugi ja keegi ei helista. Päris lehel jõuab broneering meistri kalendrisse ning kliendile saadetakse kinnitus.</p>
+        <button class="btn btn-g" type="button" id="bAgain">Tee uus broneering</button>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px;max-width:760px">Näidisleht: broneeringut ei saadeta, andmed jäävad ainult sinu brauserisse.</p>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="h-arv">
+  <div class="wrap">
+    <h2 id="h-arv">Klientide arvustused <span class="tag">näidis</span></h2>
+    <div class="grid">
+      <figure class="card rev"><div class="stars" aria-label="5 tärni 5-st">★★★★★</div><blockquote>„Pühapäeva õhtul läks toru lekkima, meister oli tunni ajaga kohal. Hind oli täpselt see, mis telefonis öeldi.“</blockquote><figcaption>Kadri, Mustamäe · näidisarvustus</figcaption></figure>
+      <figure class="card rev"><div class="stars" aria-label="5 tärni 5-st">★★★★★</div><blockquote>„Broneerisin boileri vahetuse netis kahe minutiga. Töö tehtud korralikult ja koristati enda järelt.“</blockquote><figcaption>Margus, Viimsi · näidisarvustus</figcaption></figure>
+      <figure class="card rev"><div class="stars" aria-label="5 tärni 5-st">★★★★★</div><blockquote>„Küttesüsteemi hooldus enne talve – radiaatorid on nüüd ühtlaselt soojad. Soovitan!“</blockquote><figcaption>Liis, Nõmme · näidisarvustus</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kontakt" aria-labelledby="h-kontakt">
+  <div class="wrap">
+    <h2 id="h-kontakt">Kontakt</h2>
+    <div class="contact">
+      <div class="card">
+        <dl>
+          <dt>Meister Toru OÜ <span class="tag">näidis</span></dt><dd>Torutööd, küte ja sanitaartehnika</dd>
+          <dt>Aadress</dt><dd>Näidise tn 1, 10111 Tallinn</dd>
+          <dt>Telefon</dt><dd><a href="tel:+37255550000">+372 5555 0000</a></dd>
+          <dt>E-post</dt><dd><a href="mailto:info@meistertoru.example">info@meistertoru.example</a></dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Lahtiolekuajad</h3>
+        <table class="hours">
+          <tbody>
+            <tr><td>E–R</td><td>8.00–18.00</td></tr>
+            <tr><td>L</td><td>10.00–15.00</td></tr>
+            <tr><td>P</td><td>suletud</td></tr>
+            <tr><td>Avariid</td><td>24/7</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band" aria-labelledby="h-band">
+  <div class="wrap">
+    <h2 id="h-band">Sellise lehe saate 400 € eest, valmis 7. jaanuariks</h2>
+    <p>Kiire, mobiilisõbralik koduleht koos e-poe ja online-broneeringuga – teie firma nime, teenuste ja hindadega.</p>
+    <a class="btn btn-a" href="https://drealm.ee/kontakt">Küsi pakkumist Drealmilt</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Meister Toru OÜ – väljamõeldud näidisettevõte</span>
+    <span>Lehe tegi <a href="https://drealm.ee">Drealm</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script is:inline>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  // cart
+  var cart=[],toast=$('#toast'),tt;
+  function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2600)}
+  function sumCart(){return cart.reduce(function(a,b){return a+b},0)}
+  $$('.add').forEach(function(b){b.addEventListener('click',function(){
+    cart.push(+b.dataset.price);$('#cartN').textContent=cart.length;
+    $('#cartBtn').setAttribute('aria-label','Ostukorv, '+cart.length+' toodet');
+    b.classList.add('ok');say(b.dataset.name+' lisati ostukorvi');
+  })});
+  $('#cartBtn').addEventListener('click',function(){
+    say(cart.length?'Ostukorvis '+cart.length+' toodet, kokku '+sumCart()+' €. Näidisleht – makset ei toimu.':'Ostukorv on tühi.');
+  });
+  // booking
+  var book=$('#book'),steps=$$('.step',book),bars=$$('.steps li',book),sel={svc:'',day:'',dayLabel:'',time:''},cur=1;
+  function show(n){
+    cur=n;steps.forEach(function(s){s.hidden=+s.dataset.step!==n});
+    bars.forEach(function(b,i){b.classList.toggle('on',i<Math.min(n,4))});
+    var h=$('[data-step="'+n+'"] h3',book);h.focus({preventScroll:true});
+    var t=book.getBoundingClientRect().top;if(t<70)window.scrollBy(0,t-80);
+  }
+  function pick(group,btn){$$('.opt',group).forEach(function(o){o.setAttribute('aria-pressed',o===btn?'true':'false')});$('[data-next]',group.parentNode).disabled=false}
+  function bind(group,fn){group.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||b.disabled)return;pick(group,b);fn(b)})}
+  var gS=$('#optSvc'),gD=$('#optDay'),gT=$('#optTime');
+  bind(gS,function(b){sel.svc=b.dataset.v});
+  var wd=['P','E','T','K','N','R','L'],mon=['jaan','veebr','märts','apr','mai','juuni','juuli','aug','sept','okt','nov','dets'];
+  var d=new Date(),html='',n=0;
+  while(n<9){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;n++;
+    var lbl=d.getDate()+'. '+mon[d.getMonth()];
+    html+='<button class="opt" type="button" aria-pressed="false" data-v="'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'" data-l="'+wd[d.getDay()]+', '+lbl+'" data-sat="'+(d.getDay()===6?1:0)+'">'+wd[d.getDay()]+'<small>'+lbl+'</small></button>'}
+  gD.innerHTML=html;
+  bind(gD,function(b){sel.day=b.dataset.v;sel.dayLabel=b.dataset.l;sel.time='';
+    var sat=b.dataset.sat==='1',slots=sat?['10:00','11:30','13:00']:['8:00','9:30','11:00','12:30','14:00','15:30','17:00'],seed=+sel.day.split('-')[2],h='';
+    slots.forEach(function(s,i){var busy=(seed+i)%4===0;h+='<button class="opt" type="button" aria-pressed="false" data-v="'+s+'"'+(busy?' disabled aria-label="'+s+', kinni"':'')+'>'+s+'</button>'});
+    gT.innerHTML=h;$('[data-next]',gT.parentNode).disabled=true});
+  bind(gT,function(b){sel.time=b.dataset.v});
+  $$('[data-next]',book).forEach(function(b){b.addEventListener('click',function(){show(cur+1)})});
+  $$('[data-back]',book).forEach(function(b){b.addEventListener('click',function(){show(cur-1)})});
+  var form=$('#bForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nm=$('#bName'),ph=$('#bPhone'),ok=true,pv=ph.value.replace(/[\s-]/g,'');
+    $('#eName').textContent='';$('#ePhone').textContent='';nm.removeAttribute('aria-invalid');ph.removeAttribute('aria-invalid');
+    if(nm.value.trim().length<2){$('#eName').textContent='Palun sisesta oma nimi.';nm.setAttribute('aria-invalid','true');ok=false}
+    if(!/^\+?\d{7,12}$/.test(pv)){$('#ePhone').textContent='Palun sisesta korrektne telefoninumber.';ph.setAttribute('aria-invalid','true');ok=false}
+    if(!ok){(nm.getAttribute('aria-invalid')?nm:ph).focus();return}
+    var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    $('#sum').innerHTML='<dt>Teenus</dt><dd>'+esc(sel.svc)+'</dd><dt>Aeg</dt><dd>'+esc(sel.dayLabel)+' kell '+esc(sel.time)+'</dd><dt>Nimi</dt><dd>'+esc(nm.value.trim())+'</dd><dt>Telefon</dt><dd>'+esc(ph.value.trim())+'</dd>';
+    show(5);
+  });
+  $('#bAgain').addEventListener('click',function(){
+    form.reset();sel={svc:'',day:'',dayLabel:'',time:''};gT.innerHTML='';
+    $$('.opt',book).forEach(function(o){o.setAttribute('aria-pressed','false')});
+    $$('[data-next]',book).forEach(function(b){b.disabled=true});show(1);
+  });
+})();
+</script>
+</body>
+</html>
